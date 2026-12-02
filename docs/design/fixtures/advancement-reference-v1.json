@@ -1,0 +1,334 @@
+{
+  "schemaVersion": 1,
+  "status": "candidate_arithmetic_only",
+  "equipment": {
+    "candidateCaps": [
+      10,
+      20,
+      30,
+      40
+    ],
+    "costs": [
+      {
+        "rank": 5,
+        "gold": 400,
+        "ore": 35,
+        "advancementOre": 5,
+        "primaryBonus": 0.1
+      },
+      {
+        "rank": 10,
+        "gold": 1300,
+        "ore": 120,
+        "advancementOre": 15,
+        "primaryBonus": 0.2
+      },
+      {
+        "rank": 20,
+        "gold": 4600,
+        "ore": 440,
+        "advancementOre": 50,
+        "primaryBonus": 0.4
+      },
+      {
+        "rank": 30,
+        "gold": 9900,
+        "ore": 960,
+        "advancementOre": 105,
+        "primaryBonus": 0.6
+      },
+      {
+        "rank": 40,
+        "gold": 17200,
+        "ore": 1680,
+        "advancementOre": 180,
+        "primaryBonus": 0.8
+      }
+    ],
+    "rarityDismantle": [
+      {
+        "rarity": "Common",
+        "ore": 2,
+        "advancementOre": 1,
+        "referenceWeight": 4500
+      },
+      {
+        "rarity": "Uncommon",
+        "ore": 4,
+        "advancementOre": 1,
+        "referenceWeight": 3000
+      },
+      {
+        "rarity": "Rare",
+        "ore": 6,
+        "advancementOre": 2,
+        "referenceWeight": 1600
+      },
+      {
+        "rarity": "Epic",
+        "ore": 10,
+        "advancementOre": 3,
+        "referenceWeight": 700
+      },
+      {
+        "rarity": "Legendary",
+        "ore": 16,
+        "advancementOre": 5,
+        "referenceWeight": 180
+      },
+      {
+        "rarity": "Mythic",
+        "ore": 24,
+        "advancementOre": 8,
+        "referenceWeight": 19
+      },
+      {
+        "rarity": "Secret",
+        "ore": 40,
+        "advancementOre": 12,
+        "referenceWeight": 1
+      }
+    ]
+  },
+  "relic": {
+    "initialCap": 15,
+    "refinementRatio": 3,
+    "gradeStepCosts": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "rankCosts": [
+      {
+        "rank": 5,
+        "rankOneEquivalent": 20
+      },
+      {
+        "rank": 10,
+        "rankOneEquivalent": 80
+      },
+      {
+        "rank": 15,
+        "rankOneEquivalent": 260
+      },
+      {
+        "rank": 20,
+        "rankOneEquivalent": 800
+      }
+    ]
+  },
+  "skill": {
+    "starsPerTier": 5,
+    "baseStarCosts": [
+      5,
+      5,
+      10,
+      10,
+      15
+    ],
+    "tierCostMultipliers": [
+      1,
+      2,
+      3
+    ],
+    "tierAdvanceCosts": [
+      20,
+      40
+    ],
+    "duplicateTargetCredit": [
+      10,
+      20,
+      30
+    ],
+    "candidateSlotCaps": [
+      10,
+      20,
+      30,
+      40
+    ]
+  },
+  "checks": [
+    {
+      "name": "Gold +5",
+      "actual": 400,
+      "expected": 400
+    },
+    {
+      "name": "Ore +5",
+      "actual": 35,
+      "expected": 35
+    },
+    {
+      "name": "Advancement Ore +5",
+      "actual": 5,
+      "expected": 5
+    },
+    {
+      "name": "Gold +10",
+      "actual": 1300,
+      "expected": 1300
+    },
+    {
+      "name": "Ore +10",
+      "actual": 120,
+      "expected": 120
+    },
+    {
+      "name": "Advancement Ore +10",
+      "actual": 15,
+      "expected": 15
+    },
+    {
+      "name": "Gold +20",
+      "actual": 4600,
+      "expected": 4600
+    },
+    {
+      "name": "Ore +20",
+      "actual": 440,
+      "expected": 440
+    },
+    {
+      "name": "Advancement Ore +20",
+      "actual": 50,
+      "expected": 50
+    },
+    {
+      "name": "Gold +30",
+      "actual": 9900,
+      "expected": 9900
+    },
+    {
+      "name": "Ore +30",
+      "actual": 960,
+      "expected": 960
+    },
+    {
+      "name": "Advancement Ore +30",
+      "actual": 105,
+      "expected": 105
+    },
+    {
+      "name": "Gold +40",
+      "actual": 17200,
+      "expected": 17200
+    },
+    {
+      "name": "Ore +40",
+      "actual": 1680,
+      "expected": 1680
+    },
+    {
+      "name": "Advancement Ore +40",
+      "actual": 180,
+      "expected": 180
+    },
+    {
+      "name": "Mean Ore",
+      "actual": 4.0976,
+      "expected": 4.0976
+    },
+    {
+      "name": "Mean advancement ore",
+      "actual": 1.3864000000000003,
+      "expected": 1.3864
+    },
+    {
+      "name": "8h offline Ore",
+      "actual": 65.5616,
+      "expected": 65.5616
+    },
+    {
+      "name": "8h offline advancement ore",
+      "actual": 22.182400000000005,
+      "expected": 22.1824
+    },
+    {
+      "name": "Relic +5",
+      "actual": 20,
+      "expected": 20
+    },
+    {
+      "name": "Relic +10",
+      "actual": 80,
+      "expected": 80
+    },
+    {
+      "name": "Relic +15",
+      "actual": 260,
+      "expected": 260
+    },
+    {
+      "name": "Relic +20",
+      "actual": 800,
+      "expected": 800
+    },
+    {
+      "name": "Native Normal to max",
+      "actual": 330,
+      "expected": 330
+    },
+    {
+      "name": "Native Rare to max",
+      "actual": 265,
+      "expected": 265
+    },
+    {
+      "name": "Native Legendary to max",
+      "actual": 135,
+      "expected": 135
+    },
+    {
+      "name": "Normal max",
+      "actual": 1.1,
+      "expected": 1.1
+    },
+    {
+      "name": "Normal promoted Rare",
+      "actual": 1.25,
+      "expected": 1.25
+    },
+    {
+      "name": "Rare max",
+      "actual": 1.54,
+      "expected": 1.54
+    },
+    {
+      "name": "Rare promoted Legendary",
+      "actual": 1.75,
+      "expected": 1.75
+    },
+    {
+      "name": "Native Legendary max",
+      "actual": 2.2,
+      "expected": 2.2
+    },
+    {
+      "name": "Skill slot Gold",
+      "actual": 630,
+      "expected": 630
+    },
+    {
+      "name": "Skill slot XP",
+      "actual": 270,
+      "expected": 270
+    },
+    {
+      "name": "Six slot synthetic minutes",
+      "actual": 450,
+      "expected": 450
+    }
+  ],
+  "acceptance": [
+    "Reject upgrade when cap or resources unavailable without mutation.",
+    "Equipment replacement retains slot rank; dismantle does not refund slot rank.",
+    "Dismantle locked/equipped/preset item rejected; replay does not pay twice.",
+    "Refine rank I to II at 3:1; no reverse arbitrage; no negative balance.",
+    "Skill advancement requires max stars and valid tier, resets stars only; preserves native rarity and eligibility.",
+    "Spare duplicate gives targeted shard credit OR Stardust, not both; learned skill protected.",
+    "Reassign class in same loadout position retains ordinary slot levels; inherited skill retains one individual rank and shared cooldown.",
+    "No final paid purchase/pity or gameplay tested claims."
+  ]
+}
