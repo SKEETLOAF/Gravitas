@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "status": "mixed_confirmed_rules_and_candidate_tuning_not_runtime_tested",
+  "confirmed": {
+    "maxStars": 3,
+    "maxStageXPBonus": 0.25,
+    "liveDuoXPBonus": 0.1,
+    "stacking": "additive",
+    "borrowedPartnerXPBonus": 0,
+    "ordinaryPartyMax": 2,
+    "mapMilestoneCharacterLevelGate": false
+  },
+  "candidateIntermediateBonuses": [
+    0,
+    0.05,
+    0.15,
+    0.25
+  ],
+  "xpCases": [
+    {
+      "base": 100,
+      "stars": 3,
+      "partner": "none",
+      "expected": 125
+    },
+    {
+      "base": 100,
+      "stars": 3,
+      "partner": "borrowed",
+      "expected": 125
+    },
+    {
+      "base": 100,
+      "stars": 3,
+      "partner": "live_eligible",
+      "expected": 135
+    },
+    {
+      "base": 100,
+      "stars": 0,
+      "partner": "live_eligible",
+      "expected": 110
+    },
+    {
+      "base": 100,
+      "stars": 0,
+      "partner": "preset",
+      "expected": 100
+    }
+  ],
+  "candidateCases": [
+    "Improved rating persists through class swap and Prestige; worse replay does not reduce it.",
+    "Both eligible live partners progress once on shared clear; ineligible partner receives no skipped first-clear unlock.",
+    "Borrowed partner never earns live bonus or source-account progression.",
+    "Partner matching tests map budget and player budget; lower-strength preset fallback when no candidate intersects.",
+    "Offline accrual never generates a stage clear or new star rating."
+  ]
+}
