@@ -19,7 +19,7 @@ Critical offense, avoiding pressure and taking advantage of vulnerable enemies. 
 | assassin.1.2.1 | Agile Body | Attribute | 5 | Evasion |
 | assassin.1.2.2 | Quick Feet | Attribute | 5 | Movement Speed |
 | assassin.1.2.3 | Return Step | Transformative | 4 | Eligible evasive attack-and-move skills modestly extend their legal reposition distance; no guaranteed evasion |
-| assassin.1.2.4 | Calm Under Pressure | Conditional | 3 | Resistance briefly after successful evasion; refresh |
+| assassin.1.2.4 | Calm Under Pressure | Conditional | 3 | Tenacity briefly after successful evasion; refresh |
 
 ### Exploitation (16 TP)
 | Stable node ID | Talent | Type | Ranks | Per-rank effect direction (magnitude TBD) |
