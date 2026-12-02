@@ -41,7 +41,7 @@ Healing, protecting and enhancing combat. Support nodes include self where appro
 ### Protection (17 TP)
 | Stable node ID | Talent | Type | Ranks | Per-rank effect direction (magnitude TBD) |
 | --- | --- | --- | ---: | --- |
-| cleric.2.2.1 | Resilient Faith | Attribute | 5 | Resistance |
+| cleric.2.2.1 | Resilient Faith | Attribute | 5 | Tenacity |
 | cleric.2.2.2 | Blessed Constitution | Attribute | 5 | DEF |
 | cleric.2.2.3 | Safe Haven | Conditional | 4 | Block Chance for self while protected by an eligible shield; bounded refresh and no automatic ally conversion |
 | cleric.2.2.4 | Lingering Shelter | Transformative | 3 | Duration of eligible protective fields extends modestly, with total pulse healing budget conserved unless a specific skill permits additional pulses |
