@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 2,
+  "status": "specification_only_not_executed",
+  "config": {
+    "tutorialTotalXP": 100,
+    "groupRespawnSeconds": 6,
+    "bossRespawnSeconds": 600,
+    "soloDefeatReturnSeconds": 3,
+    "autoRetrySeconds": 60,
+    "guardianBreakWindowSeconds": 5,
+    "weakPointBonusBreak": 20,
+    "adventureStagesPerMap": 30,
+    "prototypeInitialStageCount": 5
+  },
+  "cases": [
+    {
+      "id": "M01",
+      "name": "Fresh tutorial",
+      "setup": "New level-zero character completes onboarding",
+      "expected": "Exactly one tutorial award totals 100 XP, character/starting lineage reach 1; no TP or duplicate kit."
+    },
+    {
+      "id": "M02",
+      "name": "Tutorial replay",
+      "setup": "Replay or reconnect after completion",
+      "expected": "No duplicate XP, starter kit or pet."
+    },
+    {
+      "id": "M03",
+      "name": "Stage eligibility",
+      "setup": "Try entering uncleared locked stage",
+      "expected": "Reject until prior objective clear; no arbitrary Character Level gate."
+    },
+    {
+      "id": "M04",
+      "name": "Mixed pack",
+      "setup": "Melee and ranged enemies coexist",
+      "expected": "Independent real-time movement and attack schedules; no turn tokens."
+    },
+    {
+      "id": "M05",
+      "name": "Early build onboarding",
+      "setup": "Meet authored early class/weapon milestone",
+      "expected": "Compatible usable shared loadout; no paid gate; final milestone TBD."
+    },
+    {
+      "id": "M06",
+      "name": "Group respawn",
+      "setup": "Kill one member while others alive",
+      "expected": "No duplicate spawn; respawn group once after last defeat and configured delay."
+    },
+    {
+      "id": "M07",
+      "name": "First clear replay",
+      "setup": "Repeat already cleared stage",
+      "expected": "Regular kill rewards eligible; no duplicate first-clear payout."
+    },
+    {
+      "id": "M08",
+      "name": "Modular dungeon stages",
+      "setup": "Clear dungeon encounter A, auto advance to B, select cleared A",
+      "expected": "Transition without required corridor/door traversal; cleared encounter farmable; progress retained."
+    },
+    {
+      "id": "M09",
+      "name": "Safe zone",
+      "setup": "Choose legal safe zone before sweep impact",
+      "expected": "Actual position outside hazard means avoids sweep; no instant teleport."
+    },
+    {
+      "id": "M10",
+      "name": "Late zone input",
+      "setup": "Select safe zone but arrive after impact",
+      "expected": "Resolve hit according to actual geometry; no free invulnerability."
+    },
+    {
+      "id": "M11",
+      "name": "Weak point",
+      "setup": "Select exposed point and land eligible hit",
+      "expected": "One authored +20 break bonus per exposure; no free HP damage."
+    },
+    {
+      "id": "M12",
+      "name": "Weak point abuse",
+      "setup": "Replay input or hit after exposure ends",
+      "expected": "No duplicated bonus or stale interaction."
+    },
+    {
+      "id": "M13",
+      "name": "Break during charge",
+      "setup": "Armor crosses zero before charged impact",
+      "expected": "Charge canceled once; authored break window; HP not reset."
+    },
+    {
+      "id": "M14",
+      "name": "Boss break recovery",
+      "setup": "Break window ends without boss defeat",
+      "expected": "Refill Armor according to test policy; no duplicate break event."
+    },
+    {
+      "id": "M15",
+      "name": "Defeat before boss clear",
+      "setup": "Player dies while guardian alive",
+      "expected": "Return checkpoint; eligible solo boss resets; no boss reward or timer; retain earned progress."
+    },
+    {
+      "id": "M16",
+      "name": "Auto push failure",
+      "setup": "Failed next encounter with cleared farming area",
+      "expected": "Return to selected eligible fallback; retry bounded by policy."
+    },
+    {
+      "id": "M17",
+      "name": "Auto farm",
+      "setup": "Select farm mode, clear eligible group",
+      "expected": "Remain in selected area; no forced new-stage progression."
+    },
+    {
+      "id": "M18",
+      "name": "Boss first clear",
+      "setup": "Guardian defeated by eligible player",
+      "expected": "Exactly one first-clear award and next-region unlock; timer starts 600s from defeat."
+    },
+    {
+      "id": "M19",
+      "name": "Boss cooldown farming",
+      "setup": "Guardian unavailable; dungeon mobs ready",
+      "expected": "Dungeon rooms remain farmable; no whole-dungeon lockout."
+    },
+    {
+      "id": "M20",
+      "name": "Reconnect mid timer",
+      "setup": "Leave at 120s elapsed, reconnect after 180s",
+      "expected": "Remaining 300s based on server time, no bypass or duplicate guardian."
+    },
+    {
+      "id": "M21",
+      "name": "Reconnect after timer",
+      "setup": "Leave and return after 600s",
+      "expected": "Guardian available once, no offline boss loot or new clears."
+    },
+    {
+      "id": "M22",
+      "name": "Failed boss retry",
+      "setup": "Attempt guardian before ever defeating it, then lose",
+      "expected": "Can retry without ten-minute wait."
+    },
+    {
+      "id": "M23",
+      "name": "Repeat boss defeat",
+      "setup": "Defeat next guardian generation after cooldown",
+      "expected": "Repeat loot only, fresh timer; no repeated permanent first-clear reward."
+    },
+    {
+      "id": "M24",
+      "name": "Reward transaction replay",
+      "setup": "Replay enemy death/reward request or recover failed save",
+      "expected": "At most one reward per eligible recipient and generation; no silent reward loss."
+    },
+    {
+      "id": "M25",
+      "name": "Full inventory",
+      "setup": "Earn guaranteed equipment while inventory full",
+      "expected": "Explicit overflow handling, no silent item loss or destruction of locked items."
+    },
+    {
+      "id": "M26",
+      "name": "Auto stopped",
+      "setup": "Stop automation during encounter or travel",
+      "expected": "No new auto commits/advance; already committed actions follow ordinary rules."
+    },
+    {
+      "id": "M27",
+      "name": "Next region unlock",
+      "setup": "Rejoin after first guardian clear",
+      "expected": "Persist region eligibility regardless of boss cooldown or class swap."
+    },
+    {
+      "id": "M28",
+      "name": "Party boundary",
+      "setup": "One actor dies while teammates alive",
+      "expected": "Do not apply solo encounter reset to party; defer final party rules until co-op contract."
+    },
+    {
+      "id": "M29",
+      "name": "Thirty-stage data reuse",
+      "setup": "Load 30 ordered stage definitions referencing reusable arena and enemy templates",
+      "expected": "Unique stage IDs, valid prerequisites and reward references, no requirement for 30 separate scenes."
+    },
+    {
+      "id": "M30",
+      "name": "Adventure stage boss retry",
+      "setup": "Clear or fail an ordinary adventure milestone boss",
+      "expected": "No dungeon guardian timer; ordinary stage remains available as authorized."
+    },
+    {
+      "id": "M31",
+      "name": "Stage versus Character Level",
+      "setup": "Strong build clears stage with lower than reference Character Level",
+      "expected": "Advance when actual clear and prerequisites met; no invented level gate."
+    },
+    {
+      "id": "M32",
+      "name": "Last stage unlock",
+      "setup": "Clear map stage30",
+      "expected": "Unlock dungeon; next map remains locked until guardian first clear."
+    },
+    {
+      "id": "M33",
+      "name": "Offline progression boundary",
+      "setup": "Leave while auto adventure is enabled",
+      "expected": "Only eligible reduced offline rewards; no stage or dungeon first clears."
+    }
+  ]
+}
