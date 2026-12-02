@@ -35,4 +35,6 @@ After decisions above, prioritize P II kits; then revisit combat formulas, encou
 
 Talent milestone addition: owner requests free major perks for investment milestones in both tree families. Proposed 50%/100% per section, base-cost accounting (not premiums), current-allocation eligibility, no extra TP or permanent respec gains. Include these in catalog migration and equal-TP balance tests. Exact effects and qualification details pending review (TALENTS.md).
 
-Owner approves Resistance encompassing Tenacity, split across its individual components rather than full aggregate independently applied to each effect. Exact allocation/caps open. Proposed additions under review: elemental damage/resistance families and outgoing/incoming healing attributes; see COMBAT-FOUNDATIONS.md. Combat reference fixtures do not yet validate these additions.
+Owner renames ordinary Resistance to Tenacity, split across its individual components rather than full aggregate independently applied to each effect. Exact allocation/caps open. Proposed additions under review: elemental damage/resistance families and outgoing/incoming healing attributes; see COMBAT-FOUNDATIONS.md. Combat reference fixtures do not yet validate these additions.
+
+Critical Defense removed; Critical Resistance counters chance/tier only. Current combat-reference-v2.json passed 20 standalone arithmetic checks; v1 superseded. Former Critical Defense talent effects provisionally mapped to Critical Resistance pending review.
