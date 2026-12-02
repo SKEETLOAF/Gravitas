@@ -75,3 +75,5 @@ Build entertaining graybox gameplay before full aesthetic polish. See [launch sc
 
 ## Next session
 Current audit: talent economy/access and skill inheritance established, talent effects/price candidates and free milestone implementations still pending; combat event contract next. Launch journey and scope now have a proposed draft. Review combat event contract next, then automation and reference progression; use first-playable fixtures to validate rather than await all future content. The current design overview has stale historical summaries in places; reconcile against canonical docs before implementation. Track open hybrid cap, preset/stacking and numerical decisions explicitly. See PRESTIGE-I-AUDIT.md, MASTER-TREE.md, WORKFLOW.md and DIRECTION.md.
+
+First-map prototype: [Adventure map and dungeon contract](FIRST-MAP.md) specifies the proposed five-stage graybox, initial guardian, automatic farming, solo retry and persisted boss-only respawn, with 28 unexecuted acceptance scenarios. Exact stage count, level bands, mechanics, solo timer ownership and rewards remain proposals; co-op timer and participation policy pending.
