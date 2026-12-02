@@ -3,7 +3,7 @@
 Status: owner favors the full kit and revised passive direction; passive working roster accepted, exact mechanics and numbers not finalized. Established architecture and growth are in ../CLASSES.md, ../COMBAT-FOUNDATIONS.md, ../COMBAT-SWITCHING.md, ../SKILLS-AND-COLLECTION.md and ../WEAPONS.md. Numerical coefficients, Energy costs, cooldowns, animation timings and acquisition beyond the guaranteed Core are open.
 
 ## Established profile
-Prestige 0; Tank; Sword primary, Shield secondary. Main growth HP A, Energy D, ATK B, MATK F, DEF B, MDEF D (18 allotment). Soft proficiencies Block Chance, Aggro, Break Power, Tenacity.
+Prestige 0; Tank; Sword primary, Shield secondary. Main growth HP A, Energy D, ATK B, MATK F, DEF B, MDEF D (18 allotment). Soft proficiencies Block Chance, Aggro, Break Power, Tenacity, Incoming Healing, Critical Resistance.
 
 ## Proposed identity
 Adaptable frontline fighter converting enemy pressure into momentum; balanced offense, defense and Armor breaking. Distinct from Berserker aggression and Knight dedicated protection. Auto-friendly, solo-capable, useful in parties.
