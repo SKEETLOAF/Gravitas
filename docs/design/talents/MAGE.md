@@ -17,7 +17,7 @@ Direct magic, elemental/status reliability and casting economy. Supports neutral
 | Stable node ID | Talent | Type | Ranks | Per-rank effect direction (magnitude TBD) |
 | --- | --- | --- | ---: | --- |
 | mage.1.2.1 | Elemental Study | Attribute | 5 | Effect Duration |
-| mage.1.2.2 | Arcane Stability | Attribute | 5 | Resistance |
+| mage.1.2.2 | Arcane Stability | Attribute | 5 | Tenacity |
 | mage.1.2.3 | Elemental Reach | Transformative | 4 | Area radius of eligible elemental area spells; no added targets beyond defined cap |
 | mage.1.2.4 | Lingering Embers | Conditional | 3 | Magnitude of eligible damage-over-time effects applied by ordinary spells, not reaction output |
 
