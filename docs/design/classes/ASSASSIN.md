@@ -3,7 +3,7 @@
 Status: owner delegated the remaining four foundations for design. This is the assistant's complete working kit proposal, not individually approved or playtested. Canonical architecture: ../CLASSES.md, ../SKILLS-AND-COLLECTION.md, ../COMBAT-FOUNDATIONS.md, ../COMBAT-SWITCHING.md, ../ELEMENTS.md, ../WEAPONS.md and ../DESIGN-LESSONS.md.
 
 ## Profile and progression
-Prestige 0. Melee DPS; Dagger primary, Sword secondary. HP C, Energy B, ATK A, MATK F, DEF D, MDEF C (18 allotment). Proficient: Evasion, Critical Chance, Effect Duration, Attack Speed.
+Prestige 0. Melee DPS; Dagger primary, Sword secondary. HP C, Energy B, ATK A, MATK F, DEF D, MDEF C (18 allotment). Proficient: Evasion, Critical Chance, Effect Duration, Attack Speed, Critical Damage, Penetration.
 Standard foundation acquisition, individual Class Mastery, shared lineage progression and Class Trait Ascension; no extra gate or currency proposed. One guaranteed Legendary Core at acquisition; exact starter skill unlock sequence and summon pools open. Skill XP levels slots; individual skills retain star/tier investment; naturally higher rarity is intrinsically stronger at comparable development, subject to build synergy. Ordinary loadout: one Core and three active skills; existing selectable class passive and Trait remain separate from five passive skills. Five passive-skill slots per loadout still provisional. No ultimate.
 
 ## Identity
