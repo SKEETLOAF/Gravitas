@@ -19,6 +19,7 @@ Roblox semi-idle single-character-per-account hack-and-slash RPG. Collaborative 
 - [Classes](docs/design/CLASSES.md)
 - [Action execution and automation](docs/design/ACTION-AUTOMATION.md) — proposed executor, macros, boss interventions and acceptance scenarios.
 - [Combat switching](docs/design/COMBAT-SWITCHING.md)
+- [Numerical progression and balance](docs/design/NUMERICAL-BALANCE.md)
 - [Character and class progression](docs/design/PROGRESSION.md)
 - [Skills and companions](docs/design/SKILLS-AND-COLLECTION.md)
 - [Equipment and cosmetics](docs/design/ITEMIZATION.md)
