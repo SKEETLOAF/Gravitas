@@ -1,0 +1,335 @@
+{
+  "schemaVersion": 1,
+  "description": "Prototype-only candidate combat reference inputs; expected values validated in a standalone JS calculation, not Luau/Studio. Ratios use decimals. Unspecified actor fields use defaults. Hit defaults physical coefficient 1 and flat 0; roll defaults 0.5, evasion enabled.",
+  "config": {
+    "id": "prototype.combat.v1",
+    "status": "prototype_only",
+    "defenseConstant": 100,
+    "normalCritBaseBonus": 0.5,
+    "superCritBonusFactor": 2,
+    "normalBlockRemaining": 0.5,
+    "superBlockRemaining": 0.25,
+    "hitChanceMin": 0,
+    "hitChanceMax": 1,
+    "energyCostMinimumFraction": 0.2,
+    "cooldownMinimumFraction": 0.2,
+    "positiveTemporaryCap": 2,
+    "negativeTemporaryFloor": 0.5,
+    "armorResistanceBonus": 0.25,
+    "rootEventBudget": 64,
+    "maxProcDepth": 4
+  },
+  "actorDefaults": {
+    "atk": 100,
+    "matk": 100,
+    "def": 0,
+    "mdef": 0,
+    "penetration": 0,
+    "accuracy": 0,
+    "evasion": 0,
+    "critChance": 0,
+    "critResistance": 0,
+    "critDamage": 0,
+    "critDefense": 0,
+    "blockChance": 0,
+    "breakPower": 0,
+    "health": 1000,
+    "shield": 0,
+    "armor": 0,
+    "resistance": 0,
+    "mitigation": 0
+  },
+  "cases": [
+    {
+      "id": "H01",
+      "name": "Unmitigated physical",
+      "expected": {
+        "hpLoss": 100
+      }
+    },
+    {
+      "id": "H02",
+      "name": "Physical defense 100",
+      "target": {
+        "def": 100
+      },
+      "expected": {
+        "hpLoss": 50
+      }
+    },
+    {
+      "id": "H03",
+      "name": "50% penetration",
+      "attacker": {
+        "penetration": 0.5
+      },
+      "target": {
+        "def": 100
+      },
+      "expected": {
+        "hpLoss": 66.66666666666667
+      }
+    },
+    {
+      "id": "H04",
+      "name": "Magical uses MDEF not DEF",
+      "attacker": {
+        "matk": 120
+      },
+      "target": {
+        "def": 999,
+        "mdef": 50
+      },
+      "hit": {
+        "type": "magical"
+      },
+      "expected": {
+        "hpLoss": 80
+      }
+    },
+    {
+      "id": "H05",
+      "name": "Guaranteed crit",
+      "attacker": {
+        "critChance": 1
+      },
+      "expected": {
+        "hpLoss": 150,
+        "critTier": 1
+      }
+    },
+    {
+      "id": "H06",
+      "name": "Super Crit 40% overflow succeeds",
+      "attacker": {
+        "critChance": 1.4
+      },
+      "rng": {
+        "crit": 0.25
+      },
+      "expected": {
+        "hpLoss": 200,
+        "critTier": 2
+      }
+    },
+    {
+      "id": "H07",
+      "name": "Super Crit overflow fails normal remains",
+      "attacker": {
+        "critChance": 1.4
+      },
+      "rng": {
+        "crit": 0.6
+      },
+      "expected": {
+        "hpLoss": 150,
+        "critTier": 1
+      }
+    },
+    {
+      "id": "H08",
+      "name": "Crit resistance removes super overflow",
+      "attacker": {
+        "critChance": 1.4
+      },
+      "target": {
+        "critResistance": 0.5
+      },
+      "rng": {
+        "crit": 0.2
+      },
+      "expected": {
+        "hpLoss": 150,
+        "critTier": 1
+      }
+    },
+    {
+      "id": "H09",
+      "name": "Crit defense lowers bonus only",
+      "attacker": {
+        "critChance": 1,
+        "critDamage": 0.2
+      },
+      "target": {
+        "critDefense": 0.3
+      },
+      "expected": {
+        "hpLoss": 140,
+        "critTier": 1
+      }
+    },
+    {
+      "id": "H10",
+      "name": "Accuracy beats evasion and counters block",
+      "attacker": {
+        "accuracy": 0.4
+      },
+      "target": {
+        "evasion": 0.3,
+        "blockChance": 0.4
+      },
+      "rng": {
+        "hit": 0.99,
+        "block": 0
+      },
+      "expected": {
+        "hpLoss": 100,
+        "blockTier": 0
+      }
+    },
+    {
+      "id": "H11",
+      "name": "Evasion prevents hit and break",
+      "target": {
+        "evasion": 0.6,
+        "armor": 40
+      },
+      "hit": {
+        "breakUnits": 20
+      },
+      "rng": {
+        "hit": 0.5
+      },
+      "expected": {
+        "outcome": "evade",
+        "hpLoss": 0,
+        "armorLoss": 0
+      }
+    },
+    {
+      "id": "H12",
+      "name": "Block mitigated before shields",
+      "attacker": {
+        "critChance": 1
+      },
+      "target": {
+        "def": 100,
+        "blockChance": 1,
+        "shield": 20
+      },
+      "expected": {
+        "hpLoss": 17.5,
+        "shieldUsed": 20,
+        "blockPrevented": 37.5,
+        "blockTier": 1
+      }
+    },
+    {
+      "id": "H13",
+      "name": "Super block leaves 25%",
+      "target": {
+        "blockChance": 2
+      },
+      "expected": {
+        "hpLoss": 25,
+        "blockTier": 2,
+        "blockPrevented": 75
+      }
+    },
+    {
+      "id": "H14",
+      "name": "Fully absorbed hit can break armor",
+      "attacker": {
+        "breakPower": 0.5
+      },
+      "target": {
+        "shield": 120,
+        "armor": 20
+      },
+      "hit": {
+        "breakUnits": 20
+      },
+      "expected": {
+        "hpLoss": 0,
+        "shieldUsed": 100,
+        "armorLoss": 20
+      }
+    },
+    {
+      "id": "H15",
+      "name": "Lethal overkill clamped",
+      "target": {
+        "health": 30
+      },
+      "expected": {
+        "hpLoss": 30,
+        "outcome": "defeat"
+      }
+    },
+    {
+      "id": "H16",
+      "name": "Explicit noncrit nonblock tick",
+      "attacker": {
+        "critChance": 2
+      },
+      "target": {
+        "blockChance": 2
+      },
+      "hit": {
+        "canCrit": false,
+        "canBlock": false,
+        "coefficient": 0.2
+      },
+      "expected": {
+        "hpLoss": 20,
+        "critTier": 0,
+        "blockTier": 0
+      }
+    },
+    {
+      "id": "H17",
+      "name": "Specific mitigation and block attribution",
+      "target": {
+        "def": 100,
+        "blockChance": 1,
+        "mitigation": 0.2
+      },
+      "expected": {
+        "hpLoss": 20,
+        "blockPrevented": 20
+      }
+    },
+    {
+      "id": "H18",
+      "name": "Crit defense cannot make crit weaker",
+      "attacker": {
+        "critChance": 2
+      },
+      "target": {
+        "critDefense": 5
+      },
+      "expected": {
+        "hpLoss": 100,
+        "critTier": 2
+      }
+    },
+    {
+      "id": "H19",
+      "name": "Zero health loss on shield absorption",
+      "target": {
+        "shield": 200
+      },
+      "expected": {
+        "hpLoss": 0,
+        "shieldUsed": 100
+      }
+    },
+    {
+      "id": "H20",
+      "name": "Block chance after accuracy",
+      "attacker": {
+        "accuracy": 0.3
+      },
+      "target": {
+        "blockChance": 1.2
+      },
+      "rng": {
+        "block": 0.95
+      },
+      "expected": {
+        "hpLoss": 100,
+        "blockTier": 0
+      }
+    }
+  ]
+}
