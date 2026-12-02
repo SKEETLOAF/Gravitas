@@ -11,7 +11,7 @@ Durable frontline combat, physical weapons, break and responses to pressure. For
 | warrior.1.1.1 | Sturdy Frame | Attribute | 5 | Maximum HP |
 | warrior.1.1.2 | Hardened Skin | Attribute | 5 | DEF |
 | warrior.1.1.3 | Guard Training | Attribute | 4 | Block Chance |
-| warrior.1.1.4 | Steady Guard | Conditional | 3 | Resistance briefly after a successful Block; same-source refresh |
+| warrior.1.1.4 | Steady Guard | Conditional | 3 | Tenacity briefly after a successful Block; same-source refresh |
 
 ### Martial Mastery (17 TP)
 | Stable node ID | Talent | Type | Ranks | Per-rank effect direction (magnitude TBD) |
@@ -49,7 +49,7 @@ Durable frontline combat, physical weapons, break and responses to pressure. For
 ### Battle Instinct (16 TP)
 | Stable node ID | Talent | Type | Ranks | Per-rank effect direction (magnitude TBD) |
 | --- | --- | --- | ---: | --- |
-| warrior.2.3.1 | Combat Readiness | Attribute | 5 | Resistance |
+| warrior.2.3.1 | Combat Readiness | Attribute | 5 | Tenacity |
 | warrior.2.3.2 | Frontline Presence | Attribute | 4 | Aggro |
 | warrior.2.3.3 | Battle Tempo | Conditional | 4 | Attack Speed briefly after a full Core chain; refresh |
 | warrior.2.3.4 | Guarded Transition | Transformative | 3 | On switching class or equipped weapon through a valid combat action, extend remaining duration of one eligible self-defense buff by a small amount; shared internal cooldown, no self-loop |
