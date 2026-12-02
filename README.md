@@ -5,6 +5,7 @@ Roblox semi-idle single-character-per-account hack-and-slash RPG. Collaborative 
 ## Start here
 - [Current direction](docs/design/DIRECTION.md) — concise project overview and decisions.
 - [Master design tree](docs/design/MASTER-TREE.md) — all 24 branches.
+- [Development roadmap and agent handoff](docs/design/DEVELOPMENT-ROADMAP.md) — design completion packages, incremental build sequence and readiness gates.
 - [Notebook workflow](docs/design/WORKFLOW.md) — maintenance and current priorities.
 - [References](docs/design/REFERENCES.md) — design inspiration and study targets.
 
@@ -20,4 +21,4 @@ Roblox semi-idle single-character-per-account hack-and-slash RPG. Collaborative 
 - [World, multiplayer and idle progression](docs/design/WORLD-AND-IDLE.md)
 - [Economy and currencies](docs/design/ECONOMY.md)
 
-Current discussion: class architecture; economy concept established. Established means owner-confirmed; proposed means not yet approved; future means deferred. No fixed launch scope or numerical balance implied.
+Current discussion: full development readiness, combat event contract, automation and launch scope. Talent economy/access and skill inheritance approved; numerical data and content production remain open. Established means owner-confirmed; proposed means not yet approved; future means deferred. No fixed launch scope or numerical balance implied.
