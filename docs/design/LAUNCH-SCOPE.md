@@ -15,7 +15,7 @@ Build entertaining, playable graybox gameplay before full visual polish. Use sim
 | World | One reusable graybox arena, representative modular stages, dungeon template, boss and next-map gate | Multiple themed maps with approximately 30 data-driven adventure stages each, modular dungeons and promotion trials; total map count TBD | Further regions and modes |
 | Loot & economy | XP/Gold, equipable reward, skill-slot upgrade, test talent graph | Gear, reforge/recast, skills and companions, summon guarantees, resources, offline cap 24h/no equipment | Advanced relics/Enhancements PII, awakened skills PIII |
 | Companions | Temporary pet to validate independent attack and move hooks after main loop | Pets accessible at start; customizable moves in P0; mounts early PI | Mythic moves and other later systems |
-| Co-op | Single-player first, then two clients through identical slice | Up to 4 world players; guilds established direction | Exact guild/raid launch depth to decide; raids 6/8 planned |
+| Co-op | Single-player first, then two clients through identical slice | Solo or duo ordinary adventure/dungeons (maximum two players total); guilds established direction | Exact guild/raid launch depth to decide; raids 6/8 planned |
 | Presentation | Readable placeholders, functional mobile-sized HUD and obvious telegraphs | Cohesive art/animation/audio/UI, accessibility and performance | Cosmetic expansion |
 | Live/optional | No real-money transactions in test fixtures | Transparent earned alternatives, purchase safety and current Roblox policy review before monetization | Direct PvP, trading, professions, housing not assumed launch features |
 
