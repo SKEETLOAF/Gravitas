@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 1,
+  "description": "Independent proposed attribute extension vectors. Ratios in decimals. Elemental base is a damage component before element multiplier; other mitigation separate. Healing base is already calculated (MATK/skill, eligible HP loss times Lifesteal, or regeneration); caps and target alive state handled here. Not Studio validation, not approved launch formulas.",
+  "config": {
+    "status": "proposed_prototype_only",
+    "tenacityWeights": {
+      "application": 0.25,
+      "duration": 0.25,
+      "displacement": 0.25,
+      "stagger": 0.25
+    },
+    "maxDurationDisplacementStaggerReduction": 0.75,
+    "elementalMinimumMultiplier": 0.25
+  },
+  "cases": [
+    {
+      "id": "T01",
+      "kind": "tenacity",
+      "input": {
+        "tenacity": 1
+      },
+      "expected": {
+        "application": 0.25,
+        "duration": 0.25,
+        "displacement": 0.25,
+        "stagger": 0.25
+      }
+    },
+    {
+      "id": "T02",
+      "kind": "tenacity",
+      "input": {
+        "tenacity": 0.8,
+        "direct": {
+          "stagger": 0.3
+        }
+      },
+      "expected": {
+        "application": 0.2,
+        "duration": 0.2,
+        "displacement": 0.2,
+        "stagger": 0.5
+      }
+    },
+    {
+      "id": "T03",
+      "kind": "application",
+      "input": {
+        "base": 0.7,
+        "potency": 0.1,
+        "component": 0.2
+      },
+      "expected": 0.6
+    },
+    {
+      "id": "T04",
+      "kind": "application",
+      "input": {
+        "base": 0.5,
+        "potency": 0,
+        "component": 0.7
+      },
+      "expected": 0
+    },
+    {
+      "id": "T05",
+      "kind": "duration",
+      "input": {
+        "base": 4,
+        "extension": 0.25,
+        "component": 0.2
+      },
+      "expected": 4.2
+    },
+    {
+      "id": "T06",
+      "kind": "duration",
+      "input": {
+        "base": 4,
+        "extension": 0,
+        "component": 1.2
+      },
+      "expected": 1
+    },
+    {
+      "id": "T07",
+      "kind": "duration",
+      "input": {
+        "base": 4,
+        "extension": 0.5,
+        "component": 1.2
+      },
+      "expected": 1.2
+    },
+    {
+      "id": "T08",
+      "kind": "displacement",
+      "input": {
+        "base": 8,
+        "component": 0.25
+      },
+      "expected": 6
+    },
+    {
+      "id": "T09",
+      "kind": "stagger",
+      "input": {
+        "base": 0.8,
+        "component": 0.9
+      },
+      "expected": 0.2
+    },
+    {
+      "id": "E01",
+      "kind": "elemental",
+      "input": {
+        "base": 1000,
+        "damage": 0.4,
+        "resistance": 0.25
+      },
+      "expected": 1150
+    },
+    {
+      "id": "E02",
+      "kind": "elemental",
+      "input": {
+        "base": 1000,
+        "damage": 0.2,
+        "allDamage": 0.1,
+        "resistance": 0.5,
+        "allResistance": 0.1
+      },
+      "expected": 700
+    },
+    {
+      "id": "E03",
+      "kind": "elemental",
+      "input": {
+        "base": 1000,
+        "damage": 0.1,
+        "resistance": 1.5
+      },
+      "expected": 250
+    },
+    {
+      "id": "E04",
+      "kind": "elemental",
+      "input": {
+        "base": 1000,
+        "damage": 0.4,
+        "resistance": 0.9,
+        "neutral": true
+      },
+      "expected": 1000
+    },
+    {
+      "id": "E05",
+      "kind": "elemental",
+      "input": {
+        "base": 1000,
+        "damage": 1.8,
+        "resistance": 1.2
+      },
+      "expected": 1600
+    },
+    {
+      "id": "H01",
+      "kind": "healing",
+      "input": {
+        "base": 1000,
+        "outgoing": 0.3,
+        "incoming": 0.2,
+        "missing": 2000,
+        "source": "skill"
+      },
+      "expected": 1560
+    },
+    {
+      "id": "H02",
+      "kind": "healing",
+      "input": {
+        "base": 1000,
+        "outgoing": 0.3,
+        "incoming": 0.2,
+        "missing": 900,
+        "source": "skill"
+      },
+      "expected": 900
+    },
+    {
+      "id": "H03",
+      "kind": "healing",
+      "input": {
+        "base": 100,
+        "outgoing": 0.3,
+        "incoming": 0.2,
+        "missing": 2000,
+        "source": "lifesteal"
+      },
+      "expected": 120
+    },
+    {
+      "id": "H04",
+      "kind": "healing",
+      "input": {
+        "base": 100,
+        "outgoing": 0.3,
+        "incoming": 0.2,
+        "missing": 2000,
+        "source": "regeneration"
+      },
+      "expected": 120
+    },
+    {
+      "id": "H05",
+      "kind": "healing",
+      "input": {
+        "base": 1000,
+        "outgoing": 0.3,
+        "incoming": -0.5,
+        "missing": 2000,
+        "source": "skill"
+      },
+      "expected": 650
+    },
+    {
+      "id": "H06",
+      "kind": "healing",
+      "input": {
+        "base": 100,
+        "outgoing": 1,
+        "incoming": 1,
+        "missing": 2000,
+        "source": "skill",
+        "alive": false
+      },
+      "expected": 0
+    },
+    {
+      "id": "H07",
+      "kind": "healing",
+      "input": {
+        "base": 100,
+        "outgoing": 0.5,
+        "incoming": 0.25,
+        "missing": 2000,
+        "source": "skill",
+        "self": true
+      },
+      "expected": 187.5
+    }
+  ]
+}
