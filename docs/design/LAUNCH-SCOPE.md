@@ -1,0 +1,42 @@
+# Launch scope and player journey
+
+Status: owner-approved playability-first production principle (2026-12-02); proposed launch scope and sequence below. P0/I public launch is the existing working rollout target, not a release date. Exact content counts, pacing and optional feature decisions remain open. See [roadmap](DEVELOPMENT-ROADMAP.md).
+
+## Production principle
+Build entertaining, playable graybox gameplay before full visual polish. Use simple readable blockouts, temporary rigs/weapon meshes, placeholder sounds/VFX, functional UI and authored action timing. Motion, impact, enemy feedback, clear telegraphs and responsiveness are part of gameplay, not optional late polish. Never use visual completion as a proxy for gameplay quality. Replace assets behind stable data and presentation interfaces, not by rewriting combat rules. Owner wants this approach to accelerate development; no public release promise.
+
+## Scope boundaries
+| System | Internal prototype / vertical slice | Public launch working target | Later / unresolved |
+|---|---|---|---|
+| Character | One persistent profile, temporary character selection and basic customization | One customizable character, presets, class identity | Race/origin mechanics undecided |
+| Classes | Warrior and Cleric representative melee/support pair; Mage added to test elements | Five P0 + five PI disciplines, learn and retain ancestors; two classes/weapons | PII/III and hybrids, special disciplines |
+| Combat | Core chains, three ordinary slots, auto movement, shared Energy, swapping, basic defensive stats, Armor and boss tells | All launch stats, skill/passive/talent effects, elemental reactions, supported active interventions | Full free-movement manual action RPG |
+| Progression | Fast debug-only leveling, real earn/spend/save path | Independent account/lineage/mastery curves; P0 80, PI 120; talent unlock 20, first TP 21; normal acquisition and promotion | PII+ content; debug XP never ships |
+| World | One graybox adventure area, dungeon, boss and next-area gate | Multiple complete maps/dungeons and one promotion trial per lineage as appropriate; counts TBD | Further regions and modes |
+| Loot & economy | XP/Gold, equipable reward, skill-slot upgrade, test talent graph | Gear, reforge/recast, skills and companions, summon guarantees, resources, offline cap 24h/no equipment | Advanced relics/Enhancements PII, awakened skills PIII |
+| Companions | Temporary pet to validate independent attack and move hooks after main loop | Pets accessible at start; customizable moves in P0; mounts early PI | Mythic moves and other later systems |
+| Co-op | Single-player first, then two clients through identical slice | Up to 4 world players; guilds established direction | Exact guild/raid launch depth to decide; raids 6/8 planned |
+| Presentation | Readable placeholders, functional mobile-sized HUD and obvious telegraphs | Cohesive art/animation/audio/UI, accessibility and performance | Cosmetic expansion |
+| Live/optional | No real-money transactions in test fixtures | Transparent earned alternatives, purchase safety and current Roblox policy review before monetization | Direct PvP, trading, professions, housing not assumed launch features |
+
+The prototype class selection is a recommendation only. Warrior + Cleric tests physical damage, blocking, Armor, healing, compatible Shield and nonshared Sword/Tome transitions; Mage tests magic/element mechanics once the resolver supports them. Starting loadout/unlock details are not locked by test fixtures.
+
+## Player journey to design and validate
+| Beat | Player experience | Evidence of readiness |
+|---|---|---|
+| First entry | Create/customize persistent character, choose foundation, receive guaranteed Core and functional kit | New profile is valid without paid purchases or external commands |
+| First combat | Start auto-combat, see target selection, pursuit, Core chains and active skill use; collect loot | Auto clears approachable groups; player understands what is happening without stat knowledge |
+| First improvement | Equip reward, level skill slot, see difference against same enemy | Improvement measurable, readable and saved |
+| First build decision | Introduce second class/weapon and optional build editing at suitable milestone | Both classes valid with two shared weapons; no mandatory complex optimization |
+| Early talent progression | General talent unlock at 20, first earned TP at 21; choose native or universal; show free investment milestone track | Whole TP accounting, exact eligibility; no forced class-tree spending |
+| First challenge | Tougher group/elite, armor and telegraphed enemy mechanic | Difference between stronger build and useful intervention observable |
+| First dungeon | Enter and traverse actual rooms, defeat boss, receive first-clear loot and unlock next map | Repeat dungeon farm and boss-only ten-minute respawn; no paid success |
+| Returning session | Save/rejoin; eligible offline XP/Gold/materials once, no equipment/new clears | No overlapping accrual or duplicate reward; understandable return summary |
+| P0 completion | Reach lineage cap 80 and appropriate mastery/adventure/trial conditions | Promotion trial auto-clearable with sufficient power; no forced paid or manual gate |
+| First Prestige | Unlock distinct discipline, reset only lineage displayed stage level to 1, retain prior investment and skills; PI stage cap 120 | No lost inventory/mastery/TP; inherited skill compatibility, correct entry TP, expansion unlock |
+| Beyond first Prestige | Early mount, richer builds, co-op/optional guild activities and repeatable challenges | Long-term goals and appropriate rewards without forcing all systems on novice |
+
+First session/day/week durations, exact milestones other than approved talent and lineage caps, first region identity, count of maps and stages, and first boss mechanics remain tuning/owner decisions. Validate duration through instrumented play rather than treating test speed as launch pacing.
+
+## Fun-first gates
+Prototype is promising only if the player can tell why combat succeeds/fails, auto movement and switching feel continuous rather than waiting, upgrades produce perceptible improvements, a second build is worth trying, and a boss interaction creates a meaningful choice. Use repeated human Studio playtests plus traces; no subjective scores claimed before testing. Placeholders should be clear enough to evaluate these goals. Only then scale content and final presentation. See [first slice handoff](FIRST-PLAYABLE.md).
