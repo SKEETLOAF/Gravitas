@@ -8,16 +8,6 @@
     "slotLevel": 1,
     "skillLevelRate": 0.025,
     "starMaxBonus": 0.1,
-    "tiers": {
-      "Normal": 1,
-      "Rare": 1.25,
-      "Legendary": 1.5
-    },
-    "native": {
-      "Normal": 1,
-      "Rare": 1.1,
-      "Legendary": 1.2
-    },
     "gearMainUnits": {
       "weapon": 12,
       "armor": 8,
@@ -34,7 +24,21 @@
     "secondaryMainFraction": 0.3,
     "secondarySoftUnitsAt80": 4,
     "softChanceUnit": 0.0025,
-    "energyRegen": 4
+    "energyRegen": 4,
+    "ordinaryActiveRarityMultiplier": {
+      "Normal": {
+        "Normal": 1,
+        "Rare": 1.25,
+        "Legendary": 1.5
+      },
+      "Rare": {
+        "Rare": 1.4,
+        "Legendary": 1.75
+      },
+      "Legendary": {
+        "Legendary": 2
+      }
+    }
   },
   "natural": {
     "health": 840,
@@ -526,13 +530,23 @@
     },
     {
       "name": "Legendary native max-tier zero stars",
-      "actual": 1.7999999999999998,
-      "expected": 1.8
+      "actual": 2,
+      "expected": 2
     },
     {
       "name": "Normal max stars to Rare minimum positive",
       "actual": 1,
       "expected": 1
+    },
+    {
+      "name": "Rare native starting tier zero stars",
+      "actual": 1.4,
+      "expected": 1.4
+    },
+    {
+      "name": "Rare native max-tier zero stars",
+      "actual": 1.75,
+      "expected": 1.75
     }
   ],
   "limitations": "Level-20 Warrior primary/Cleric secondary with common gear. No equipped talents, pet, proficiency stats, weapon skills, crit/block, class trait/passive, healing rotation, actual movement, enemy interrupts, or reaction simulation. Analytical continuous-time rate model only; no actual combat scheduler or Roblox execution."
