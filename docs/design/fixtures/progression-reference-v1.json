@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 1,
+  "status": "prototype_only",
+  "description": "Illustrative continuous progression curves, normalized matched-content online combat XP rates and pre-external main-stat snapshots. Time is reference productive farming time, not wall-clock or promised launch pacing. No promotion gates, offline, quests, bonuses or catch-up in stage totals. Stats are candidate fixture values only.",
+  "config": {
+    "xpBase": 100,
+    "xpLevelDivisor": 10,
+    "xpExponent": 1.6,
+    "referenceSecondsBase": 25,
+    "referenceSecondsPerLevel": 3,
+    "mainPowerPerTenLevels": 1.18,
+    "energyGrowthPerLevel": 0.003,
+    "shared": {
+      "health": 300,
+      "energy": 60,
+      "atk": 20,
+      "matk": 20,
+      "def": 10,
+      "mdef": 10
+    },
+    "unit": {
+      "health": 40,
+      "energy": 5,
+      "atk": 4,
+      "matk": 4,
+      "def": 3,
+      "mdef": 3
+    },
+    "profiles": {
+      "warrior": {
+        "health": 5,
+        "energy": 2,
+        "atk": 4,
+        "matk": 1,
+        "def": 4,
+        "mdef": 2
+      },
+      "cleric": {
+        "health": 3,
+        "energy": 3,
+        "atk": 1,
+        "matk": 4,
+        "def": 3,
+        "mdef": 4
+      },
+      "mage": {
+        "health": 2,
+        "energy": 5,
+        "atk": 1,
+        "matk": 5,
+        "def": 2,
+        "mdef": 3
+      }
+    }
+  },
+  "milestones": [
+    {
+      "referenceLevel": 1,
+      "XPToNext": 100,
+      "referenceSecondsPerLevel": 25,
+      "referenceCombatXPPerMinute": 240,
+      "powerIndex": 1
+    },
+    {
+      "referenceLevel": 10,
+      "XPToNext": 279,
+      "referenceSecondsPerLevel": 52,
+      "referenceCombatXPPerMinute": 321.9230769230769,
+      "powerIndex": 1.160630038870159
+    },
+    {
+      "referenceLevel": 20,
+      "XPToNext": 549,
+      "referenceSecondsPerLevel": 82,
+      "referenceCombatXPPerMinute": 401.7073170731707,
+      "powerIndex": 1.3695434458667872
+    },
+    {
+      "referenceLevel": 21,
+      "XPToNext": 580,
+      "referenceSecondsPerLevel": 85,
+      "referenceCombatXPPerMinute": 409.4117647058824,
+      "powerIndex": 1.3923999999999999
+    },
+    {
+      "referenceLevel": 40,
+      "XPToNext": 1271,
+      "referenceSecondsPerLevel": 142,
+      "referenceCombatXPPerMinute": 537.0422535211268,
+      "powerIndex": 1.9069522940249144
+    },
+    {
+      "referenceLevel": 60,
+      "XPToNext": 2199,
+      "referenceSecondsPerLevel": 202,
+      "referenceCombatXPPerMinute": 653.1683168316831,
+      "powerIndex": 2.655240374200291
+    },
+    {
+      "referenceLevel": 79,
+      "XPToNext": 3245,
+      "referenceSecondsPerLevel": 259,
+      "referenceCombatXPPerMinute": 751.7374517374517,
+      "powerIndex": 3.636467051686884
+    },
+    {
+      "referenceLevel": 80,
+      "XPToNext": 3304,
+      "referenceSecondsPerLevel": 262,
+      "referenceCombatXPPerMinute": 756.6412213740458,
+      "powerIndex": 3.6971566970364846
+    },
+    {
+      "referenceLevel": 100,
+      "XPToNext": 4570,
+      "referenceSecondsPerLevel": 322,
+      "referenceCombatXPPerMinute": 851.5527950310559,
+      "powerIndex": 5.1479209849536005
+    },
+    {
+      "referenceLevel": 150,
+      "XPToNext": 8361,
+      "referenceSecondsPerLevel": 472,
+      "referenceCombatXPPerMinute": 1062.8389830508474,
+      "powerIndex": 11.777196164721092
+    },
+    {
+      "referenceLevel": 198,
+      "XPToNext": 12751,
+      "referenceSecondsPerLevel": 616,
+      "referenceCombatXPPerMinute": 1241.9805194805194,
+      "powerIndex": 26.066069202706572
+    },
+    {
+      "referenceLevel": 199,
+      "XPToNext": 12850,
+      "referenceSecondsPerLevel": 619,
+      "referenceCombatXPPerMinute": 1245.5573505654281,
+      "powerIndex": 26.50109046732565
+    },
+    {
+      "referenceLevel": 348,
+      "XPToNext": 30498,
+      "referenceSecondsPerLevel": 1066,
+      "referenceCombatXPPerMinute": 1716.5853658536585,
+      "powerIndex": 312.1085410127144
+    }
+  ],
+  "stages": [
+    {
+      "p": 0,
+      "cap": 80,
+      "entry": 1,
+      "end": 80,
+      "levelUps": 79,
+      "XP": 111110,
+      "referenceMinutes": 186.96666666666667,
+      "referenceHours": 3.116111111111111
+    },
+    {
+      "p": 1,
+      "cap": 120,
+      "entry": 80,
+      "end": 199,
+      "levelUps": 119,
+      "XP": 910134,
+      "referenceMinutes": 870.6833333333333,
+      "referenceHours": 14.511388888888888
+    },
+    {
+      "p": 2,
+      "cap": 150,
+      "entry": 199,
+      "end": 348,
+      "levelUps": 149,
+      "XP": 3150773,
+      "referenceMinutes": 2088.483333333333,
+      "referenceHours": 34.808055555555555
+    }
+  ],
+  "examples": [
+    {
+      "L": 1,
+      "p": "warrior",
+      "s": null,
+      "stats": {
+        "health": 500,
+        "energy": 70,
+        "atk": 36,
+        "matk": 24,
+        "def": 22,
+        "mdef": 16
+      }
+    },
+    {
+      "L": 1,
+      "p": "warrior",
+      "s": "cleric",
+      "stats": {
+        "health": 560,
+        "energy": 77.5,
+        "atk": 38,
+        "matk": 32,
+        "def": 26.5,
+        "mdef": 22
+      }
+    },
+    {
+      "L": 1,
+      "p": "warrior",
+      "s": "warrior",
+      "stats": {
+        "health": 600,
+        "energy": 75,
+        "atk": 44,
+        "matk": 26,
+        "def": 28,
+        "mdef": 19
+      }
+    },
+    {
+      "L": 20,
+      "p": "warrior",
+      "s": "cleric",
+      "stats": {
+        "health": 766.9443296854008,
+        "energy": 81.91749999999999,
+        "atk": 52.04265094293791,
+        "matk": 43.82539026773719,
+        "def": 36.29290131546986,
+        "mdef": 30.12995580906932
+      }
+    },
+    {
+      "L": 80,
+      "p": "warrior",
+      "s": "cleric",
+      "stats": {
+        "health": 2070.4077503404314,
+        "energy": 95.8675,
+        "atk": 140.4919544873864,
+        "matk": 118.30901430516751,
+        "def": 97.97465247146684,
+        "mdef": 81.33744733480266
+      }
+    },
+    {
+      "L": 199,
+      "p": "warrior",
+      "s": "cleric",
+      "stats": {
+        "health": 14840.610661702363,
+        "energy": 123.53499999999998,
+        "atk": 1007.0414377583747,
+        "matk": 848.0348949544208,
+        "def": 702.2788973841297,
+        "mdef": 583.0239902811643
+      }
+    }
+  ]
+}
