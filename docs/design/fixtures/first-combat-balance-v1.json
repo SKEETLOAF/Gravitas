@@ -1,0 +1,539 @@
+{
+  "schemaVersion": 1,
+  "status": "prototype_only_not_runtime_tested",
+  "config": {
+    "level": 20,
+    "mainScale": 1.5,
+    "defenseK": 150,
+    "slotLevel": 1,
+    "skillLevelRate": 0.025,
+    "starMaxBonus": 0.1,
+    "tiers": {
+      "Normal": 1,
+      "Rare": 1.25,
+      "Legendary": 1.5
+    },
+    "native": {
+      "Normal": 1,
+      "Rare": 1.1,
+      "Legendary": 1.2
+    },
+    "gearMainUnits": {
+      "weapon": 12,
+      "armor": 8,
+      "accessory": 8
+    },
+    "mainUnit": {
+      "health": 10,
+      "energy": 2,
+      "atk": 1,
+      "matk": 1,
+      "def": 1,
+      "mdef": 1
+    },
+    "secondaryMainFraction": 0.3,
+    "secondarySoftUnitsAt80": 4,
+    "softChanceUnit": 0.0025,
+    "energyRegen": 4
+  },
+  "natural": {
+    "health": 840,
+    "energy": 82.15,
+    "atk": 57,
+    "matk": 48,
+    "def": 39.75,
+    "mdef": 33
+  },
+  "gear": [
+    {
+      "slot": "primary Sword",
+      "stat": "atk",
+      "units": 12,
+      "weight": 1,
+      "amount": 18
+    },
+    {
+      "slot": "secondary Shield",
+      "stat": "def",
+      "units": 12,
+      "weight": 0.5,
+      "amount": 9
+    },
+    {
+      "slot": "head",
+      "stat": "mdef",
+      "units": 8,
+      "weight": 1,
+      "amount": 12
+    },
+    {
+      "slot": "chest",
+      "stat": "health",
+      "units": 8,
+      "weight": 1,
+      "amount": 120
+    },
+    {
+      "slot": "hands",
+      "stat": "matk",
+      "units": 8,
+      "weight": 1,
+      "amount": 12
+    },
+    {
+      "slot": "legs",
+      "stat": "def",
+      "units": 8,
+      "weight": 1,
+      "amount": 12
+    },
+    {
+      "slot": "feet",
+      "stat": "def",
+      "units": 8,
+      "weight": 1,
+      "amount": 12
+    },
+    {
+      "slot": "necklace",
+      "stat": "matk",
+      "units": 8,
+      "weight": 1,
+      "amount": 12
+    },
+    {
+      "slot": "ring",
+      "stat": "health",
+      "units": 8,
+      "weight": 1,
+      "amount": 120
+    }
+  ],
+  "stats": {
+    "health": 1080,
+    "energy": 82.15,
+    "atk": 75,
+    "matk": 72,
+    "def": 72.75,
+    "mdef": 45
+  },
+  "skills": [
+    {
+      "id": "warrior.martial_discipline",
+      "name": "Martial Discipline",
+      "class": "Warrior",
+      "kind": "core",
+      "weapon": [
+        "Sword",
+        "Shield"
+      ],
+      "stat": "atk",
+      "coefficients": [
+        0.65,
+        0.7,
+        0.75,
+        1.1
+      ],
+      "breakUnits": [
+        2,
+        2,
+        3,
+        5
+      ],
+      "time": 2.05,
+      "energy": 0,
+      "cooldown": 0,
+      "notes": "4-hit chain incl 0.35s finisher recovery; exact per-hit times/Block buff require action fixture"
+    },
+    {
+      "id": "warrior.cleave",
+      "name": "Cleave",
+      "class": "Warrior",
+      "kind": "active",
+      "native": "Normal",
+      "weapon": [
+        "Sword"
+      ],
+      "stat": "atk",
+      "coefficient": 1.8,
+      "breakUnits": 4,
+      "time": 0.65,
+      "energy": 12,
+      "cooldown": 5,
+      "notes": "per target; area geometry TBD"
+    },
+    {
+      "id": "warrior.shield_bash",
+      "name": "Shield Bash",
+      "class": "Warrior",
+      "kind": "active",
+      "native": "Normal",
+      "weapon": [
+        "Shield"
+      ],
+      "stat": "atk",
+      "coefficient": 1.2,
+      "breakUnits": 16,
+      "time": 0.65,
+      "energy": 14,
+      "cooldown": 7,
+      "notes": "displaces susceptible targets; distinct Armor pressure"
+    },
+    {
+      "id": "warrior.battle_cry",
+      "name": "Battle Cry",
+      "class": "Warrior",
+      "kind": "active",
+      "native": "Normal",
+      "weapon": [
+        "Sword",
+        "Shield"
+      ],
+      "time": 0.45,
+      "energy": 10,
+      "cooldown": 14,
+      "duration": 6,
+      "defenseBonus": 0.2,
+      "aggroBonus": 0.25,
+      "notes": "temporary DEF/MDEF and Aggro; no HP damage"
+    },
+    {
+      "id": "cleric.luminous_verse",
+      "name": "Luminous Verse",
+      "class": "Cleric",
+      "kind": "core",
+      "weapon": [
+        "Tome",
+        "Shield"
+      ],
+      "stat": "matk",
+      "coefficients": [
+        0.6,
+        0.65,
+        0.75,
+        1
+      ],
+      "breakUnits": [
+        1,
+        1,
+        2,
+        3
+      ],
+      "time": 2.2,
+      "energy": 0,
+      "cooldown": 0,
+      "notes": "neutral fixture baseline; native Core behavior and buff hooks checked separately"
+    },
+    {
+      "id": "cleric.smite",
+      "name": "Smite",
+      "class": "Cleric",
+      "kind": "active",
+      "native": "Normal",
+      "weapon": [
+        "Tome",
+        "Shield"
+      ],
+      "stat": "matk",
+      "element": "Light",
+      "coefficient": 1.9,
+      "breakUnits": 4,
+      "time": 0.6,
+      "energy": 12,
+      "cooldown": 5,
+      "notes": "applies Radiance with authored status data"
+    },
+    {
+      "id": "cleric.heal",
+      "name": "Heal",
+      "class": "Cleric",
+      "kind": "active",
+      "native": "Normal",
+      "weapon": [
+        "Tome",
+        "Shield"
+      ],
+      "stat": "matk",
+      "healCoefficient": 3,
+      "time": 0.65,
+      "energy": 16,
+      "cooldown": 7,
+      "notes": "actual heal capped by missing HP; source/target modifiers"
+    },
+    {
+      "id": "cleric.protect",
+      "name": "Protect",
+      "class": "Cleric",
+      "kind": "active",
+      "native": "Normal",
+      "weapon": [
+        "Shield"
+      ],
+      "stat": "matk",
+      "shieldCoefficient": 2.5,
+      "time": 0.45,
+      "energy": 14,
+      "cooldown": 10,
+      "duration": 5,
+      "blockBonus": 0.15,
+      "notes": "no healing modifiers; Block bonus only while shield remains"
+    },
+    {
+      "id": "mage.arcane_sequence",
+      "name": "Arcane Sequence",
+      "class": "Mage",
+      "kind": "core",
+      "weapon": [
+        "Magic Staff",
+        "Tome"
+      ],
+      "stat": "matk",
+      "coefficients": [
+        0.65,
+        0.7,
+        0.8,
+        1.2
+      ],
+      "breakUnits": [
+        1,
+        1,
+        2,
+        3
+      ],
+      "time": 2.2,
+      "energy": 0,
+      "cooldown": 0,
+      "notes": "neutral magical chain; Spellweaver omitted in arithmetic"
+    },
+    {
+      "id": "mage.firebolt",
+      "name": "Firebolt",
+      "class": "Mage",
+      "kind": "active",
+      "native": "Normal",
+      "weapon": [
+        "Magic Staff",
+        "Tome"
+      ],
+      "stat": "matk",
+      "element": "Fire",
+      "coefficient": 1.65,
+      "periodicCoefficient": 0.2,
+      "periodicTicks": 3,
+      "breakUnits": 3,
+      "time": 0.55,
+      "energy": 10,
+      "cooldown": 4,
+      "notes": "DoT component illustrative Burn payload; no duplicate status or reaction from ticks"
+    },
+    {
+      "id": "mage.frost_lance",
+      "name": "Frost Lance",
+      "class": "Mage",
+      "kind": "active",
+      "native": "Normal",
+      "weapon": [
+        "Magic Staff",
+        "Tome"
+      ],
+      "stat": "matk",
+      "element": "Cold",
+      "coefficient": 1.6,
+      "breakUnits": 7,
+      "time": 0.65,
+      "energy": 14,
+      "cooldown": 6,
+      "notes": "Chill; armored control fallback requires explicit event"
+    },
+    {
+      "id": "mage.arcane_pulse",
+      "name": "Arcane Pulse",
+      "class": "Mage",
+      "kind": "active",
+      "native": "Normal",
+      "weapon": [
+        "Magic Staff",
+        "Tome"
+      ],
+      "stat": "matk",
+      "coefficient": 1.7,
+      "breakUnits": 4,
+      "time": 0.6,
+      "energy": 14,
+      "cooldown": 6,
+      "notes": "neutral AoE; no status"
+    }
+  ],
+  "enemies": [
+    {
+      "id": "normal_melee",
+      "name": "Melee grunt",
+      "level": 20,
+      "health": 360,
+      "def": 15,
+      "mdef": 15,
+      "armor": 0,
+      "attack": 45,
+      "attackInterval": 1.6,
+      "xp": 10
+    },
+    {
+      "id": "normal_ranged",
+      "name": "Ranged attacker",
+      "level": 20,
+      "health": 300,
+      "def": 10,
+      "mdef": 20,
+      "armor": 0,
+      "attack": 35,
+      "attackInterval": 2,
+      "xp": 10
+    },
+    {
+      "id": "elite",
+      "name": "Armored elite",
+      "level": 20,
+      "health": 2200,
+      "def": 45,
+      "mdef": 30,
+      "armor": 90,
+      "attack": 85,
+      "attackInterval": 2,
+      "xp": 50
+    },
+    {
+      "id": "boss",
+      "name": "Dungeon guardian",
+      "level": 20,
+      "health": 5400,
+      "def": 60,
+      "mdef": 45,
+      "armor": 240,
+      "attack": 115,
+      "attackInterval": 2.4,
+      "xp": 200
+    }
+  ],
+  "estimates": [
+    {
+      "enemy": "normal_melee",
+      "coreOnlyDps": 106.43015521064302,
+      "coreOnlySeconds": 3.3825,
+      "approxSustainedDps": 113.5428408626392,
+      "approxSeconds": 3.1706094128428357,
+      "incomingSingleDps": 18.939393939393938
+    },
+    {
+      "enemy": "normal_ranged",
+      "coreOnlyDps": 109.75609756097562,
+      "coreOnlySeconds": 2.733333333333333,
+      "approxSustainedDps": 117.09105463959666,
+      "approxSeconds": 2.5621086164386555,
+      "incomingSingleDps": 11.784511784511784
+    },
+    {
+      "enemy": "elite",
+      "coreOnlyDps": 90.05628517823641,
+      "coreOnlySeconds": 24.429166666666664,
+      "approxSustainedDps": 96.07471149915625,
+      "approxSeconds": 22.898845759420478,
+      "incomingSingleDps": 28.61952861952862
+    },
+    {
+      "enemy": "boss",
+      "coreOnlyDps": 83.62369337979095,
+      "coreOnlySeconds": 64.57499999999999,
+      "approxSustainedDps": 89.21223210635937,
+      "approxSeconds": 60.52981606336323,
+      "incomingSingleDps": 32.26711560044894
+    }
+  ],
+  "analysis": {
+    "rawCore": 240,
+    "baseCoreDps": 117.07317073170732,
+    "rawCleave": 135,
+    "rawBash": 90,
+    "activeOccupancy": 0.255,
+    "attackEnergyPerSec": 5.114285714285715,
+    "energyRegen": 4,
+    "sustainFactor": 0.7821229050279329,
+    "rawDps": 127.07665505226481,
+    "sustainableRawDps": 124.89712494890311,
+    "breakRate": 7.099604850797112,
+    "eliteBreakSeconds": 12.676761860893595,
+    "bossBreakSeconds": 33.80469829571626
+  },
+  "checks": [
+    {
+      "name": "gear health",
+      "actual": 1080,
+      "expected": 1080
+    },
+    {
+      "name": "gear ATK",
+      "actual": 75,
+      "expected": 75
+    },
+    {
+      "name": "gear MATK",
+      "actual": 72,
+      "expected": 72
+    },
+    {
+      "name": "gear DEF",
+      "actual": 72.75,
+      "expected": 72.75
+    },
+    {
+      "name": "gear MDEF",
+      "actual": 45,
+      "expected": 45
+    },
+    {
+      "name": "core raw",
+      "actual": 240,
+      "expected": 240
+    },
+    {
+      "name": "Cleave raw",
+      "actual": 135,
+      "expected": 135
+    },
+    {
+      "name": "Cleave vs grunt",
+      "actual": 122.72727272727273,
+      "expected": 122.72727272727273
+    },
+    {
+      "name": "heal raw",
+      "actual": 216,
+      "expected": 216
+    },
+    {
+      "name": "shield",
+      "actual": 180,
+      "expected": 180
+    },
+    {
+      "name": "heal with +30% outgoing +20% incoming",
+      "actual": 336.96,
+      "expected": 336.96
+    },
+    {
+      "name": "Normal max-tier at zero stars",
+      "actual": 1.5,
+      "expected": 1.5
+    },
+    {
+      "name": "Legendary native max-tier zero stars",
+      "actual": 1.7999999999999998,
+      "expected": 1.8
+    },
+    {
+      "name": "Normal max stars to Rare minimum positive",
+      "actual": 1,
+      "expected": 1
+    }
+  ],
+  "limitations": "Level-20 Warrior primary/Cleric secondary with common gear. No equipped talents, pet, proficiency stats, weapon skills, crit/block, class trait/passive, healing rotation, actual movement, enemy interrupts, or reaction simulation. Analytical continuous-time rate model only; no actual combat scheduler or Roblox execution."
+}
