@@ -4,6 +4,8 @@ Owner accepted conceptual direction 2026-11-27. Latest class effect drafts below
 
 **Template revision:** P0 layouts remain valid. The P I effects and nine-node schedules below (including promotion class documents) are prior working drafts, not implementation-ready under the owner-directed 2–11 TP range. Proposed new P I template has seven purchased class nodes per route and six universal nodes, with equal 30 TP completion budget; consolidate/reallocate prior nodes and review high-cost effects before migrating. See [current templates](TALENTS.md#uniform-node-templates).
 
+**Major talent standard:** each complete class route and universal section contains at least two substantive major talents. Revised PI price candidates are class 2,2,3,3,4,7,9 and universal 2,3,4,5,7,9. Existing nine-node PI drafts are historical working effect layouts pending migration; preserve useful effects and strengthen major mechanics rather than inflate their prices. Major nodes need not be terminal; varied early and late placements encouraged. See TALENTS.md.
+
 ## Warrior
 Innate: Block Chance, Break Power. [Kit](classes/WARRIOR.md).
 
