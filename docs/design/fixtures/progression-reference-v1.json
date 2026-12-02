@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "status": "prototype_only",
-  "description": "Owner-directed linear XP requirement starting at level zero, using candidate base 100 and increment 10. P0 starts at zero for the brief tutorial, which advances the new player to level one; all subsequent ordinary prestige stages start at one (owner-confirmed). Pre-external stat snapshots remain prototype data. No reward rates or launch timing assumed.",
+  "description": "Owner-directed linear XP requirement starting at level zero, using candidate base 100 and increment 10. P0 starts at zero for the brief tutorial, which advances the new player to level one; all subsequent ordinary prestige stages start at one (owner-confirmed). Pre-external stat snapshots remain prototype data. No reward rates or launch timing assumed. Historical exponential natural-stat examples; use progression-reference-v2.json for proposed current reward/growth tuning. XP boundaries and tutorial convention remain valid.",
   "config": {
     "xpBase": 100,
     "mainPowerPerTenLevels": 1.18,
