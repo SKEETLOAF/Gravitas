@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "status": "specification_only_not_executed",
+  "description": "Acceptance scenarios for ACTION-AUTOMATION.md. Translate into deterministic Luau tests and Studio playtests; these are not results.",
+  "prototypeConfig": {
+    "maxMacroSteps": 24,
+    "chaseAttemptSeconds": 2,
+    "emptyScanPollSeconds": 0.1,
+    "basicFinisherRecoverySeconds": 0.35,
+    "minimumCommitLockSeconds": 0.12,
+    "swapCooldownSeconds": 0.5
+  },
+  "cases": [
+    {
+      "id": "A01",
+      "name": "Ordinary combo",
+      "setup": "Live unarmored target, sufficient Energy, legal weapon; Core hit then active at legal window.",
+      "expected": "Both commit in order; active emits authored Impulse; Core index resets; no free extra hit."
+    },
+    {
+      "id": "A02",
+      "name": "Locked action",
+      "setup": "Attempt active before required impact/cancel window.",
+      "expected": "Defer; no payment, cursor advance or cooldown reset until legal boundary."
+    },
+    {
+      "id": "A03",
+      "name": "Armored target",
+      "setup": "Eligible Impulse and active against intact Armor.",
+      "expected": "No ordinary stagger/displacement; player extension remains legal; skill damage and authored Break resolve separately."
+    },
+    {
+      "id": "A04",
+      "name": "Finisher and pursuit",
+      "setup": "Core finisher displaces live target; legal swap to ranged class.",
+      "expected": "Swap preserves target and uses incoming effective range; no teleport or forced melee pursuit."
+    },
+    {
+      "id": "A05",
+      "name": "Cooldown skip",
+      "setup": "Macro ACTIVE1 on cooldown, ACTIVE2 ready.",
+      "expected": "Skip first without payment; commit second once; next pass reevaluates first."
+    },
+    {
+      "id": "A06",
+      "name": "Energy starvation",
+      "setup": "All ordinary actives cost more than remaining Energy.",
+      "expected": "Skip unavailable; free Core fallback when legal; no negative Energy or busy loop."
+    },
+    {
+      "id": "A07",
+      "name": "Invalid range at impact",
+      "setup": "Committed attack, target moves outside legal hit geometry.",
+      "expected": "No damage or hit-dependent proc; committed cost and cooldown remain."
+    },
+    {
+      "id": "A08",
+      "name": "Invalid range at commitment",
+      "setup": "Target unreachable; finite approach budget expires.",
+      "expected": "No committed cost; skip step/choose another legal target; bounded retry."
+    },
+    {
+      "id": "A09",
+      "name": "Target death",
+      "setup": "Target dies between request and commitment.",
+      "expected": "Discard uncommitted intent, reacquire; no cost."
+    },
+    {
+      "id": "A10",
+      "name": "Shared cooldown",
+      "setup": "Identical inherited skill equipped in both slots; cast then swap.",
+      "expected": "HP/Energy preserved; second copy unavailable until same cooldown expires."
+    },
+    {
+      "id": "A11",
+      "name": "Swap cooldown",
+      "setup": "Swap at t=0; request reverse at t=0.3 then t=0.5 with legal state.",
+      "expected": "First reverse rejected/deferred, second eligible; no reset of skill cooldown."
+    },
+    {
+      "id": "A12",
+      "name": "Same-class specialization",
+      "setup": "Two loadouts of same class; legal swap.",
+      "expected": "Switch loadout, one Trait identity and shared resources; proposed normal 0.5s baseline."
+    },
+    {
+      "id": "A13",
+      "name": "Single class",
+      "setup": "Second class locked; macro contains SWAP.",
+      "expected": "Skip locked swap and continue valid steps."
+    },
+    {
+      "id": "A14",
+      "name": "Weapon draw",
+      "setup": "Sword wielded; compatible equipped Shield required by active.",
+      "expected": "Draw Shield before commit; revalidate; no cooldown or chain reset merely for draw."
+    },
+    {
+      "id": "A15",
+      "name": "Incompatible inherited skill",
+      "setup": "Learned skill requires family not equipped or not eligible.",
+      "expected": "Skip with reason; no forced third weapon or invalid damage."
+    },
+    {
+      "id": "A16",
+      "name": "Heal selection",
+      "setup": "Self 80% HP, eligible ally 45%, another 45% with less missing HP.",
+      "expected": "Select lower-ratio ally with greater missing HP; stable ID tie-break."
+    },
+    {
+      "id": "A17",
+      "name": "No heal target",
+      "setup": "All eligible allies full HP; pure heal with no proactive value.",
+      "expected": "Skip; protective/buff skill separately evaluated."
+    },
+    {
+      "id": "A18",
+      "name": "Support Impulse",
+      "setup": "Heal ally with enemy in authored pulse area.",
+      "expected": "Healing and pulse resolve independently; enemy cannot be healed; pulse not automatically HP damage."
+    },
+    {
+      "id": "A19",
+      "name": "Macro fallback",
+      "setup": "Every step unavailable, valid target and Core ready.",
+      "expected": "At most one scan then Core fallback; no infinite swap/scan; cursor preserved after full-cycle skip."
+    },
+    {
+      "id": "A20",
+      "name": "Stop/resume",
+      "setup": "Stop while committed attack in flight; resume later.",
+      "expected": "No new auto actions while stopped; committed action follows normal resolution; same macro and cooldown state resumes."
+    },
+    {
+      "id": "A21",
+      "name": "Zone override",
+      "setup": "Player chooses legal safe zone during boss telegraph.",
+      "expected": "Pause conflicting chase, move at legal boundary; actual position checked at impact; resume/revalidate target."
+    },
+    {
+      "id": "A22",
+      "name": "Unreachable zone",
+      "setup": "Selected zone invalid or path cannot complete.",
+      "expected": "No teleport/immunity; bounded failure feedback and return to auto."
+    },
+    {
+      "id": "A23",
+      "name": "Clash timeout",
+      "setup": "Eligible clash expires without input.",
+      "expected": "Authored fallback only; release override; no indefinite stall."
+    },
+    {
+      "id": "A24",
+      "name": "Weak-point replay",
+      "setup": "Duplicate weak-point interaction or expired exposure.",
+      "expected": "Reject duplicate/stale input; no extra damage or rewards."
+    },
+    {
+      "id": "A25",
+      "name": "Death during override",
+      "setup": "Actor defeated while moving to zone.",
+      "expected": "Cancel uncommitted motion/interaction; no new combat; effects follow authored persistence."
+    },
+    {
+      "id": "A26",
+      "name": "Duplicate intent",
+      "setup": "Same request ID submitted twice.",
+      "expected": "One commit/payment/hit set; duplicate rejected."
+    },
+    {
+      "id": "A27",
+      "name": "Push blocked",
+      "setup": "Next stage cannot clear; last suitable stage eligible.",
+      "expected": "Farm previous eligible area after authored failure policy; no purchase or rejoin exploit."
+    },
+    {
+      "id": "A28",
+      "name": "Auto trial",
+      "setup": "Sufficient build power with no active input.",
+      "expected": "Trial can clear on auto; manual bonus not a hard gate."
+    },
+    {
+      "id": "A29",
+      "name": "Weapon skill identity",
+      "setup": "Weapon skill used then class swap.",
+      "expected": "Shared weapon cooldown persists; no gear swap."
+    },
+    {
+      "id": "A30",
+      "name": "Core miss",
+      "setup": "Core hit evaded at valid impact.",
+      "expected": "No hit-dependent trigger; chain progression follows authored action window."
+    },
+    {
+      "id": "A31",
+      "name": "Control lock",
+      "setup": "Actor hard-controlled while macro ready.",
+      "expected": "No step commits during lock; resume after legal recovery without rapid cursor churn."
+    },
+    {
+      "id": "A32",
+      "name": "Untrusted client",
+      "setup": "Request includes arbitrary damage/time or out-of-bounds target.",
+      "expected": "Server rejects or ignores untrusted result fields; authoritative geometry and damage only."
+    }
+  ]
+}
