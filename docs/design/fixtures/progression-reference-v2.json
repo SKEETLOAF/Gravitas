@@ -1,0 +1,472 @@
+{
+  "schemaVersion": 1,
+  "status": "prototype_only_owner_review",
+  "description": "Fixed per-enemy rewards by authored content reference level; pacing is a mathematical normal-enemy-only matched-content scenario, not a measured clear speed, launch target, or guaranteed reward. Main stat curve replaces earlier exponential proposal for this optional v2 baseline. No quests, boss respawn, loot, movement, offline, promotions or catch-up in pacing.",
+  "config": {
+    "xpBase": 100,
+    "xpIncrement": 10,
+    "normalXPBase": 6,
+    "normalXPLevelDivisor": 5,
+    "eliteRewardMultiplier": 5,
+    "bossRewardMultiplier": 20,
+    "assumedNormalKillsPerMinute": 18,
+    "mainGrowthPerLevel": 0.025,
+    "energyGrowthPerLevel": 0.003,
+    "softReferenceLevel": 80,
+    "softProficientUnits": 20,
+    "softNonProficientUnits": 5,
+    "softExternalReferenceUnits": 75,
+    "shared": [
+      300,
+      60,
+      20,
+      20,
+      10,
+      10
+    ],
+    "unit": [
+      40,
+      5,
+      4,
+      4,
+      3,
+      3
+    ],
+    "keys": [
+      "health",
+      "energy",
+      "atk",
+      "matk",
+      "def",
+      "mdef"
+    ],
+    "profiles": {
+      "warrior": [
+        5,
+        2,
+        4,
+        1,
+        4,
+        2
+      ],
+      "ranger": [
+        2,
+        4,
+        5,
+        2,
+        2,
+        3
+      ],
+      "mage": [
+        2,
+        5,
+        1,
+        5,
+        2,
+        3
+      ],
+      "assassin": [
+        3,
+        4,
+        5,
+        1,
+        2,
+        3
+      ],
+      "cleric": [
+        3,
+        3,
+        1,
+        4,
+        3,
+        4
+      ]
+    }
+  },
+  "milestones": [
+    {
+      "L": 0,
+      "xpToNext": 100,
+      "normalXP": 6,
+      "eliteXP": 30,
+      "bossXP": 120,
+      "mainGrowth": 1,
+      "energyGrowth": 1,
+      "softProgress": 0,
+      "warrior": {
+        "health": 500,
+        "energy": 70,
+        "atk": 36,
+        "matk": 24,
+        "def": 22,
+        "mdef": 16
+      },
+      "warriorCleric": {
+        "health": 560,
+        "energy": 77.5,
+        "atk": 38,
+        "matk": 32,
+        "def": 26.5,
+        "mdef": 22
+      },
+      "warriorSpecialized": {
+        "health": 600,
+        "energy": 75,
+        "atk": 44,
+        "matk": 26,
+        "def": 28,
+        "mdef": 19
+      }
+    },
+    {
+      "L": 1,
+      "xpToNext": 110,
+      "normalXP": 6,
+      "eliteXP": 30,
+      "bossXP": 120,
+      "mainGrowth": 1.025,
+      "energyGrowth": 1.003,
+      "softProgress": 0.024691358024691357,
+      "warrior": {
+        "health": 512.5,
+        "energy": 70.21,
+        "atk": 36.9,
+        "matk": 24.599999999999998,
+        "def": 22.549999999999997,
+        "mdef": 16.4
+      },
+      "warriorCleric": {
+        "health": 574,
+        "energy": 77.73249999999999,
+        "atk": 38.949999999999996,
+        "matk": 32.8,
+        "def": 27.162499999999998,
+        "mdef": 22.549999999999997
+      },
+      "warriorSpecialized": {
+        "health": 615,
+        "energy": 75.225,
+        "atk": 45.099999999999994,
+        "matk": 26.65,
+        "def": 28.699999999999996,
+        "mdef": 19.474999999999998
+      }
+    },
+    {
+      "L": 10,
+      "xpToNext": 200,
+      "normalXP": 8,
+      "eliteXP": 40,
+      "bossXP": 160,
+      "mainGrowth": 1.25,
+      "energyGrowth": 1.03,
+      "softProgress": 0.2222222222222222,
+      "warrior": {
+        "health": 625,
+        "energy": 72.10000000000001,
+        "atk": 45,
+        "matk": 30,
+        "def": 27.5,
+        "mdef": 20
+      },
+      "warriorCleric": {
+        "health": 700,
+        "energy": 79.825,
+        "atk": 47.5,
+        "matk": 40,
+        "def": 33.125,
+        "mdef": 27.5
+      },
+      "warriorSpecialized": {
+        "health": 750,
+        "energy": 77.25,
+        "atk": 55,
+        "matk": 32.5,
+        "def": 35,
+        "mdef": 23.75
+      }
+    },
+    {
+      "L": 20,
+      "xpToNext": 300,
+      "normalXP": 10,
+      "eliteXP": 50,
+      "bossXP": 200,
+      "mainGrowth": 1.5,
+      "energyGrowth": 1.06,
+      "softProgress": 0.4,
+      "warrior": {
+        "health": 750,
+        "energy": 74.2,
+        "atk": 54,
+        "matk": 36,
+        "def": 33,
+        "mdef": 24
+      },
+      "warriorCleric": {
+        "health": 840,
+        "energy": 82.15,
+        "atk": 57,
+        "matk": 48,
+        "def": 39.75,
+        "mdef": 33
+      },
+      "warriorSpecialized": {
+        "health": 900,
+        "energy": 79.5,
+        "atk": 66,
+        "matk": 39,
+        "def": 42,
+        "mdef": 28.5
+      }
+    },
+    {
+      "L": 40,
+      "xpToNext": 500,
+      "normalXP": 14,
+      "eliteXP": 70,
+      "bossXP": 280,
+      "mainGrowth": 2,
+      "energyGrowth": 1.12,
+      "softProgress": 0.6666666666666666,
+      "warrior": {
+        "health": 1000,
+        "energy": 78.4,
+        "atk": 72,
+        "matk": 48,
+        "def": 44,
+        "mdef": 32
+      },
+      "warriorCleric": {
+        "health": 1120,
+        "energy": 86.80000000000001,
+        "atk": 76,
+        "matk": 64,
+        "def": 53,
+        "mdef": 44
+      },
+      "warriorSpecialized": {
+        "health": 1200,
+        "energy": 84.00000000000001,
+        "atk": 88,
+        "matk": 52,
+        "def": 56,
+        "mdef": 38
+      }
+    },
+    {
+      "L": 60,
+      "xpToNext": 700,
+      "normalXP": 18,
+      "eliteXP": 90,
+      "bossXP": 360,
+      "mainGrowth": 2.5,
+      "energyGrowth": 1.18,
+      "softProgress": 0.8571428571428571,
+      "warrior": {
+        "health": 1250,
+        "energy": 82.6,
+        "atk": 90,
+        "matk": 60,
+        "def": 55,
+        "mdef": 40
+      },
+      "warriorCleric": {
+        "health": 1400,
+        "energy": 91.44999999999999,
+        "atk": 95,
+        "matk": 80,
+        "def": 66.25,
+        "mdef": 55
+      },
+      "warriorSpecialized": {
+        "health": 1500,
+        "energy": 88.5,
+        "atk": 110,
+        "matk": 65,
+        "def": 70,
+        "mdef": 47.5
+      }
+    },
+    {
+      "L": 80,
+      "xpToNext": 900,
+      "normalXP": 22,
+      "eliteXP": 110,
+      "bossXP": 440,
+      "mainGrowth": 3,
+      "energyGrowth": 1.24,
+      "softProgress": 1,
+      "warrior": {
+        "health": 1500,
+        "energy": 86.8,
+        "atk": 108,
+        "matk": 72,
+        "def": 66,
+        "mdef": 48
+      },
+      "warriorCleric": {
+        "health": 1680,
+        "energy": 96.1,
+        "atk": 114,
+        "matk": 96,
+        "def": 79.5,
+        "mdef": 66
+      },
+      "warriorSpecialized": {
+        "health": 1800,
+        "energy": 93,
+        "atk": 132,
+        "matk": 78,
+        "def": 84,
+        "mdef": 57
+      }
+    },
+    {
+      "L": 199,
+      "xpToNext": 2090,
+      "normalXP": 46,
+      "eliteXP": 230,
+      "bossXP": 920,
+      "mainGrowth": 5.9750000000000005,
+      "energyGrowth": 1.597,
+      "softProgress": 1.4265232974910393,
+      "warrior": {
+        "health": 2987.5000000000005,
+        "energy": 111.78999999999999,
+        "atk": 215.10000000000002,
+        "matk": 143.4,
+        "def": 131.45000000000002,
+        "mdef": 95.60000000000001
+      },
+      "warriorCleric": {
+        "health": 3346.0000000000005,
+        "energy": 123.7675,
+        "atk": 227.05,
+        "matk": 191.20000000000002,
+        "def": 158.3375,
+        "mdef": 131.45000000000002
+      },
+      "warriorSpecialized": {
+        "health": 3585.0000000000005,
+        "energy": 119.77499999999999,
+        "atk": 262.90000000000003,
+        "matk": 155.35000000000002,
+        "def": 167.3,
+        "mdef": 113.525
+      }
+    },
+    {
+      "L": 348,
+      "xpToNext": 3580,
+      "normalXP": 76,
+      "eliteXP": 380,
+      "bossXP": 1520,
+      "mainGrowth": 9.700000000000001,
+      "energyGrowth": 2.044,
+      "softProgress": 1.6261682242990654,
+      "warrior": {
+        "health": 4850.000000000001,
+        "energy": 143.08,
+        "atk": 349.20000000000005,
+        "matk": 232.8,
+        "def": 213.40000000000003,
+        "mdef": 155.20000000000002
+      },
+      "warriorCleric": {
+        "health": 5432.000000000001,
+        "energy": 158.41,
+        "atk": 368.6,
+        "matk": 310.40000000000003,
+        "def": 257.05,
+        "mdef": 213.40000000000003
+      },
+      "warriorSpecialized": {
+        "health": 5820.000000000001,
+        "energy": 153.3,
+        "atk": 426.80000000000007,
+        "matk": 252.20000000000002,
+        "def": 271.6,
+        "mdef": 184.3
+      }
+    },
+    {
+      "L": 497,
+      "xpToNext": 5070,
+      "normalXP": 105,
+      "eliteXP": 525,
+      "bossXP": 2100,
+      "mainGrowth": 13.425,
+      "energyGrowth": 2.491,
+      "softProgress": 1.7227036395147313,
+      "warrior": {
+        "health": 6712.5,
+        "energy": 174.37,
+        "atk": 483.3,
+        "matk": 322.20000000000005,
+        "def": 295.35,
+        "mdef": 214.8
+      },
+      "warriorCleric": {
+        "health": 7518,
+        "energy": 193.0525,
+        "atk": 510.15000000000003,
+        "matk": 429.6,
+        "def": 355.76250000000005,
+        "mdef": 295.35
+      },
+      "warriorSpecialized": {
+        "health": 8055,
+        "energy": 186.82500000000002,
+        "atk": 590.7,
+        "matk": 349.05,
+        "def": 375.90000000000003,
+        "mdef": 255.07500000000002
+      }
+    }
+  ],
+  "intervals": [
+    {
+      "from": 1,
+      "to": 10,
+      "xp": 1350,
+      "minutes": 10.651455026455027
+    },
+    {
+      "from": 1,
+      "to": 20,
+      "xp": 3800,
+      "minutes": 25.909171075837747
+    },
+    {
+      "from": 20,
+      "to": 40,
+      "xp": 7900,
+      "minutes": 36.72890072890073
+    },
+    {
+      "from": 40,
+      "to": 80,
+      "xp": 27800,
+      "minutes": 85.88577119665871
+    },
+    {
+      "from": 1,
+      "to": 80,
+      "xp": 39500,
+      "minutes": 148.52384300139718
+    },
+    {
+      "from": 80,
+      "to": 199,
+      "xp": 177310,
+      "minutes": 289.73185750340053
+    },
+    {
+      "from": 199,
+      "to": 348,
+      "xp": 421670,
+      "minutes": 386.02083853855163
+    }
+  ]
+}
