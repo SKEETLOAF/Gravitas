@@ -3,7 +3,7 @@
 Status: owner favors the full kit and revised passive direction; passive working roster accepted, exact mechanics and numbers not finalized. Established architecture and growth are in ../CLASSES.md, ../COMBAT-FOUNDATIONS.md, ../COMBAT-SWITCHING.md, ../SKILLS-AND-COLLECTION.md and ../WEAPONS.md. Numerical coefficients, Energy costs, cooldowns, animation timings and acquisition beyond the guaranteed Core are open.
 
 ## Established profile
-Prestige 0; Tank; Sword primary, Shield secondary. Main growth HP A, Energy D, ATK B, MATK F, DEF B, MDEF D (18 allotment). Soft proficiencies Block Chance, Aggro, Break Power, Resistance.
+Prestige 0; Tank; Sword primary, Shield secondary. Main growth HP A, Energy D, ATK B, MATK F, DEF B, MDEF D (18 allotment). Soft proficiencies Block Chance, Aggro, Break Power, Tenacity.
 
 ## Proposed identity
 Adaptable frontline fighter converting enemy pressure into momentum; balanced offense, defense and Armor breaking. Distinct from Berserker aggression and Knight dedicated protection. Auto-friendly, solo-capable, useful in parties.
@@ -26,7 +26,7 @@ Both proposed usable with Sword and Shield, using existing weapon-family animati
 | Normal | Cleave | Sword | Sweeping multi-target slash |
 | Normal | Shield Bash | Shield | Heavy Armor depletion and knockback against eligible targets |
 | Normal | Battle Cry | Either | Increase Aggro and personal DEF/MDEF temporarily |
-| Normal | Iron Guard | Shield | Temporary Block Chance and Resistance increase |
+| Normal | Iron Guard | Shield | Temporary Block Chance and Tenacity increase |
 | Rare | Onslaught | Sword | Advancing multi-hit attack, pursues displaced enemies and extends combos |
 | Rare | Rupture | Sword | Concentrated downward Armor-breaking strike |
 | Rare | Rally | Either | Temporarily increase nearby allies' ATK and Break Power |
@@ -39,7 +39,7 @@ Retaliation's damage conversion should use actual Block-attributable prevention,
 ## Warrior-specific passive skills (5; owner-approved working direction)
 - Reprisal: blocks can trigger an automatic counterstrike, partially scaling with damage prevented; internal cooldown.
 - Warmonger: transforms Battle Cry, replacing defensive/Aggro benefits with ATK and Attack Speed; offensive Impulses during the empowered state deal physical damage.
-- Tempered Resolve: converts a portion of damage prevented through blocking into a personal shield; increases Resistance while shielded.
+- Tempered Resolve: converts a portion of damage prevented through blocking into a personal shield; increases Tenacity while shielded.
 - Relentless Assault: basic-chain extensions via active skills reduce Energy cost of the next active; consecutive extensions strengthen the benefit up to a cap.
 - Shatterpoint: Armor break releases a damaging shockwave with Armor depletion against nearby enemies and a temporary physical damage vulnerability on the original Broken target.
 
