@@ -27,3 +27,5 @@ Roblox semi-idle single-character-per-account hack-and-slash RPG. Collaborative 
 - [Economy and currencies](docs/design/ECONOMY.md)
 
 Current discussion: full development readiness, combat event contract, automation and launch scope. Talent economy/access and skill inheritance approved; numerical data and content production remain open. Established means owner-confirmed; proposed means not yet approved; future means deferred. No fixed launch scope or numerical balance implied.
+
+- [Skill, equipment and enemy budget reference](docs/design/COMBAT-BUDGETS.md) — illustrative numeric data, arithmetic checks and analytical encounter estimates.
