@@ -15,7 +15,7 @@ Innate: Block Chance, Break Power. [Kit](classes/WARRIOR.md).
 | Opening | 1, 1, 2 | Health;DEF;Block Chance |
 | Fork 1 L | 1, 1, 2, 3 | Aggro;Block effectiveness;defensive skill duration;Ironwall: Shield Bash and Shield Toss grant a brief increased-block window |
 | Fork 1 R | 1, 1, 2, 3 | ATK;Core damage;Break Power;Heavy Artillery: heavy impacts concentrate extra Armor damage on primary target |
-| Shared | 1, 2, 2 | Resistance;Fighting Spirit generation;Fighting Spirit effectiveness |
+| Shared | 1, 2, 2 | Tenacity;Fighting Spirit generation;Fighting Spirit effectiveness |
 | Fork 2 L | 1, 2, 2, 3 | MDEF;protective skill radius;defensive effect duration;Frontline Commander: defensive Battle Cry and Iron Guard share reduced protection with nearby allies |
 | Fork 2 R | 1, 2, 2, 3 | Penetration;Core finisher damage;Broken-target damage;Sundering Force: Cleave, Rupture and compatible heavy strikes weaken surviving Armor |
 | Conclusion | 1, 2, 3 | Health;DEF/MDEF;Battle Tempered: consuming Fighting Spirit empowers next defensive skill |
@@ -26,7 +26,7 @@ Innate: Block Chance, Break Power. [Kit](classes/WARRIOR.md).
 | Opening | 2, 2 | DEF/MDEF;Break Power |
 | Fork 1 L | 3, 5 | Super Block effectiveness;Iron Reversal: Retaliation converts prevented damage into post-counter protection |
 | Fork 1 R | 3, 5 | Heavy impact damage;Siege Engine: capped excess Armor depletion on breaking strike contributes direct damage |
-| Shared | 2, 2 | Resistance;Fighting Spirit capacity |
+| Shared | 2, 2 | Tenacity;Fighting Spirit capacity |
 | Fork 2 L | 4, 6 | Defensive skill effectiveness;Bastion of Steel: compatible defensive skills create a short area intercepting limited ally damage |
 | Fork 2 R | 4, 6 | Armor-breaking effectiveness;Ruinous Impact: Fighting Spirit-empowered heavy impacts extend directional Armor pressure behind primary target |
 | Conclusion | 4 | Veteran's Instinct: maximum Fighting Spirit strengthens applicable defensive or break property of consuming skill |
@@ -146,8 +146,8 @@ Six original trees retained. Owner requires constellation topology and viability
 
 ### Foundation
 Innate: Health, Energy.
-- P0: 1. [1] Health · 2. [1] Energy · 3. [2] DEF · 4. [3] Constitution: max Health · 5. [1] MDEF · 6. [2] Health · 7. [2] Energy · 8. [3] Reinforced Casting: eligible long-casting skills grant Resistance during activation · 9. [1] DEF · 10. [2] MDEF · 11. [2] Health · 12. [3] Structural Integrity: DEF/MDEF · 13. [1] Energy · 14. [1] Health · 15. [2] Critical Defense · 16. [3] Fortitude: max Health/Energy.
-- PI: 1. [2] Health · 2. [2] Energy · 3. [3] DEF/MDEF · 4. [4] Greater Constitution: max Health · 5. [2] Health · 6. [3] Critical Defense · 7. [3] Resistance · 8. [5] Structural Reinforcement: bounded DEF/MDEF cross-contribution without recursion · 9. [6] Perfect Physique: bounded defense-based Health scaling, eligible protective skills use portion of base Health (candidate).
+- P0: 1. [1] Health · 2. [1] Energy · 3. [2] DEF · 4. [3] Constitution: max Health · 5. [1] MDEF · 6. [2] Health · 7. [2] Energy · 8. [3] Reinforced Casting: eligible long-casting skills grant Tenacity during activation · 9. [1] DEF · 10. [2] MDEF · 11. [2] Health · 12. [3] Structural Integrity: DEF/MDEF · 13. [1] Energy · 14. [1] Health · 15. [2] Critical Resistance · 16. [3] Fortitude: max Health/Energy.
+- PI: 1. [2] Health · 2. [2] Energy · 3. [3] DEF/MDEF · 4. [4] Greater Constitution: max Health · 5. [2] Health · 6. [3] Critical Resistance · 7. [3] Tenacity · 8. [5] Structural Reinforcement: bounded DEF/MDEF cross-contribution without recursion · 9. [6] Perfect Physique: bounded defense-based Health scaling, eligible protective skills use portion of base Health (candidate).
 
 ### Warfare
 Innate: ATK, MATK.
@@ -165,9 +165,9 @@ Innate: Energy Recovery.
 - PI: 1. [2] Energy · 2. [2] Energy Recovery · 3. [3] Energy Efficiency · 4. [4] Greater Reserves: max Energy · 5. [2] Energy Recovery · 6. [3] Energy Efficiency · 7. [3] Energy · 8. [5] Wellspring: capped maximum Energy contribution to recovery · 9. [6] Excess Recovery: capped otherwise wasted Energy recovery empowers next paid skill (candidate).
 
 ### Endurance
-Innate: Resistance, Health Regeneration.
-- P0: 1. [1] Health Regeneration · 2. [1] Lifesteal · 3. [2] Resistance · 4. [3] Recovery: regeneration in combat · 5. [1] Block Chance · 6. [2] Health Regeneration · 7. [2] Critical Resistance · 8. [3] Survival Instinct: Resistance at low Health · 9. [1] Evasion · 10. [2] Lifesteal · 11. [2] Health Regeneration · 12. [3] Fighting Recovery: Lifesteal at low Health · 13. [1] Resistance · 14. [1] Critical Defense · 15. [2] Health Regeneration · 16. [3] Lasting Protection: shields retain limited protection against depleting hit (candidate).
-- PI: 1. [2] Health Regeneration · 2. [2] Resistance · 3. [3] Lifesteal · 4. [4] Greater Recovery: regeneration while injured · 5. [2] Critical Resistance · 6. [3] Critical Defense · 7. [3] Health Regeneration · 8. [5] Second Wind: actual substantial healing temporarily improves Resistance (candidate) · 9. [6] Unbroken: bounded Resistance/recovery rise with missing Health.
+Innate: Tenacity, Health Regeneration.
+- P0: 1. [1] Health Regeneration · 2. [1] Lifesteal · 3. [2] Tenacity · 4. [3] Recovery: regeneration in combat · 5. [1] Block Chance · 6. [2] Health Regeneration · 7. [2] Critical Resistance · 8. [3] Survival Instinct: Tenacity at low Health · 9. [1] Evasion · 10. [2] Lifesteal · 11. [2] Health Regeneration · 12. [3] Fighting Recovery: Lifesteal at low Health · 13. [1] Tenacity · 14. [1] Critical Resistance · 15. [2] Health Regeneration · 16. [3] Lasting Protection: shields retain limited protection against depleting hit (candidate).
+- PI: 1. [2] Health Regeneration · 2. [2] Tenacity · 3. [3] Lifesteal · 4. [4] Greater Recovery: regeneration while injured · 5. [2] Critical Resistance · 6. [3] Critical Resistance · 7. [3] Health Regeneration · 8. [5] Second Wind: actual substantial healing temporarily improves Tenacity (candidate) · 9. [6] Unbroken: bounded Tenacity/recovery rise with missing Health.
 
 ### Opportunity
 Innate: Critical Chance, Accuracy.
@@ -186,3 +186,5 @@ Static cost arithmetic checked: 40 class routes and 12 universal sections, each 
 Pre-PII audit clarification: Assassin Exploit is bounded readiness, not a confirmed multi-stack meter; these nodes modify readiness duration/payoff, not capacity. Mage Spellweaver explicitly permits additional Core chains up to a cap; exact cap still open. Ranger Flank is a shared lineage starter. Cleric talent renamed Lasting Mercy to avoid confusion with Oracle's Legendary Divine Intervention. Promotion talent sections are in their individual class documents. See [pre-PII audit](PRESTIGE-I-AUDIT.md).
 
 Investment milestones: owner requests free claimable major perks on class and universal trees. Working schedule 50% and 100% base investment per section (15/30 for P0/PI; 25/50 for later sections). Add two separate free perk entries to each section when effect catalogs are revised; do not count toward paid-node totals or duplicate existing paid major effects. See TALENTS.md for proposed qualification and balance rules. Existing effects have not yet been migrated.
+
+Owner removes Critical Defense. Former Critical Defense talent nodes provisionally map to Critical Resistance, with unchanged IDs/prices; review overlap and balance during effect migration. This replacement is a proposal, not owner-approved individual effects.
