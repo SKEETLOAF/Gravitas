@@ -77,7 +77,7 @@ Owner requests a unique jack-of-all-trades class with C/3 growth in every main a
 Owner accepts the foundational affinities as a working basis with Assassin's Movement Speed replaced by Effect Duration. Proficient soft attributes grow at roughly comparable, modest natural rates across classes; non-proficient soft attributes grow much more slowly. Approved normalized soft-attribute growth targets: 20 units of proficient natural growth or 5 units of non-proficient natural growth, against 75 units of external progression at a comparable benchmark. Proficient and non-proficient are alternative per-attribute rates, not additive contributions to the same stat. These are approximate reference weights, not literal realized percentages of each stat or hard caps. Actual curves, normalization and external investment vary. Equipment and talents are primary build-directed sources; pets and mounts supplement them, Style Score milestones offer modest collection-wide bonuses, and future relics may be build-defining. Equipment, pets, mounts, cosmetics, talents and other progression sources supply the bulk of soft-attribute growth. Proficiency is an affinity, not a restriction. Exact rates, units and curves remain open; use the same class-slot multipliers above.
 | Foundation | Proficient soft attributes |
 | --- | --- |
-| Warrior | Block Chance, Aggro, Break Power, Resistance |
+| Warrior | Block Chance, Aggro, Break Power, Tenacity |
 | Ranger | Accuracy, Penetration, Critical Damage, Attack Speed |
 | Mage | Effect Potency, Effect Duration, Energy Efficiency, Cooldown Reduction |
 | Assassin | Evasion, Critical Chance, Effect Duration, Attack Speed |
