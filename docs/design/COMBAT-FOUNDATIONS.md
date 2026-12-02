@@ -1,5 +1,5 @@
 # Combat foundations
-Updated 2026-11-26. Current rules; numerical tuning open.
+Updated 2026-11-26. Current rules; numerical tuning open. See [combat resolution contract](COMBAT-CONTRACT.md) for the proposed first-playable execution order and verified arithmetic fixtures; unapproved formulas remain prototype defaults.
 
 ## Combat vocabulary
 Roles: tank, damage dealer, healer, support, controller. Specialties: sustained DPS, burst, DoT, AoE, single-target, sustain, healing, mitigation, shielding, buffs/debuffs, CC, break, counters, execution, mobility, summoning, resource support. Classes can combine specialties. Damage classification separates physical/magical (possible true damage), delivery, source, target pattern, range, crit and element. See [Elements](ELEMENTS.md).
