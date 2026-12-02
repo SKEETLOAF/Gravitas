@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "status": "candidate_only_not_gameplay_tested",
+  "description": "Illustrative individual online eligible ordinary kill rewards at fixed content rank and synthetic 18 kills/min; no quests, boss rewards, co-op impact on kill rate, Drop Rate, Currency Gain, other bonuses or collection modifiers. Expected values not guaranteed. Offline example is zero-star base rate with no live bonus, no gear.",
+  "config": {
+    "ordinaryDropChance": 0.06,
+    "rarityWeights": {
+      "Common": 4500,
+      "Uncommon": 3000,
+      "Rare": 1600,
+      "Epic": 700,
+      "Legendary": 180,
+      "Mythic": 19,
+      "Secret": 1
+    },
+    "rarityWeightTotal": 10000,
+    "normalGoldBase": 3,
+    "normalGoldLevelDivisor": 5,
+    "eliteGoldMultiplier": 5,
+    "bossGoldMultiplier": 20,
+    "skillXPPerEligibleKill": 1,
+    "skillXPChance": 0.2,
+    "slotEnhancementGoldBase": 40,
+    "slotEnhancementGoldIncrement": 20,
+    "slotEnhancementPrimaryRate": 0.02,
+    "skillSlotGoldBase": 30,
+    "skillSlotGoldIncrement": 10,
+    "skillSlotXPBase": 10,
+    "skillSlotXPIncrement": 5,
+    "offlineEfficiencyCandidate": 0.5,
+    "offlineCapHours": 24
+  },
+  "examples": {
+    "level": 20,
+    "minutes": 10,
+    "assumedKills": 180,
+    "ordinaryGoldPerKill": 7,
+    "ordinaryGold": 1260,
+    "baseCharacterXP": 1800,
+    "stage3StarLiveDuoXP": 2430,
+    "expectedGear": 10.799999999999999,
+    "expectedSkillXP": 36,
+    "expectedSecretGear": 0.0010799999999999998,
+    "slotEnhancementRank0To5Gold": 400,
+    "slotEnhancementRank0To10Gold": 1300,
+    "skillSlotLevel1To10Gold": 630,
+    "skillSlotLevel1To10XP": 270,
+    "offline10MinuteBaseGold": 630,
+    "offline10MinuteBaseXP": 900
+  },
+  "checks": [
+    {
+      "name": "rarity total",
+      "actual": 10000,
+      "expected": 10000
+    },
+    {
+      "name": "gold",
+      "actual": 1260,
+      "expected": 1260
+    },
+    {
+      "name": "baseXP",
+      "actual": 1800,
+      "expected": 1800
+    },
+    {
+      "name": "duo XP",
+      "actual": 2430,
+      "expected": 2430
+    },
+    {
+      "name": "expected gear",
+      "actual": 10.799999999999999,
+      "expected": 10.8
+    },
+    {
+      "name": "skill XP",
+      "actual": 36,
+      "expected": 36
+    },
+    {
+      "name": "rank 5 gold",
+      "actual": 400,
+      "expected": 400
+    },
+    {
+      "name": "rank 10 gold",
+      "actual": 1300,
+      "expected": 1300
+    },
+    {
+      "name": "skill slot gold",
+      "actual": 630,
+      "expected": 630
+    },
+    {
+      "name": "skill slot XP",
+      "actual": 270,
+      "expected": 270
+    },
+    {
+      "name": "offline gold",
+      "actual": 630,
+      "expected": 630
+    },
+    {
+      "name": "offline XP",
+      "actual": 900,
+      "expected": 900
+    }
+  ],
+  "acceptance": [
+    "Each enemy generation pays eligible recipient once; support qualifies without last hit.",
+    "No duplicate first-clear reward after class swap or rejoin.",
+    "Rating and live duo bonuses add only to eligible XP, not Gold or equipment odds.",
+    "Offline rate excludes live duo XP, gear and stage progress; no double application of captured rating; max 24h.",
+    "Reroll preview shows legal candidate pool and cost; no change without confirmation; interrupted transaction cannot consume twice.",
+    "Equipment salvage respects locks and saved presets; enhancement remains on slot.",
+    "Summon acquired skill and duplicate inventory update atomically; learned skill remains learned when spare copy dismantled.",
+    "Paid purchase and random reward policy review required before implementation; no live monetization in test."
+  ]
+}
