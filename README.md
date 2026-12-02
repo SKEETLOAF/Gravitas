@@ -30,4 +30,4 @@ Current discussion: full development readiness, combat event contract, automatio
 
 - [Skill, equipment and enemy budget reference](docs/design/COMBAT-BUDGETS.md) — illustrative numeric data, arithmetic checks and analytical encounter estimates.
 
-First-map prototype: [Adventure map and dungeon contract](docs/design/FIRST-MAP.md) specifies the proposed five-stage graybox, initial guardian, automatic farming, solo retry and persisted boss-only respawn, with 28 unexecuted acceptance scenarios. Exact stage count, level bands, mechanics, solo timer ownership and rewards remain proposals; co-op timer and participation policy pending.
+First-map architecture: [Adventure map and dungeon contract](docs/design/FIRST-MAP.md) defines owner-directed modular maps with approximately 30 data-driven stages, separate modular dungeon encounters, in-arena moving combat, and 33 unexecuted acceptance scenarios. Exact encounter counts, mechanics and tuning remain open.
