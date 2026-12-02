@@ -13,3 +13,5 @@ Suggested loop: adventure -> loot/XP -> upgrade -> explore dungeon -> defeat bos
 
 ## Multiplayer
 World parties up to 4; standard raids 6, larger raids 8; server-wide bosses; flexible global events (cross-server aggregate contribution where suitable, not unlimited single-server capacity). Same-location party members share progression. XP/drops picked up by character; individual loot and support participation credit recommended. Prerequisite/first-clear credit, proximity, carrying, matchmaking, raid scaling, disconnect and reward eligibility open. Aggro attribute governs threat, exact formula open. Guilds desired; detailed guild systems open.
+
+First-map prototype: [Adventure map and dungeon contract](FIRST-MAP.md) specifies the proposed five-stage graybox, initial guardian, automatic farming, solo retry and persisted boss-only respawn, with 28 unexecuted acceptance scenarios. Exact stage count, level bands, mechanics, solo timer ownership and rewards remain proposals; co-op timer and participation policy pending.
