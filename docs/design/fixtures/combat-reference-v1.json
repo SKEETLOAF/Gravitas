@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "description": "Prototype-only candidate combat reference inputs; expected values validated in a standalone JS calculation, not Luau/Studio. Ratios use decimals. Unspecified actor fields use defaults. Hit defaults physical coefficient 1 and flat 0; roll defaults 0.5, evasion enabled.",
+  "description": "Historical fixture; DO NOT implement. Superseded by combat-reference-v2.json after owner removes Critical Defense and renames Resistance to Tenacity. Prototype-only candidate combat reference inputs; expected values validated in a standalone JS calculation, not Luau/Studio. Ratios use decimals. Unspecified actor fields use defaults. Hit defaults physical coefficient 1 and flat 0; roll defaults 0.5, evasion enabled.",
   "config": {
     "id": "prototype.combat.v1",
-    "status": "prototype_only",
+    "status": "superseded",
     "defenseConstant": 100,
     "normalCritBaseBonus": 0.5,
     "superCritBonusFactor": 2,
