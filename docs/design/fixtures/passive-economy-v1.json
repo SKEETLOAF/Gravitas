@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "status": "confirmed_offline_rate_candidate_xp_and_interval",
+  "confirmed": {
+    "offlineGearPerHour": 2,
+    "offlineCapHours": 24,
+    "offlineXPEfficiency": 0.1,
+    "offlineXPBoostsAllowed": false,
+    "gearDismantleMaterials": [
+      "Ore",
+      "Advancement Ore"
+    ],
+    "relicRefining": true
+  },
+  "candidate": {
+    "ordinaryXP": "2.5 + .05*min(R,20) + .10*max(R-20,0)",
+    "eligibleKillsPerMinute": 18,
+    "offlineEquipmentIntervalSeconds": 1800
+  },
+  "pace": [
+    {
+      "from": 1,
+      "to": 80,
+      "minutes": 374.5238484716447
+    },
+    {
+      "from": 80,
+      "to": 199,
+      "minutes": 638.4712987065027
+    },
+    {
+      "from": 199,
+      "to": 348,
+      "minutes": 813.0725820940709
+    },
+    {
+      "from": 348,
+      "to": 497,
+      "minutes": 818.2132512980263
+    }
+  ],
+  "checks": [
+    {
+      "name": "R20",
+      "actual": 3.5,
+      "expected": 3.5
+    },
+    {
+      "name": "R80",
+      "actual": 9.5,
+      "expected": 9.5
+    },
+    {
+      "name": "10mXP",
+      "actual": 630,
+      "expected": 630
+    },
+    {
+      "name": "10mBoosted",
+      "actual": 850.5,
+      "expected": 850.5
+    },
+    {
+      "name": "8hOfflineXP",
+      "actual": 3024,
+      "expected": 3024
+    },
+    {
+      "name": "24hOfflineXP",
+      "actual": 9072,
+      "expected": 9072
+    },
+    {
+      "name": "offlineGear0",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "offlineGear29",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "offlineGear30",
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "offlineGear60",
+      "actual": 2,
+      "expected": 2
+    },
+    {
+      "name": "offlineGear480",
+      "actual": 16,
+      "expected": 16
+    },
+    {
+      "name": "offlineGear1440",
+      "actual": 48,
+      "expected": 48
+    },
+    {
+      "name": "offlineGear1500",
+      "actual": 48,
+      "expected": 48
+    }
+  ]
+}
