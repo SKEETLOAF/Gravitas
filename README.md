@@ -5,6 +5,8 @@ Roblox semi-idle single-character-per-account hack-and-slash RPG. Collaborative 
 ## Start here
 - [Current direction](docs/design/DIRECTION.md) — concise project overview and decisions.
 - [Master design tree](docs/design/MASTER-TREE.md) — all 24 branches.
+- [Launch scope and player journey](docs/design/LAUNCH-SCOPE.md) — proposed release scope and approved playability-first principle.
+- [First playable handoff](docs/design/FIRST-PLAYABLE.md) — graybox implementation tasks and acceptance gates.
 - [Development roadmap and agent handoff](docs/design/DEVELOPMENT-ROADMAP.md) — design completion packages, incremental build sequence and readiness gates.
 - [Notebook workflow](docs/design/WORKFLOW.md) — maintenance and current priorities.
 - [References](docs/design/REFERENCES.md) — design inspiration and study targets.
