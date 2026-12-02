@@ -79,7 +79,7 @@ Status: navigation index; linked canonical system documents distinguish establis
 - Progression: chapters, regions, stages/substages, difficulty tiers, unlocks, clear conditions, world scaling, co-op credit.
 - Exploration: points of interest, hidden areas, treasure, environmental puzzles, secret encounters, discoverable abilities/gear.
 - Activity: populations, dynamic encounters, events, wandering bosses, resource nodes, NPC interactions.
-- Open: continuous traversal vs reset battlefields vs stages in regions or hybrid.
+- Owner-directed: maps contain approximately 30 modular stages using reusable combat spaces; dungeons are separate modular encounter sequences, not mandatory traversed places. Real-time in-arena movement retained. See [FIRST-MAP.md](FIRST-MAP.md).
 
 ## X. Enemies and encounters
 - Architecture: common enemies, elites, minibosses, bosses; families, archetypes, factions, affinities, variants, rare enemies.
