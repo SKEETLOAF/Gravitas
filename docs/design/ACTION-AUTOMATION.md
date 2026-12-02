@@ -47,3 +47,5 @@ See fixtures/action-scenarios-v1.json for scenario specifications (not executed)
  
 ## Open owner decisions
 Recommend this baseline; test numeric windows instead of treating them as final. Confirm macro custom simplicity, player-input scope beyond boss interventions (ordinary target/skill/swap overrides recommended as optional, not full manual), off-class dedicated weapon skill eligibility, same-class switch timing, automatic boss survival behavior, and exact clash/weak-point patterns. Co-op threat, support participation/reward credit, party scaling, failure/retry and progression pacing are separate next contracts. No PII content requirement for FP00–06.
+
+Owner-directed world revision (2026-12-02): [FIRST-MAP.md](FIRST-MAP.md) replaces required physical map/dungeon traversal with modular stages and encounter transitions. Approach/pursuit/zone movement remains within active 3D combat space; stage transition is not an attack, teleport cancel or cooldown reset. Auto Adventure pushes eligible stages; Auto Farm stays on chosen stage; offline never clears. Ordinary adventure challenges do not use dungeon guardian ten-minute timer.
