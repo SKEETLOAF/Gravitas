@@ -77,12 +77,12 @@ Owner requests a unique jack-of-all-trades class with C/3 growth in every main a
 Owner accepts the foundational affinities as a working basis with Assassin's Movement Speed replaced by Effect Duration. Proficient soft attributes grow at roughly comparable, modest natural rates across classes; non-proficient soft attributes grow much more slowly. Approved normalized soft-attribute growth targets: 20 units of proficient natural growth or 5 units of non-proficient natural growth, against 75 units of external progression at a comparable benchmark. Proficient and non-proficient are alternative per-attribute rates, not additive contributions to the same stat. These are approximate reference weights, not literal realized percentages of each stat or hard caps. Actual curves, normalization and external investment vary. Equipment and talents are primary build-directed sources; pets and mounts supplement them, Style Score milestones offer modest collection-wide bonuses, and future relics may be build-defining. Equipment, pets, mounts, cosmetics, talents and other progression sources supply the bulk of soft-attribute growth. Proficiency is an affinity, not a restriction. Exact rates, units and curves remain open; use the same class-slot multipliers above.
 | Foundation | Proficient soft attributes |
 | --- | --- |
-| Warrior | Block Chance, Aggro, Break Power, Tenacity |
-| Ranger | Accuracy, Penetration, Critical Damage, Attack Speed |
-| Mage | Effect Potency, Effect Duration, Energy Efficiency, Cooldown Reduction |
-| Assassin | Evasion, Critical Chance, Effect Duration, Attack Speed |
-| Cleric | Energy Recovery, Cooldown Reduction, Effect Duration, Critical Resistance |
-Promoted, hybrid and unique-class proficiency profiles remain open.
+| Warrior | Block Chance, Aggro, Break Power, Tenacity, Incoming Healing, Critical Resistance |
+| Ranger | Accuracy, Penetration, Critical Damage, Attack Speed, Critical Chance, Movement Speed |
+| Mage | Effect Potency, Effect Duration, Energy Efficiency, Cooldown Reduction, Energy Recovery, Elemental Damage |
+| Assassin | Evasion, Critical Chance, Effect Duration, Attack Speed, Critical Damage, Penetration |
+| Cleric | Energy Recovery, Cooldown Reduction, Effect Duration, Critical Resistance, Outgoing Healing, Incoming Healing |
+Owner-approved: six soft-attribute proficiencies per class, including future promotions and hybrids. The five P I profiles are specified in their individual class documents. Future class selections remain open. Elemental Damage and Elemental Resistance each count as one proficiency family; natural growth is apportioned across class-relevant elements, never granted in full to all ten. Exact element weights and ordinary non-proficient family growth distribution are pending. Preserve the 20/5 versus 75 growth reference and 100/50/150 slot contribution rules; recheck total power during balance testing.
 
 ## Common class anatomy
 - Class Mastery rewards: titles with small statistical bonuses (see ITEMIZATION.md), achievements/milestones, evolution eligibility, class-specific cosmetics, and existing Class Trait development. Mastery XP tracks each individual discipline separately from lineage XP. Ordinary class skills come from the base kit and skill summons, not Mastery milestone rewards. Promoted classes inherit learned compatible ancestral ordinary skills; no reverse inheritance or inheritance of class-exclusive Traits or selectable class passives. See PROGRESSION.md.
