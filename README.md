@@ -29,3 +29,5 @@ Roblox semi-idle single-character-per-account hack-and-slash RPG. Collaborative 
 Current discussion: full development readiness, combat event contract, automation and launch scope. Talent economy/access and skill inheritance approved; numerical data and content production remain open. Established means owner-confirmed; proposed means not yet approved; future means deferred. No fixed launch scope or numerical balance implied.
 
 - [Skill, equipment and enemy budget reference](docs/design/COMBAT-BUDGETS.md) — illustrative numeric data, arithmetic checks and analytical encounter estimates.
+
+First-map prototype: [Adventure map and dungeon contract](docs/design/FIRST-MAP.md) specifies the proposed five-stage graybox, initial guardian, automatic farming, solo retry and persisted boss-only respawn, with 28 unexecuted acceptance scenarios. Exact stage count, level bands, mechanics, solo timer ownership and rewards remain proposals; co-op timer and participation policy pending.
