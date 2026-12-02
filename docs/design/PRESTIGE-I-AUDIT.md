@@ -38,3 +38,5 @@ Talent milestone addition: owner requests free major perks for investment milest
 Owner renames ordinary Resistance to Tenacity, split across its individual components rather than full aggregate independently applied to each effect. Exact allocation/caps open. Proposed additions under review: elemental damage/resistance families and outgoing/incoming healing attributes; see COMBAT-FOUNDATIONS.md. Combat reference fixtures do not yet validate these additions.
 
 Critical Defense removed; Critical Resistance counters chance/tier only. Current combat-reference-v2.json passed 20 standalone arithmetic checks; v1 superseded. Former Critical Defense talent effects provisionally mapped to Critical Resistance pending review.
+
+Candidate attribute extensions prepared: equal four-way Tenacity distribution, elemental damage/resistance counter, and outgoing/incoming healing eligibility. See COMBAT-FOUNDATIONS.md and fixtures/attribute-extensions-v1.json. 21 standalone arithmetic comparisons passed, not Luau/Studio. Await owner review of these mechanics; proceed to automation contract once agreed, without treating prototype tuning constants as final.
