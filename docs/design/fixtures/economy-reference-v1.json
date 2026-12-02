@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "status": "candidate_only_not_gameplay_tested",
-  "description": "Illustrative individual online eligible ordinary kill rewards at fixed content rank and synthetic 18 kills/min; no quests, boss rewards, co-op impact on kill rate, Drop Rate, Currency Gain, other bonuses or collection modifiers. Expected values not guaranteed. Offline example is zero-star base rate with no live bonus, no gear.",
+  "description": "Illustrative individual online eligible ordinary kill rewards at fixed content rank and synthetic 18 kills/min; no quests, boss rewards, co-op impact on kill rate, Drop Rate, Currency Gain, other bonuses or collection modifiers. Expected values not guaranteed. Offline XP is owner-confirmed 10% of unboosted normal eligible farming rate, excluding stars, live duo, XP Gain and other XP boosts; Gold/material 50% is candidate only. No gear.",
   "config": {
     "ordinaryDropChance": 0.06,
     "rarityWeights": {
@@ -27,8 +27,10 @@
     "skillSlotGoldIncrement": 10,
     "skillSlotXPBase": 10,
     "skillSlotXPIncrement": 5,
-    "offlineEfficiencyCandidate": 0.5,
-    "offlineCapHours": 24
+    "offlineCapHours": 24,
+    "offlineXPEfficiency": 0.1,
+    "offlineGoldMaterialEfficiencyCandidate": 0.5,
+    "offlineXPBoostsAllowed": false
   },
   "examples": {
     "level": 20,
@@ -46,7 +48,7 @@
     "skillSlotLevel1To10Gold": 630,
     "skillSlotLevel1To10XP": 270,
     "offline10MinuteBaseGold": 630,
-    "offline10MinuteBaseXP": 900
+    "offline10MinuteBaseXP": 180
   },
   "checks": [
     {
@@ -106,15 +108,25 @@
     },
     {
       "name": "offline XP",
-      "actual": 900,
-      "expected": 900
+      "actual": 180,
+      "expected": 180
+    },
+    {
+      "name": "offline boosted live XP not used as base",
+      "actual": 180,
+      "expected": 180
+    },
+    {
+      "name": "offline 24h XP at synthetic reference rate",
+      "actual": 25920,
+      "expected": 25920
     }
   ],
   "acceptance": [
     "Each enemy generation pays eligible recipient once; support qualifies without last hit.",
     "No duplicate first-clear reward after class swap or rejoin.",
     "Rating and live duo bonuses add only to eligible XP, not Gold or equipment odds.",
-    "Offline rate excludes live duo XP, gear and stage progress; no double application of captured rating; max 24h.",
+    "Offline XP uses 10% of unboosted base throughput, excludes all XP bonuses (including stars/live duo), gear and stage progress; cap 24h. Gold/material candidate efficiency separately configurable.",
     "Reroll preview shows legal candidate pool and cost; no change without confirmation; interrupted transaction cannot consume twice.",
     "Equipment salvage respects locks and saved presets; enhancement remains on slot.",
     "Summon acquired skill and duplicate inventory update atomically; learned skill remains learned when spare copy dismantled.",
