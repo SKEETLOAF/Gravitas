@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "status": "specification_only_not_executed",
+  "status": "superseded_by_first-map-scenarios-v2",
   "config": {
     "tutorialTotalXP": 100,
     "groupRespawnSeconds": 6,
