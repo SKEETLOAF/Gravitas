@@ -9,6 +9,7 @@
 - Maintain concise README navigation and stable branch IDs. Validate links, current terminology and contradictions after changes.
 - Optional depth is a game-wide requirement; ordinary play should not require detailed mechanical knowledge.
 - Current combat deliverable: [combat resolution contract](COMBAT-CONTRACT.md) and [arithmetic fixtures](fixtures/combat-reference-v2.json), proposed formulas and twenty standalone JS checks; no Luau/Studio validation. Next action/automation contract and owner review of combat conventions.
+- [Action/automation contract](ACTION-AUTOMATION.md) drafted with 32 acceptance scenarios; scenario implementation/Studio testing pending. Attribute extensions carried as working baseline following owner's go-ahead, not final tuning. Next: owner review of automation choices and reference progression/balance.
 - Current priority: follow [development roadmap](DEVELOPMENT-ROADMAP.md) to define launch scope/player journey and complete shared combat/automation contracts. Talent economy/access and skill inheritance approved; talent effects, milestone perks, numerical balance, hybrid cap, presets and stacking remain open. Ten class drafts structurally verified, not gameplay-tested. Future kit design follows validated shared contracts.
 - No gameplay implementation is represented by this design notebook.
 
