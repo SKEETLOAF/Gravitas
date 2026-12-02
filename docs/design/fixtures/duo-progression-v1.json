@@ -8,7 +8,19 @@
     "stacking": "additive",
     "borrowedPartnerXPBonus": 0,
     "ordinaryPartyMax": 2,
-    "mapMilestoneCharacterLevelGate": false
+    "mapMilestoneCharacterLevelGate": false,
+    "stageSuggestedClearSecondsRange": [
+      30,
+      90
+    ],
+    "defaultStarThresholdSeconds": {
+      "three": 30,
+      "two": 60,
+      "one": 90
+    },
+    "bossChallengeDeadlineSeconds": 90,
+    "ordinaryBalanceParticipants": 2,
+    "borrowedStrengthReference": "stage_recommended_starter_per_character"
   },
   "candidateIntermediateBonuses": [
     0,
@@ -52,7 +64,44 @@
     "Improved rating persists through class swap and Prestige; worse replay does not reduce it.",
     "Both eligible live partners progress once on shared clear; ineligible partner receives no skipped first-clear unlock.",
     "Borrowed partner never earns live bonus or source-account progression.",
-    "Partner matching tests map budget and player budget; lower-strength preset fallback when no candidate intersects.",
+    "Borrowed preset/snapshot uses selected stage's starter benchmark, independent of borrower power; no live duo bonus.",
     "Offline accrual never generates a stage clear or new star rating."
+  ],
+  "timingCases": [
+    {
+      "seconds": 0,
+      "expectedStars": 3,
+      "bossOutcome": "clear"
+    },
+    {
+      "seconds": 30,
+      "expectedStars": 3,
+      "bossOutcome": "clear"
+    },
+    {
+      "seconds": 30.001,
+      "expectedStars": 2,
+      "bossOutcome": "clear"
+    },
+    {
+      "seconds": 60,
+      "expectedStars": 2,
+      "bossOutcome": "clear"
+    },
+    {
+      "seconds": 60.001,
+      "expectedStars": 1,
+      "bossOutcome": "clear"
+    },
+    {
+      "seconds": 90,
+      "expectedStars": 1,
+      "bossOutcome": "clear"
+    },
+    {
+      "seconds": 90.001,
+      "expectedStars": 0,
+      "bossOutcome": "timeout"
+    }
   ]
 }
