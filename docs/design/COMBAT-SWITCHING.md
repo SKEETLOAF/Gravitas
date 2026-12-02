@@ -1,5 +1,5 @@
 # Combat flow, switching and shared loadout
-Updated 2026-11-26. Owner-confirmed loadout architecture; detailed execution and balance open.
+Updated 2026-11-26. Owner-confirmed loadout architecture; see [action execution and automation contract](ACTION-AUTOMATION.md) for proposed concrete prototype behavior and acceptance scenarios. Numerical balance remains open.
 
 ## Established
 - Maximum two equipped class selections and two shared weapon slots for now. This is not a limit on learned classes; hybrid classes remain planned.
