@@ -12,7 +12,7 @@ Build entertaining, playable graybox gameplay before full visual polish. Use sim
 | Classes | Warrior and Cleric representative melee/support pair; Mage added to test elements | Five P0 + five PI disciplines, learn and retain ancestors; two classes/weapons | PII/III and hybrids, special disciplines |
 | Combat | Core chains, three ordinary slots, auto movement, shared Energy, swapping, basic defensive stats, Armor and boss tells | All launch stats, skill/passive/talent effects, elemental reactions, supported active interventions | Full free-movement manual action RPG |
 | Progression | Fast debug-only leveling, real earn/spend/save path | Independent account/lineage/mastery curves; P0 80, PI 120; talent unlock 20, first TP 21; normal acquisition and promotion | PII+ content; debug XP never ships |
-| World | One graybox adventure area, dungeon, boss and next-area gate | Multiple complete maps/dungeons and one promotion trial per lineage as appropriate; counts TBD | Further regions and modes |
+| World | One reusable graybox arena, representative modular stages, dungeon template, boss and next-map gate | Multiple themed maps with approximately 30 data-driven adventure stages each, modular dungeons and promotion trials; total map count TBD | Further regions and modes |
 | Loot & economy | XP/Gold, equipable reward, skill-slot upgrade, test talent graph | Gear, reforge/recast, skills and companions, summon guarantees, resources, offline cap 24h/no equipment | Advanced relics/Enhancements PII, awakened skills PIII |
 | Companions | Temporary pet to validate independent attack and move hooks after main loop | Pets accessible at start; customizable moves in P0; mounts early PI | Mythic moves and other later systems |
 | Co-op | Single-player first, then two clients through identical slice | Up to 4 world players; guilds established direction | Exact guild/raid launch depth to decide; raids 6/8 planned |
@@ -30,7 +30,7 @@ The prototype class selection is a recommendation only. Warrior + Cleric tests p
 | First build decision | Introduce second class/weapon and optional build editing at suitable milestone | Both classes valid with two shared weapons; no mandatory complex optimization |
 | Early talent progression | General talent unlock at 20, first earned TP at 21; choose native or universal; show free investment milestone track | Whole TP accounting, exact eligibility; no forced class-tree spending |
 | First challenge | Tougher group/elite, armor and telegraphed enemy mechanic | Difference between stronger build and useful intervention observable |
-| First dungeon | Enter and traverse actual rooms, defeat boss, receive first-clear loot and unlock next map | Repeat dungeon farm and boss-only ten-minute respawn; no paid success |
+| First dungeon | Clear modular dungeon encounters, defeat guardian, receive first-clear loot and unlock next map | Repeat dungeon farm and boss-only ten-minute respawn; no paid success |
 | Returning session | Save/rejoin; eligible offline XP/Gold/materials once, no equipment/new clears | No overlapping accrual or duplicate reward; understandable return summary |
 | P0 completion | Reach lineage cap 80 and appropriate mastery/adventure/trial conditions | Promotion trial auto-clearable with sufficient power; no forced paid or manual gate |
 | First Prestige | Unlock distinct discipline, reset only lineage displayed stage level to 1, retain prior investment and skills; PI stage cap 120 | No lost inventory/mastery/TP; inherited skill compatibility, correct entry TP, expansion unlock |
