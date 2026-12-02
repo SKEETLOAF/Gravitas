@@ -12,6 +12,7 @@ Roblox semi-idle single-character-per-account hack-and-slash RPG. Collaborative 
 - [References](docs/design/REFERENCES.md) — design inspiration and study targets.
 
 ## System specifications
+- [Combat resolution contract and test vectors](docs/design/COMBAT-CONTRACT.md) — proposed prototype formulas and authoritative execution order.
 - [Combat foundations](docs/design/COMBAT-FOUNDATIONS.md)
 - [Elements and statuses](docs/design/ELEMENTS.md)
 - [Weapons](docs/design/WEAPONS.md)
