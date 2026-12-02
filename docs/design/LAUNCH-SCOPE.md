@@ -24,7 +24,7 @@ The prototype class selection is a recommendation only. Warrior + Cleric tests p
 ## Player journey to design and validate
 | Beat | Player experience | Evidence of readiness |
 |---|---|---|
-| First entry | Create/customize persistent character, choose foundation, receive guaranteed Core and functional kit | New profile is valid without paid purchases or external commands |
+| First entry | Create/customize persistent character at level 0, choose foundation, receive guaranteed Core and functional kit; brief tutorial advances the player to level 1 | New profile is valid without paid purchases or external commands; tutorial completion advances the player to level 1 |
 | First combat | Start auto-combat, see target selection, pursuit, Core chains and active skill use; collect loot | Auto clears approachable groups; player understands what is happening without stat knowledge |
 | First improvement | Equip reward, level skill slot, see difference against same enemy | Improvement measurable, readable and saved |
 | First build decision | Introduce second class/weapon and optional build editing at suitable milestone | Both classes valid with two shared weapons; no mandatory complex optimization |
