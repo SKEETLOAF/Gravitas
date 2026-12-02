@@ -19,17 +19,18 @@ Keep resource families general and reusable rather than creating a separate mate
 | Ascension items | Class Trait upgrades, pet generation advancement and other compatible ascension uses if designed |
 | Shards | Star-rank upgrades alongside duplicates |
 | Reforge material | Future attribute/value rerolls |
-| Equipment enhancement material | Candidate shared resource for slot enhancement/crafting |
+| Ore | Ordinary equipment development; earned through dismantling gear |
+| Advancement Ore | Equipment advancement; rarity-based dismantle yields |
 | Dark Matter (working name) | Relic development; paced for Prestige II |
 | Wood and Stone (working names) | Player base development |
 | Guild resources (names TBD) | Guild progression; sourced primarily from guild activities, donations and guild systems |
 Mount upgrades use existing shared resources where practical; exact XP or material assignment open. Universal versus category-specific shard eligibility, duplicate-to-shard conversion and material naming remain open. Harder upgrades primarily require greater quantities or a rarer grade of the same resource family. Add a distinct family only for a meaningful mechanical purpose. Do not introduce separate regional/dungeon currencies by default.
 
 ## Sources and sinks
-- Online adventure: Gold, XP, equipment and relevant materials. Offline: XP at 10% of normal unboosted eligible farming rate; Gold/material efficiency separately tunable (50% candidate); 24-hour cap, no equipment.
+- Online adventure: Gold, XP, equipment and relevant materials. Offline: XP at 10% of normal unboosted eligible farming rate; Gold/material efficiency separately tunable (50% candidate); 24-hour cap, 2 equipment/hour.
 - Dungeon mobs and bosses: equipment and useful shared materials; targeted set acquisition through earned rewards/crafting is a candidate. Boss-only 10-minute respawn, optional Robux skip; earned skip tokens recommended.
 - First clears, promotions, quests, events and recurring activities: tickets, Orbs and shared resources as appropriate.
-- Salvage unwanted equipment for reusable resources; disassemble eligible unwanted summons for Stardust. Stardust exchange offers selected rewards, shards or selectors as appropriate; exact catalog open.
+- Dismantle unwanted equipment for Ore and Advancement Ore according to rarity; disassemble eligible unwanted summons for Stardust. Stardust exchange offers selected rewards, shards or selectors as appropriate; exact catalog open.
 - Normal upgrades should not require premium currency. Preserve slot enhancement investment, pet ascension donor mechanics, and ordinary skill/companion development. See [Itemization](ITEMIZATION.md) and [Skills](SKILLS-AND-COLLECTION.md).
 
 ## Economy guardrails
@@ -40,3 +41,5 @@ Owner-approved duo progression refinement (2026-12-02): [DUO-PROGRESSION.md](DUO
 Proposed economy reference (2026-12-02): [REWARD-ECONOMY.md](REWARD-ECONOMY.md) and [economy-reference-v1.json](fixtures/economy-reference-v1.json) specify candidate individual kill rewards, conditional equipment odds, persistent slot costs, reforge/recast, collection guarantees and offline accounting. Fourteen standalone arithmetic comparisons passed; final values, acquisition rules and measured economy balance pending. This does not authorize live monetization or change previously approved mechanics.
 
 Owner resource direction (2026-12-02): reserve a relic upgrade material (working name Dark Matter) and player base upgrade materials (working names Wood and Stone). Exact names, sources, base functions, recipes and relic progression remain open. Guild resources primarily come from guild activities, donations and guild-specific systems, not ordinary adventure farming by default; separate personal/guild-owned ledgers and spending permissions require guild contract. No new guild currencies or base mechanics finalized by this note.
+
+Owner refinement (2026-12-02): [PASSIVE-ECONOMY.md](PASSIVE-ECONOMY.md) supersedes all prior no-offline-equipment rules: 2 equipment/hour within 24h cap; XP still 10% unboosted. Gear dismantling yields rarity-based Ore and Advancement Ore; relic materials from relic/shard summons, farming, per-minute passive generation and dismantling, with combinable higher ranks of Dark Matter for higher + upgrades. Candidate revised XP curve improves later reward scaling; passive base facility details, exact yields, refinement ratios and extending pattern to skills/other systems remain open. See new [arithmetic reference](fixtures/passive-economy-v1.json).
