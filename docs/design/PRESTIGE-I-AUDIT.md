@@ -32,3 +32,5 @@ Common issue: repeated Core -> readiness -> empowered skill patterns can make di
 
 ## Broader remaining design backlog
 After decisions above, prioritize P II kits; then revisit combat formulas, encounter/dungeon progression and numerical benchmarks, acquisition/summon odds/pity and skill upgrades, gear enhancement/reforge, pets/moves/expeditions, mounts, economies and rewards, world/stage structure, multiplayer/guilds, UI/onboarding, art and technical scope. Existing master tree remains index; don't silently finalize unrelated systems. P II class work should not preempt owner review of key shared contracts. Implementation/playtest can proceed in a small representative vertical slice once its contracts are approved, not all 30 classes first.
+
+Talent milestone addition: owner requests free major perks for investment milestones in both tree families. Proposed 50%/100% per section, base-cost accounting (not premiums), current-allocation eligibility, no extra TP or permanent respec gains. Include these in catalog migration and equal-TP balance tests. Exact effects and qualification details pending review (TALENTS.md).
