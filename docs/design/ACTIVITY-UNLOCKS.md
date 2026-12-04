@@ -16,19 +16,19 @@ Status: researched proposals for owner review, 2026-12-03. Companion to FEATURE-
 | 8 | Equipment development | Smithing/dismantling station, target loot/source search; material trials later |
 | 10 | Base | Resource allocation, facility upgrades, Gold shop/resource exchange; no mandatory city building |
 | 12 | — | Commissions board: choose from PvE, farming, support or mastery-related objectives; no new currency by default |
-| 15 | Pets | Guild membership/creation candidate; guild level/management gates remain separate; guild resources from activities/donations |
+| 15 | Companions | Guild membership/creation candidate; guild level/management gates remain separate; guild resources from activities/donations |
 | 20 | Talents | Saved builds/rotation presets and Resource Trials (first Gold/Ore/Skill XP challenge variants) |
 | 25 | Reforge/Recast | Dungeon hard-mode variants unlock after normal clear plus candidate level; targeted gear/upgrade materials; not a new geometry pipeline |
-| 30 | Pet moves | Ascending Tower (permanent floor milestones and optional auto-push) |
+| 30 | Companion moves | Ascending Tower (permanent floor milestones and optional auto-push) |
 | 40 | Multiclassing | Boss Hunt score challenges and advanced dual-class automation/loadout tools; teach swap combos and support builds; no actual raid required here |
 | 50 | — | Survival/Wave challenge, use mixed waves to test area, sustain and control builds |
-| 55 | Companion expeditions | Dispatch unused pets; resource-focused choice, no mandatory active pet withdrawal |
+| 55 | Companion expeditions | Dispatch unused companions; resource-focused choice, no mandatory active companion withdrawal |
 | 65 | — | First raid eligibility (6 players; separate authored prerequisites/launch readiness). Mechanics and support matter; no minimum power gate on ordinary map milestones |
 | 80+ | Existing PI transition | New floors/tiers/bosses/raid difficulties and contracts; mount at proposed 85. Avoid replacing permanent content with reset loops. |
 PII relic access opens targeted relic material challenges or new reward choices within existing resource trials, not mandatory additional separate daily. PIII hybrids and awakened skills extend existing challenge mechanics. Exact level thresholds and stage IDs require review; guild entry at 15 is proposal, internal guild features remain guild-driven.
 
 ## Activity design
-- Resource Trials: one shared activity panel, selectable Gold, Ore/Advancement Ore, Skill XP and eventually Pet XP/Dark Matter resource tracks as their systems become available. Different encounter objectives with same combat engine: rapid clearing, Armor breaking, sustained survival, boss damage or support objective. Rewards calibrated to actual economy; avoid one resource mode per new currency. First clears and periodic bonus allowance proposed; optional replay beyond bonus allowance must not displace Adventure. No automatic paid refills. 
+- Resource Trials: one shared activity panel, selectable Gold, Ore/Advancement Ore, Skill XP and eventually Companion XP/Dark Matter resource tracks as their systems become available. Different encounter objectives with same combat engine: rapid clearing, Armor breaking, sustained survival, boss damage or support objective. Rewards calibrated to actual economy; avoid one resource mode per new currency. First clears and periodic bonus allowance proposed; optional replay beyond bonus allowance must not displace Adventure. No automatic paid refills. 
 - Tower: escalating fixed authored encounters using modular arenas, each clear permanent; earn one-time milestone rewards and optional cosmetic titles. Auto-push until blocked, retain cleared rewards, resume at best floor, no daily reset of permanent progress or failure confiscation. Later rotating modifiers are optional. Can support distinct class/duo records without mandatory separate runs for each lineage. 
 - Boss Hunt: fight an authored boss with timed scoring (proposed 90s first benchmark, separate from adventure 90s failure). Reward personal milestones, break/interrupt and team survival as applicable, no reward solely for top leaderboard damage. Track DPS and support contribution separately, optional leaderboards. Different from regional boss: no map advancement or respawn timer purchase. 
 - Survival: reusable wave scheduler, mixed enemy composition, optional elites and hazards; continuous action and shared health/energy create sustain/area/control tests. Checkpoints and personal bests, reward progression not mandatory weekly completion. 
