@@ -10,13 +10,13 @@ Updated 2026-11-26. Core currency names and compact resource direction approved;
 Orbs earnable through gameplay as well as purchasable (recommended). Paid acceleration allowed; free players must have realistically attainable equivalent power and guaranteed acquisition routes.
 
 ## Tickets and materials
-Earnable Skill, Pet, Mount and Cosmetic Summon Tickets. Event-specific tickets/currencies may exist where useful, not for every event. Orbs as summon alternative recommended; exact costs and pool eligibility open.
+Earnable Skill, Companion, Mount and Cosmetic Summon Tickets. Event-specific tickets/currencies may exist where useful, not for every event. Orbs as summon alternative recommended; exact costs and pool eligibility open.
 Keep resource families general and reusable rather than creating a separate material for each class, region, item or tier.
 | Resource family | Purpose |
 | --- | --- |
 | Skill XP | Skill-slot level development (investment retained when equipped skills change) |
-| Pet XP | Ordinary pet development |
-| Ascension items | Class Trait upgrades, pet generation advancement and other compatible ascension uses if designed |
+| Companion XP | Ordinary companion development |
+| Ascension items | Class Trait upgrades, companion generation advancement and other compatible ascension uses if designed |
 | Shards | Star-rank upgrades alongside duplicates |
 | Reforge material | Future attribute/value rerolls |
 | Ore | Ordinary equipment development; earned through dismantling gear |
@@ -31,7 +31,7 @@ Mount upgrades use existing shared resources where practical; exact XP or materi
 - Dungeon mobs and bosses: equipment and useful shared materials; targeted set acquisition through earned rewards/crafting is a candidate. Boss-only 10-minute respawn, optional Robux skip; earned skip tokens recommended.
 - First clears, promotions, quests, events and recurring activities: tickets, Orbs and shared resources as appropriate.
 - Dismantle unwanted equipment for Ore and Advancement Ore according to rarity; disassemble eligible unwanted summons for Stardust. Stardust exchange offers selected rewards, shards or selectors as appropriate; exact catalog open.
-- Normal upgrades should not require premium currency. Preserve slot enhancement investment, pet ascension donor mechanics, and ordinary skill/companion development. See [Itemization](ITEMIZATION.md) and [Skills](SKILLS-AND-COLLECTION.md).
+- Normal upgrades should not require premium currency. Preserve slot enhancement investment, companion ascension donor mechanics, and ordinary skill/companion development. See [Itemization](ITEMIZATION.md) and [Skills](SKILLS-AND-COLLECTION.md).
 
 ## Economy guardrails
 Transparent odds and costs, multiple pity levels and guaranteed acquisition alternatives; no automatic premium spending. Free players can attain equivalent power; small permanent Style Score milestone bonuses from cosmetic collection should be attainable without paying; no individual cosmetic stat or set bonuses. Rarity affects score progress, not equipped appearance power. Paid random rewards require applicable Roblox disclosure/eligibility checks; validate current policy before implementation. Trading, gifting, marketplace and item restrictions remain open for multiplayer design. No exact costs, grades, earning rates, pity thresholds, prices or economy simulation approved.
@@ -44,4 +44,4 @@ Owner resource direction (2026-12-02): reserve a relic upgrade material (working
 
 Owner refinement (2026-12-02): [PASSIVE-ECONOMY.md](PASSIVE-ECONOMY.md) supersedes all prior no-offline-equipment rules: 2 equipment/hour within 24h cap; XP still 10% unboosted. Gear dismantling yields rarity-based Ore and Advancement Ore; relic materials from relic/shard summons, farming, per-minute passive generation and dismantling, with combinable higher ranks of Dark Matter for higher + upgrades. Candidate revised XP curve improves later reward scaling; passive base facility details, exact yields, refinement ratios and extending pattern to skills/other systems remain open. See new [arithmetic reference](fixtures/passive-economy-v1.json).
 
-Candidate advancement reference (2026-12-02): [ADVANCEMENT-LADDERS.md](ADVANCEMENT-LADDERS.md) and [advancement-reference-v1.json](fixtures/advancement-reference-v1.json) propose persistent gear slot caps +10/+20/+30/+40 by content window, rarity-based Ore/Advancement Ore dismantle yields and fifth-rank milestones; initial relic +15 with 3:1 Dark Matter refinement; five skill stars per tier, shard costs, mutually exclusive spare-copy credit or Stardust, and character-wide ordinary active slot-position investment. These are proposals, not finalized caps, costs or gameplay balance; existing owner-approved rules take precedence. 34 standalone arithmetic comparisons passed; no runtime tests. Pet/mount/base ladders and exact relic yields, shard income and summon guarantees remain open.
+Candidate advancement reference (2026-12-02): [ADVANCEMENT-LADDERS.md](ADVANCEMENT-LADDERS.md) and [advancement-reference-v1.json](fixtures/advancement-reference-v1.json) propose persistent gear slot caps +10/+20/+30/+40 by content window, rarity-based Ore/Advancement Ore dismantle yields and fifth-rank milestones; initial relic +15 with 3:1 Dark Matter refinement; five skill stars per tier, shard costs, mutually exclusive spare-copy credit or Stardust, and character-wide ordinary active slot-position investment. These are proposals, not finalized caps, costs or gameplay balance; existing owner-approved rules take precedence. 34 standalone arithmetic comparisons passed; no runtime tests. Companion/mount/base ladders and exact relic yields, shard income and summon guarantees remain open.
