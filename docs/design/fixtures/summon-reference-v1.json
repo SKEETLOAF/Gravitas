@@ -1,0 +1,532 @@
+{
+  "schemaVersion": 1,
+  "status": "proposed_not_runtime_tested",
+  "skills": {
+    "base": {
+      "Normal": 0.75,
+      "Rare": 0.23,
+      "Legendary": 0.02
+    },
+    "rareOrBetterHardPity": 10,
+    "legendarySoftStart": 26,
+    "legendarySoftIncrement": 0.05,
+    "legendaryHardPity": 40,
+    "targetConditionalChance": 0.5,
+    "guaranteeAfterMiss": true,
+    "maximumTargetPulls": 80,
+    "distribution": {
+      "mean": 22.82035166213864,
+      "rows": [
+        {
+          "pull": 1,
+          "chance": 0.02,
+          "cumulative": 0.020000000000000018
+        },
+        {
+          "pull": 2,
+          "chance": 0.02,
+          "cumulative": 0.03960000000000008
+        },
+        {
+          "pull": 3,
+          "chance": 0.02,
+          "cumulative": 0.05880800000000008
+        },
+        {
+          "pull": 4,
+          "chance": 0.02,
+          "cumulative": 0.07763184000000012
+        },
+        {
+          "pull": 5,
+          "chance": 0.02,
+          "cumulative": 0.09607920320000018
+        },
+        {
+          "pull": 6,
+          "chance": 0.02,
+          "cumulative": 0.1141576191360002
+        },
+        {
+          "pull": 7,
+          "chance": 0.02,
+          "cumulative": 0.13187446675328018
+        },
+        {
+          "pull": 8,
+          "chance": 0.02,
+          "cumulative": 0.14923697741821462
+        },
+        {
+          "pull": 9,
+          "chance": 0.02,
+          "cumulative": 0.16625223786985033
+        },
+        {
+          "pull": 10,
+          "chance": 0.02,
+          "cumulative": 0.1829271931124533
+        },
+        {
+          "pull": 11,
+          "chance": 0.02,
+          "cumulative": 0.19926864925020427
+        },
+        {
+          "pull": 12,
+          "chance": 0.02,
+          "cumulative": 0.21528327626520016
+        },
+        {
+          "pull": 13,
+          "chance": 0.02,
+          "cumulative": 0.2309776107398962
+        },
+        {
+          "pull": 14,
+          "chance": 0.02,
+          "cumulative": 0.2463580585250983
+        },
+        {
+          "pull": 15,
+          "chance": 0.02,
+          "cumulative": 0.26143089735459635
+        },
+        {
+          "pull": 16,
+          "chance": 0.02,
+          "cumulative": 0.2762022794075044
+        },
+        {
+          "pull": 17,
+          "chance": 0.02,
+          "cumulative": 0.2906782338193543
+        },
+        {
+          "pull": 18,
+          "chance": 0.02,
+          "cumulative": 0.3048646691429673
+        },
+        {
+          "pull": 19,
+          "chance": 0.02,
+          "cumulative": 0.31876737576010794
+        },
+        {
+          "pull": 20,
+          "chance": 0.02,
+          "cumulative": 0.33239202824490577
+        },
+        {
+          "pull": 21,
+          "chance": 0.02,
+          "cumulative": 0.3457441876800077
+        },
+        {
+          "pull": 22,
+          "chance": 0.02,
+          "cumulative": 0.35882930392640755
+        },
+        {
+          "pull": 23,
+          "chance": 0.02,
+          "cumulative": 0.37165271784787945
+        },
+        {
+          "pull": 24,
+          "chance": 0.02,
+          "cumulative": 0.38421966349092185
+        },
+        {
+          "pull": 25,
+          "chance": 0.02,
+          "cumulative": 0.39653527022110346
+        },
+        {
+          "pull": 26,
+          "chance": 0.07,
+          "cumulative": 0.43877780130562627
+        },
+        {
+          "pull": 27,
+          "chance": 0.12000000000000001,
+          "cumulative": 0.5061244651489512
+        },
+        {
+          "pull": 28,
+          "chance": 0.17,
+          "cumulative": 0.5900833060736295
+        },
+        {
+          "pull": 29,
+          "chance": 0.22,
+          "cumulative": 0.6802649787374309
+        },
+        {
+          "pull": 30,
+          "chance": 0.27,
+          "cumulative": 0.7665934344783245
+        },
+        {
+          "pull": 31,
+          "chance": 0.32000000000000006,
+          "cumulative": 0.8412835354452607
+        },
+        {
+          "pull": 32,
+          "chance": 0.37000000000000005,
+          "cumulative": 0.9000086273305142
+        },
+        {
+          "pull": 33,
+          "chance": 0.42000000000000004,
+          "cumulative": 0.9420050038516983
+        },
+        {
+          "pull": 34,
+          "chance": 0.47000000000000003,
+          "cumulative": 0.9692626520414
+        },
+        {
+          "pull": 35,
+          "chance": 0.52,
+          "cumulative": 0.985246072979872
+        },
+        {
+          "pull": 36,
+          "chance": 0.5700000000000001,
+          "cumulative": 0.993655811381345
+        },
+        {
+          "pull": 37,
+          "chance": 0.6200000000000001,
+          "cumulative": 0.997589208324911
+        },
+        {
+          "pull": 38,
+          "chance": 0.67,
+          "cumulative": 0.9992044387472206
+        },
+        {
+          "pull": 39,
+          "chance": 0.7200000000000001,
+          "cumulative": 0.9997772428492218
+        },
+        {
+          "pull": 40,
+          "chance": 1,
+          "cumulative": 1
+        }
+      ]
+    }
+  },
+  "companionsAndMounts": {
+    "candidateTopRate": 0.015,
+    "softStart": 31,
+    "softIncrement": 0.04,
+    "hardPity": 50,
+    "targetConditionalChance": 0.5,
+    "maximumTargetPulls": 100,
+    "distribution": {
+      "mean": 27.883154188829003,
+      "rows": [
+        {
+          "pull": 1,
+          "chance": 0.015,
+          "cumulative": 0.015000000000000013
+        },
+        {
+          "pull": 2,
+          "chance": 0.015,
+          "cumulative": 0.029774999999999996
+        },
+        {
+          "pull": 3,
+          "chance": 0.015,
+          "cumulative": 0.044328374999999975
+        },
+        {
+          "pull": 4,
+          "chance": 0.015,
+          "cumulative": 0.05866344937500001
+        },
+        {
+          "pull": 5,
+          "chance": 0.015,
+          "cumulative": 0.07278349763437497
+        },
+        {
+          "pull": 6,
+          "chance": 0.015,
+          "cumulative": 0.08669174516985934
+        },
+        {
+          "pull": 7,
+          "chance": 0.015,
+          "cumulative": 0.10039136899231149
+        },
+        {
+          "pull": 8,
+          "chance": 0.015,
+          "cumulative": 0.11388549845742679
+        },
+        {
+          "pull": 9,
+          "chance": 0.015,
+          "cumulative": 0.12717721598056542
+        },
+        {
+          "pull": 10,
+          "chance": 0.015,
+          "cumulative": 0.14026955774085692
+        },
+        {
+          "pull": 11,
+          "chance": 0.015,
+          "cumulative": 0.15316551437474413
+        },
+        {
+          "pull": 12,
+          "chance": 0.015,
+          "cumulative": 0.165868031659123
+        },
+        {
+          "pull": 13,
+          "chance": 0.015,
+          "cumulative": 0.1783800111842362
+        },
+        {
+          "pull": 14,
+          "chance": 0.015,
+          "cumulative": 0.19070431101647267
+        },
+        {
+          "pull": 15,
+          "chance": 0.015,
+          "cumulative": 0.2028437463512256
+        },
+        {
+          "pull": 16,
+          "chance": 0.015,
+          "cumulative": 0.21480109015595727
+        },
+        {
+          "pull": 17,
+          "chance": 0.015,
+          "cumulative": 0.22657907380361797
+        },
+        {
+          "pull": 18,
+          "chance": 0.015,
+          "cumulative": 0.2381803876965637
+        },
+        {
+          "pull": 19,
+          "chance": 0.015,
+          "cumulative": 0.24960768188111526
+        },
+        {
+          "pull": 20,
+          "chance": 0.015,
+          "cumulative": 0.26086356665289856
+        },
+        {
+          "pull": 21,
+          "chance": 0.015,
+          "cumulative": 0.2719506131531051
+        },
+        {
+          "pull": 22,
+          "chance": 0.015,
+          "cumulative": 0.28287135395580854
+        },
+        {
+          "pull": 23,
+          "chance": 0.015,
+          "cumulative": 0.2936282836464714
+        },
+        {
+          "pull": 24,
+          "chance": 0.015,
+          "cumulative": 0.3042238593917743
+        },
+        {
+          "pull": 25,
+          "chance": 0.015,
+          "cumulative": 0.31466050150089775
+        },
+        {
+          "pull": 26,
+          "chance": 0.015,
+          "cumulative": 0.32494059397838426
+        },
+        {
+          "pull": 27,
+          "chance": 0.015,
+          "cumulative": 0.3350664850687085
+        },
+        {
+          "pull": 28,
+          "chance": 0.015,
+          "cumulative": 0.34504048779267793
+        },
+        {
+          "pull": 29,
+          "chance": 0.015,
+          "cumulative": 0.3548648804757878
+        },
+        {
+          "pull": 30,
+          "chance": 0.015,
+          "cumulative": 0.364541907268651
+        },
+        {
+          "pull": 31,
+          "chance": 0.055,
+          "cumulative": 0.3994921023688752
+        },
+        {
+          "pull": 32,
+          "chance": 0.095,
+          "cumulative": 0.4565403526438321
+        },
+        {
+          "pull": 33,
+          "chance": 0.135,
+          "cumulative": 0.5299074050369148
+        },
+        {
+          "pull": 34,
+          "chance": 0.175,
+          "cumulative": 0.6121736091554547
+        },
+        {
+          "pull": 35,
+          "chance": 0.21500000000000002,
+          "cumulative": 0.695556283187032
+        },
+        {
+          "pull": 36,
+          "chance": 0.255,
+          "cumulative": 0.7731894309743388
+        },
+        {
+          "pull": 37,
+          "chance": 0.29500000000000004,
+          "cumulative": 0.8400985488369089
+        },
+        {
+          "pull": 38,
+          "chance": 0.335,
+          "cumulative": 0.8936655349765444
+        },
+        {
+          "pull": 39,
+          "chance": 0.375,
+          "cumulative": 0.9335409593603403
+        },
+        {
+          "pull": 40,
+          "chance": 0.41500000000000004,
+          "cumulative": 0.961121461225799
+        },
+        {
+          "pull": 41,
+          "chance": 0.455,
+          "cumulative": 0.9788111963680605
+        },
+        {
+          "pull": 42,
+          "chance": 0.495,
+          "cumulative": 0.9892996541658705
+        },
+        {
+          "pull": 43,
+          "chance": 0.535,
+          "cumulative": 0.9950243391871298
+        },
+        {
+          "pull": 44,
+          "chance": 0.5750000000000001,
+          "cumulative": 0.9978853441545301
+        },
+        {
+          "pull": 45,
+          "chance": 0.615,
+          "cumulative": 0.9991858574994941
+        },
+        {
+          "pull": 46,
+          "chance": 0.655,
+          "cumulative": 0.9997191208373255
+        },
+        {
+          "pull": 47,
+          "chance": 0.6950000000000001,
+          "cumulative": 0.9999143318553843
+        },
+        {
+          "pull": 48,
+          "chance": 0.735,
+          "cumulative": 0.9999772979416768
+        },
+        {
+          "pull": 49,
+          "chance": 0.775,
+          "cumulative": 0.9999948920368773
+        },
+        {
+          "pull": 50,
+          "chance": 1,
+          "cumulative": 1
+        }
+      ]
+    }
+  },
+  "relicCandidate": {
+    "guaranteedSelectedShardsPerSummon": 2,
+    "additionalRandomShardsPerSummon": 3,
+    "shardsToUnlock": 80,
+    "maxPullsFromZero": 40
+  },
+  "checks": [
+    {
+      "name": "base odds sum",
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "skill soft first",
+      "actual": 0.07,
+      "expected": 0.07
+    },
+    {
+      "name": "skill hard",
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "target max",
+      "actual": 80,
+      "expected": 80
+    },
+    {
+      "name": "companion hard",
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "name": "relic max",
+      "actual": 40,
+      "expected": 40
+    }
+  ],
+  "acceptance": [
+    "Legendary rolls first; if absent and Rare counter reaches 10 award Rare; legendary resets both rarity counters.",
+    "Focus change within eligible category preserves pity and next-target guarantee.",
+    "Ten pull processed sequentially with updated counters and probabilities each pull.",
+    "Unowned skill is learned once; spare copy gives either targeted credit or Stardust after chosen conversion, never both.",
+    "If only one eligible Legendary, it is selected with certainty conditional on Legendary.",
+    "No premium-only combat reward; no auto-buy or paid random access for restricted users."
+  ]
+}
