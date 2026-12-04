@@ -41,7 +41,7 @@ No automatic true damage or defense bypass recommended. Distinguish infusion fro
 - DoT stacks diminish over time; application, scaling, decay and potential ceiling depend on effect, skill, weapon and build. No universal stack limit; ceilings can be raised.
 - Same-source buff/debuff reapplication refreshes, with stronger application retained. Owner wants independent modifiers to stack multiplicatively; cap proposal below.
 - CC has diminishing returns or recovery interval before full control can be rebuilt. Resistant bosses may convert control into Armor/Break pressure as appropriate. See [Combat](COMBAT-FOUNDATIONS.md).
-- Statuses persist across class swaps; party members and pets may contribute to reactions. Automation supports reaction opportunities. Recommend bounded reaction processing to avoid recursion, not a general cooldown. Single-element and non-elemental builds should remain viable.
+- Statuses persist across class swaps; party members and companions may contribute to reactions. Automation supports reaction opportunities. Recommend bounded reaction processing to avoid recursion, not a general cooldown. Single-element and non-elemental builds should remain viable.
 - Ordinary status candidates: Bleed, Poison, Burn, Decay; Slow, Weaken, Vulnerable, Sunder; Stun, Root, Silence, Freeze; displacement/knockdown/launch as reactions; Haste, Fortify, Regeneration, Barrier, Empower, Immunity; Cleanse and Dispel. Marks, taunt, anti-heal etc. optional. Exact catalog and effect math open.
 
 ## Temporary modifier cap (under review)
