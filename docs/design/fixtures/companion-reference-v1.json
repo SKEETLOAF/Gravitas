@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "status": "candidate_arithmetic_and_unexecuted_acceptance",
+  "rarityWeights": {
+    "Common": 55,
+    "Uncommon": 30,
+    "Rare": 10,
+    "Epic": 3.5,
+    "Legendary": 1.5
+  },
+  "pity": {
+    "rarePlus": 10,
+    "epicPlus": 20,
+    "legendarySoftStart": 31,
+    "legendarySoftIncrement": 0.04,
+    "legendaryHard": 50
+  },
+  "generationLevelCaps": [
+    40,
+    60,
+    80
+  ],
+  "checks": [
+    {
+      "name": "rarity sums",
+      "actual": 100,
+      "expected": 100
+    },
+    {
+      "name": "Legendary first soft",
+      "actual": 0.055,
+      "expected": 0.055
+    },
+    {
+      "name": "XP level 40",
+      "actual": 4095,
+      "expected": 4095
+    },
+    {
+      "name": "XP level 60",
+      "actual": 9145,
+      "expected": 9145
+    },
+    {
+      "name": "XP level 80",
+      "actual": 16195,
+      "expected": 16195
+    },
+    {
+      "name": "5 star scaling",
+      "actual": 1.2,
+      "expected": 1.2
+    },
+    {
+      "name": "basic raw DPS",
+      "actual": 9.375,
+      "expected": 9.375
+    },
+    {
+      "name": "move raw DPS",
+      "actual": 6.25,
+      "expected": 6.25
+    },
+    {
+      "name": "combined raw DPS",
+      "actual": 15.625,
+      "expected": 15.625
+    }
+  ],
+  "acceptance": [
+    "One active companion per character, never per class or additional party member.",
+    "Class switch preserves companion target validity, cooldown and move.",
+    "Companion may apply eligible element reaction and Break; never triggers automatic player Impulse.",
+    "Owner death pauses companion action; no independent farm after death.",
+    "Companion cannot bypass range or block enemy path with body.",
+    "No extra reward roll or live duo XP bonus for companion.",
+    "Evolution and ascension preserve learned identity and move investments.",
+    "Locked/equipped/dispatched/last-owned donor protected.",
+    "Generation unlock persists through lineage prestige.",
+    "Expedition assignment and collection idempotent; active companion cannot be dispatched.",
+    "Spare-copy targeted credit OR Stardust, never both."
+  ]
+}
