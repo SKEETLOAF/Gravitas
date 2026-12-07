@@ -81,6 +81,29 @@ Research window: November 1–December 2, 2026, with Go Go Muffin’s October 28
 - **AFK Dungeon.** No substantive systems update surfaced for the review window. Keep it as a benchmark for moving auto-combat pace and visual feedback. [Google Play](https://play.google.com/store/apps/details?gl=US&hl=en&id=com.cookapps.afkdungeon) · [App Store](https://apps.apple.com/us/app/afk-dungeon-idle-action-rpg/id1554265852)
 - **Three Kingdoms GO!** Highbrow announced its global launch November 25 with automated dungeon progression and bulk task completion. Use it to compare the number of inputs needed to restart routine farming or collect rewards. [Publisher release via Inven](https://labs.invenglobal.com/articles/29106/highbrow-officially-launches-three-kingdoms-go-domestically-and-globally) · [App Store](https://apps.apple.com/us/app/three-kingdoms-go-idle-rpg/id6761039504)
 
+## Roblox naming and discoverability
+
+December 6, 2026 · Launch naming research. Candidate titles are provisional.
+
+### Roblox examples
+
+- **The Forge** and **Blox Fruits** ranked first and second between them on Hextic’s December 6 mirror of Roblox’s Trending in RPG chart, with Blox Fruits first. Each points players toward a recognizable game mechanic. A chart snapshot shows reach at one moment and cannot isolate the effect of a title. [Chart snapshot](https://stats.hextic.co.uk/charts/trending-in-rpg) · [The Forge](https://www.roblox.com/games/76558904092080/The-Forge) · [Blox Fruits](https://www.roblox.com/games/2753915549/Blox-Fruits)
+- **World // Zero Anime RPG** pairs a brand with a genre and is a direct reference for class unlocks, bosses, and co-op. **Dungeon Quest Reborn** and **Iron Soul: Dungeon** make dungeon play legible immediately. **Pixel Warrior [AFK CARD RPG]** signals idle combat explicitly, including its card format. Gravitas’s listing can similarly explain automation, class swapping, and co-op while keeping its own identity. [World // Zero](https://www.roblox.com/games/2727067538/World-Zero-Anime-RPG) · [Dungeon Quest Reborn](https://www.roblox.com/games/77649408247578/Dungeon-Quest-Reborn) · [Iron Soul: Dungeon](https://www.roblox.com/games/117533937949084/Iron-Soul-Dungeon) · [Pixel Warrior](https://www.roblox.com/games/139154714259640/Pixel-Warrior)
+- **Gravitas** already overlaps with a same-name Steam puzzle game and Roblox’s **Anti-Gravitas** obby. Its plain name leaves the genre and class-swapping hook ambiguous. [Steam Gravitas](https://store.steampowered.com/app/1067310/Gravitas) · [Roblox Anti-Gravitas](https://www.roblox.com/id/games/13717130956/Anti-Gravity)
+
+### Title candidates
+
+| Title | Assessment |
+| --- | --- |
+| **Classweave RPG** | Leading proposal. Two familiar words, with a name that evokes combining disciplines on one character. The exact root appears in education software. [ClassWeave AI](https://classweave.vercel.app/) |
+| **Oathshift RPG** | Stronger dark-fantasy tone. Easier to explain with a thumbnail or opening line about switching classes. The root appears in Magic deck names. [Deck index](https://mtgtop8.com/search?player=Willy) |
+| **Steelshift RPG** | Leads with real-time combat and switching. The steel imagery emphasizes martial classes. The root appears in music search. [Beatport](https://www.beatport.com/track/steelshift/22828218) |
+| **Gravitas: Classweave** | Retains the working name and gives players a distinctive second term to remember. Longer on a small game tile. |
+
+Exact and spaced-name public checks did not surface an exact indexed game listing for these four candidates. Full live Roblox search results were unavailable during the audit. Remove **Classbound**, **Spellsteel**, and **Riftweave** from the shortlist because games already use those titles, including an idle RPG using Riftweave. [Classbound](https://store.steampowered.com/app/4397280/Classbound/) · [Spellsteel](https://store.steampowered.com/app/5020290/) · [Riftweave](https://grimlightstudios.com/)
+
+Proposed first line: “Build one hero, master multiple classes, and swap mid-fight in a semi-idle action RPG. Auto-battle through stages, step in during boss fights, and clear dungeons with a friend.” Use original art showing the same hero in two classes. Roblox recommends consistent names, accurate and original metadata, and putting the game summary up front. Compare mobile name recall, spelling, and unaided search success with the same artwork before choosing a public title. [Creator Hub publishing guide](https://create.roblox.com/docs/production/publishing/publish-games-and-places) · [Creator Hub discovery guidance](https://create.roblox.com/docs/discovery)
+
 ## Evidence and validation
 No implementation/playtest evidence yet. When testing begins, record reproducible observations, relevant build/version, what changed, and the resulting lesson; do not present design hypotheses as measured outcomes.
 
