@@ -91,18 +91,26 @@ December 6, 2026 · Launch naming research. Candidate titles are provisional.
 - **World // Zero Anime RPG** pairs a brand with a genre and is a direct reference for class unlocks, bosses, and co-op. **Dungeon Quest Reborn** and **Iron Soul: Dungeon** make dungeon play legible immediately. **Pixel Warrior [AFK CARD RPG]** signals idle combat explicitly, including its card format. Gravitas’s listing can similarly explain automation, class swapping, and co-op while keeping its own identity. [World // Zero](https://www.roblox.com/games/2727067538/World-Zero-Anime-RPG) · [Dungeon Quest Reborn](https://www.roblox.com/games/77649408247578/Dungeon-Quest-Reborn) · [Iron Soul: Dungeon](https://www.roblox.com/games/117533937949084/Iron-Soul-Dungeon) · [Pixel Warrior](https://www.roblox.com/games/139154714259640/Pixel-Warrior)
 - **Gravitas** already overlaps with a same-name Steam puzzle game and Roblox’s **Anti-Gravitas** obby. Its plain name leaves the genre and class-swapping hook ambiguous. [Steam Gravitas](https://store.steampowered.com/app/1067310/Gravitas) · [Roblox Anti-Gravitas](https://www.roblox.com/id/games/13717130956/Anti-Gravity)
 
-### Title candidates
+### Revised title candidates
 
-| Title | Assessment |
+Owner feedback: use natural, memorable names and put an accurate discovery term in the Roblox title. The earlier synthetic compounds are retired from the shortlist. Candidate names are open for review.
+
+| Candidate Roblox title | Reason to consider it |
 | --- | --- |
-| **Classweave RPG** | Leading proposal. Two familiar words, with a name that evokes combining disciplines on one character. The exact root appears in education software. [ClassWeave AI](https://classweave.vercel.app/) |
-| **Oathshift RPG** | Stronger dark-fantasy tone. Easier to explain with a thumbnail or opening line about switching classes. The root appears in Magic deck names. [Deck index](https://mtgtop8.com/search?player=Willy) |
-| **Steelshift RPG** | Leads with real-time combat and switching. The steel imagery emphasizes martial classes. The root appears in music search. [Beatport](https://www.beatport.com/track/steelshift/22828218) |
-| **Gravitas: Classweave** | Retains the working name and gives players a distinctive second term to remember. Longer on a small game tile. |
+| **Second Form: Action RPG** | Leading candidate. Two short, spoken words with a combat reading and room for the world’s identity. Show the same hero swapping class loadouts so “form” reads as a fighting style. |
+| **Master Every Class RPG** | Direct Roblox-style premise. Highlights class progression in the name and presents the game as a mastery challenge. Fits if the long-term game supports mastering the available classes on one character. |
+| **I Picked Both: Action RPG** | Playful and easy to repeat. The title becomes clearer when the thumbnail shows two class icons for the same hero. |
+| **Fight Me Twice: Action RPG** | Aggressive, memorable line. Good for a combat-first tone. The thumbnail should clearly show a boss encounter to signal PvE. |
 
-Exact and spaced-name public checks did not surface an exact indexed game listing for these four candidates. Full live Roblox search results were unavailable during the audit. Remove **Classbound**, **Spellsteel**, and **Riftweave** from the shortlist because games already use those titles, including an idle RPG using Riftweave. [Classbound](https://store.steampowered.com/app/4397280/Classbound/) · [Spellsteel](https://store.steampowered.com/app/5020290/) · [Riftweave](https://grimlightstudios.com/)
+Initial exact-title checks across public Roblox indexes and gaming storefront results did not surface an identical experience title for these candidates. Live Roblox search order and query volume are unverified.
 
-Proposed first line: “Build one hero, master multiple classes, and swap mid-fight in a semi-idle action RPG. Auto-battle through stages, step in during boss fights, and clear dungeons with a friend.” Use original art showing the same hero in two classes. Roblox recommends consistent names, accurate and original metadata, and putting the game summary up front. Compare mobile name recall, spelling, and unaided search success with the same artwork before choosing a public title. [Creator Hub publishing guide](https://create.roblox.com/docs/production/publishing/publish-games-and-places) · [Creator Hub discovery guidance](https://create.roblox.com/docs/discovery)
+### Keywords in the public title
+
+- **Action RPG** is the recommended suffix. It describes real-time progression and combat across both overworld and dungeons. **RPG** works as the shorter suffix if the class premise already carries the title.
+- **Class** or **Classes** is useful when the words are part of the actual name, as in Master Every Class RPG. **Dungeon RPG** fits if repeat dungeon runs become the main promise of the release. Both Dungeon Quest Reborn and Iron Soul: Dungeon use the dungeon term prominently on Roblox. [Dungeon Quest Reborn](https://www.roblox.com/games/77649408247578/Dungeon-Quest-Reborn) · [Iron Soul: Dungeon](https://www.roblox.com/games/117533937949084/Iron-Soul-Dungeon)
+- Describe **auto-battle**, **co-op dungeons**, **class swapping**, and **boss fights** naturally in the opening description. An **Idle RPG** suffix would put unattended progression ahead of the action-combat pitch. Treat keyword choices as positioning decisions. Roblox says name, description, and tag matching influence search, with popularity and trending performance ordering similarly relevant results. Public trackers can measure title usage and concurrent players in those games. [Roblox search guidance](https://en.help.roblox.com/hc/en-us/articles/21416941036564-Recommendations-Search-and-Ranking-on-Roblox) · [Creator Hub publishing guide](https://create.roblox.com/docs/production/publishing/publish-games-and-places) · [Keyword tracker methodology](https://statroblox.com/methodology)
+
+Proposed listing: **Second Form: Action RPG**. Thumbnail line: **One hero. Two classes.** Opening description: “Build one hero, learn multiple classes, and swap styles mid-fight. Auto-battle through stages, step in during boss fights, and clear co-op dungeons with a friend.”
 
 ## Evidence and validation
 No implementation/playtest evidence yet. When testing begins, record reproducible observations, relevant build/version, what changed, and the resulting lesson; do not present design hypotheses as measured outcomes.
