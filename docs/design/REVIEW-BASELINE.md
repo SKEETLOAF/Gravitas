@@ -2,6 +2,10 @@
 
 Updated 2026-12-12. Status: pre-research design handoff, not implementation approval. This consolidates the latest accessible owner discussions, including changes since the earlier system specifications. Existing detailed class kits, fixtures, contracts and notes remain valuable; when they conflict, reconcile them against this document and the owner intent. Do not treat assistant-generated examples as confirmed. No gameplay implementation or new simulation is claimed.
 
+## Integration status (2026-12-12)
+This baseline is a snapshot of original intent, not a parallel current spec. The following canonical contracts now contain selected post-research changes and take precedence over contradictory earlier numbers or implementations in this snapshot: [Progression](PROGRESSION.md), [Talents](TALENTS.md), [Summoning](SUMMONING.md), [World and idle](WORLD-AND-IDLE.md), [Passive economy](PASSIVE-ECONOMY.md), [Combat contract](COMBAT-CONTRACT.md), [First map](FIRST-MAP.md), [Feature unlocks](FEATURE-UNLOCKS.md), [Player feedback](PLAYER-FEEDBACK.md), [Launch scope](LAUNCH-SCOPE.md) and [First playable](FIRST-PLAYABLE.md). Each selected change retains a reason or evidence link; original intent remains here temporarily until its system is fully migrated. The independent [research library](../research/external-review/README.md) retains the evidence and concept reserve. 
+Remaining reconciliation: detailed class/skill/weapon cross-references, itemization and rarity/material tables, Relic catalog/capacity/output, Companion/Mount odds, guild/tasks, account bank/trading, premium/Legacy commercial architecture, current Power Level calibration and older fixtures. No Studio tests or local Codex game audit were performed. Resolve dependencies and shrink this snapshot when all subjects have canonical homes; do not treat legacy fixtures as current test results.
+
 ## How to read this
 - **Direction:** owner-stated creative intent or explicit decision, still eligible for constructive criticism.
 - **Working:** numerical target or provisional design to test, not a constraint.
