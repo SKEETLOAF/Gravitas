@@ -1,5 +1,7 @@
 # Master Game Design Tree
 
+Current project identity: **Tower of All Trades (TOAT)**, formerly Gravitas. See [Power Level and combat readiness](POWER-LEVEL.md) for total build-power calculation requirements.
+
 > **December 12 review handoff:** Read [REVIEW-BASELINE.md](REVIEW-BASELINE.md) first for the latest consolidated owner direction and known conflicts, [ASSET-CUSTOMIZATION.md](ASSET-CUSTOMIZATION.md) for recolor-ready production standards, and [CODEX-REVIEW.md](CODEX-REVIEW.md) for independent review instructions. Existing specifications below retain useful detail but contain older assumptions pending reconciliation. Do not implement conflicting rules without reviewing their provenance.
 
 Status: navigation index; linked canonical system documents distinguish established rules from proposals. See [current direction](DIRECTION.md). All topics below are discussion branches, not requirements or a release schedule. For the dependency-ordered design/implementation plan, see [development roadmap](DEVELOPMENT-ROADMAP.md). IDs are stable navigation references.
