@@ -5,6 +5,7 @@ Roblox semi-idle hack-and-slash RPG with one active customizable character per s
 Public Roblox listing: **Tower of All Trades [Incremental Idle RPG]**. Former development name: Gravitas. Repository URL remains unchanged.
 
 ## December 12 review handoff — start here
+R&D is autonomous: agents are delegated design decisions; Codex owns integration and canonical documentation, Work supplies independent evidence. Follow [autonomous R&D and documentation hygiene](docs/design/WORKFLOW.md). No owner approval gate for ordinary or consequential design choices.
 - [Latest consolidated design baseline](docs/design/REVIEW-BASELINE.md) — current direction across all major systems, provisional values, unresolved conflicts and future features.
 - [Recolor-ready production standards](docs/design/ASSET-CUSTOMIZATION.md) — models, VFX, UI and other applicable assets must be designed for future palette customization from the beginning.
 - [Power Level and combat readiness](docs/design/POWER-LEVEL.md) — total equipped-build power calculator, candidate scoring models, encounter recommendations and calibration requirements.
@@ -36,7 +37,7 @@ The existing detailed documents and fixtures below are retained for review. Some
 - [World, multiplayer and idle progression](docs/design/WORLD-AND-IDLE.md)
 - [Economy and currencies](docs/design/ECONOMY.md)
 
-Current discussion: full development readiness, combat event contract, automation and launch scope. Talent economy/access and skill inheritance approved; numerical data and content production remain open. Established means owner-confirmed; proposed means not yet approved; future means deferred. No fixed launch scope or numerical balance implied.
+Current discussion: full development readiness, combat event contract, automation and launch scope. Talent economy/access and skill inheritance approved; numerical data and content production remain open. Distinguish owner direction, agent-selected working decisions, proposed alternatives, validated findings and deferred scope. No fixed launch scope or numerical balance implied.
 
 - [Skill, equipment and enemy budget reference](docs/design/COMBAT-BUDGETS.md) — illustrative numeric data, arithmetic checks and analytical encounter estimates.
 
