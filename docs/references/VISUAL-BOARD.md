@@ -1,6 +1,17 @@
 # TOAT — visual and media reference board
 
-Owner target: anime-stylized Roblox rendering, semi-realistic material and lighting response, subtle cel-like shading, neither plastic/toy-like nor hyperreal. Art direction is an aesthetic goal; final body proportions, region palettes and lighting configuration are unselected. Images are externally hosted references only, not production assets. Direct image links may change; the adjacent source page remains the provenance. Review date 2026-12-12. Do not claim to have viewed videos merely from their metadata.
+Owner target: anime-stylized Roblox rendering, semi-realistic material and lighting response, subtle cel-like shading, neither plastic/toy-like nor hyperreal. Art direction is an aesthetic goal; the player uses R6 (owner-confirmed 2026-12-12); exact mesh styling, region palettes and lighting configuration remain unselected. Images are externally hosted references only, not production assets. Direct image links may change; the adjacent source page remains the provenance. Review date 2026-12-12. Do not claim to have viewed videos merely from their metadata.
+
+## 00 · Owner-provided R6 character references (2026-12-12)
+The four supplied images take precedence over humanoid proportion suggestions in this board. These are visual observations, not copied designs or approved final outfits:
+- Image 1: stylized cat-eared chibi figure; soft matte shading, sculpted hair clumps and expressive simplified facial features. Study surface and shape treatment, not its chibi body proportions.
+- Image 2: two block-bodied fantasy outfits (ivory/gold armor and blue/gold mage); clear R6-style silhouettes, large modeled armor plates, robe layers, restrained geometric ornament and readable cloth/metal contrast.
+- Image 3: black/white armored Roblox avatar; anime hair, angular layered accessories and sharply contrasting accents. Study silhouette and accessory construction, not the exact outfit, numbers, or extravagant wings as standard gear.
+- Image 4: silver-armored Roblox avatar labeled Silvia The Silver Wanderer; textured cloth, layered metallic armor, stylized hair and face on a recognizable Roblox body. Study material and layering richness, not copied avatar assets or exact palette.
+
+**Selected direction:** R6 player rig and recognizable block-based Roblox character silhouette with anime hair/face styling, modeled equipment, restrained cel-like shading and stylized semi-realistic materials. Do not replace the body with realistic anime humanoid proportions. The cat figure is a surface/face reference, not a rig target. R6 is the player baseline; enemies, companions and mounts may use appropriate independent rigs. Test native R6 motion and layered rigid gear attachment early, including swaps, hand grips, attack arcs, clipping and hitbox separation. Do not assume R15-only animation or clothing features are compatible. Keep gear and cosmetics modular/recolorable and preserve clear silhouettes at gameplay distance.
+
+Original four uploads remain in the owner's ChatGPT conversation; they have not been copied into GitHub. The observations above are available to Claude; owner can provide the actual images separately. Source/asset usage rights are unverified.
 
 ## 01 · Master style and character materials
 
@@ -14,7 +25,7 @@ Owner target: anime-stylized Roblox rendering, semi-realistic material and light
 
 **V03 — Roblox-native achievable target.** [James Combridge anime environment vertical slice](https://jamescombridge.artstation.com/projects/6L8K10?album_id=14013928) and [portfolio with Studio images](https://www.jamescombridge.com/). Study modular art, trim sheets, restrained anime palette and practical lighting. [Adam Williams Roblox material studies](https://adamw3d.artstation.com/projects/a00yk8) for painterly texture treatment. These are production references, not final TOAT palette decisions.
 
-**V04 — Body, face, and rig reference.** [Roblox official character project files](https://create.roblox.com/docs/avatar/character-bodies/project-files) include Robuta-HigherFidelity (anime avatar-ready body, dynamic head, fingers, accessories and 2K PBR maps); [Blender template files](https://create.roblox.com/docs/art/characters/creating/template-files) include anime-style starting templates. Use these as technical anatomy/rig references and test assets subject to applicable terms, not predetermined final bodies. Produce original front/side/back, hair/face and outfit layering sheets after selecting proportions in-engine. No R6/R15/custom rig decision assumed.
+**V04 — Body, face, and rig reference.** [Roblox official character project files](https://create.roblox.com/docs/avatar/character-bodies/project-files) include Robuta-HigherFidelity (anime avatar-ready body, dynamic head, fingers, accessories and 2K PBR maps); [Blender template files](https://create.roblox.com/docs/art/characters/creating/template-files) include anime-style starting templates. These higher-fidelity humanoid templates are secondary material/face studies only, not the player rig or proportion target. Produce original R6 front/side/back, hair/face and modular outfit layering sheets. Start gameplay with a plain R6 dummy.
 
 ## 02 · World, architecture, environment
 
@@ -90,7 +101,7 @@ For each animation reference extract actual start/anticipation, contact, recover
 1. Reference board → original quick silhouettes, palette/material swatches and camera/readability test (not final art). Choose one representative Warrior/Cleric and enemy fixture plus neutral training arena.
 2. Greybox: simple geometry, correct collision, scale, movement distances, target selection, telegraph volumes, camera and basic HUD. No final map required.
 3. First playable: working combat, reward, upgrade and recovery loop; keep placeholders replaceable by stable asset keys. Require readable timing and inputs before decorative polish.
-4. Small art proof alongside validated gameplay: one rig/outfit, two weapons, one enemy, a few VFX, one arena section, interface theme. Compare cloth/skin/metal/stone under bright, dark, and neutral lighting. Test customization, performance and actual gameplay camera; don't judge only close-up renders.
+4. Small art proof alongside validated gameplay: one R6 rig/outfit, two weapons, one enemy, a few VFX, one arena section, interface theme. Compare cloth/skin/metal/stone under bright, dark, and neutral lighting. Test customization, performance and actual gameplay camera; don't judge only close-up renders.
 5. Modular kit and environment pass: snap dimensions, pivots, collision proxies, texture/material sharing, LOD or streaming strategy where supported, performance budgets. Replace greybox geometry without changing encounters by accident.
 6. Full Floor art: landmarks, lighting, atmosphere, set dressing and final polish only when layout, combat and performance work. Test readable low-FX and normal presentation; preserve protected hazards and accessible controls. No obligation to polish all Floors or create final world upfront.
 
