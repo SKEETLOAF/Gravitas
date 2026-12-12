@@ -1,6 +1,13 @@
 # Gravitas
 
-Roblox semi-idle single-character-per-account hack-and-slash RPG. Collaborative design notebook; gameplay is not implemented.
+Roblox semi-idle hack-and-slash RPG with one active customizable character per save and a proposed multi-save account structure. Collaborative design notebook; gameplay is not implemented.
+
+## December 12 review handoff — start here
+- [Latest consolidated design baseline](docs/design/REVIEW-BASELINE.md) — current direction across all major systems, provisional values, unresolved conflicts and future features.
+- [Recolor-ready production standards](docs/design/ASSET-CUSTOMIZATION.md) — models, VFX, UI and other applicable assets must be designed for future palette customization from the beginning.
+- [Codex independent review brief](docs/design/CODEX-REVIEW.md) — research, reconciliation, simulation, technical review and staged development deliverables.
+
+The existing detailed documents and fixtures below are retained for review. Some describe superseded assumptions (single save, lineage prestige, stage structure, summoning, economy and other systems); reconcile them with the December 12 baseline before implementation. The baseline is not a claim of final balance or implementation.
 
 ## Start here
 - [Current direction](docs/design/DIRECTION.md) — concise project overview and decisions.
