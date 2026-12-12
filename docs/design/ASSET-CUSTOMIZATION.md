@@ -2,6 +2,10 @@
 
 Owner direction, 2026-12-12: when creating VFX, models, UI or other applicable assets, create them in a way that allows color customization through a future gamepass or entitlement. Design this capability into source assets now; do not defer it until customization ships. The goal is to avoid reauthoring assets later.
 
+
+## Visual style and phased production
+Owner target: anime-stylized Roblox, semi-realistic material/lighting response with restrained cel-like shading; avoid plastic/toy appearance and hyperreal detail. [Visual and media board](../references/VISUAL-BOARD.md) sets reference hierarchy, production examples and technical sources. Validate the style with one representative rig, material swatches, VFX and arena section after greyboxing; do not produce final maps before layout, combat, readability and performance pass. Compare supported Studio lighting/material options rather than assuming custom shader access. Body proportions, palette and final art are still open.
+
 ## Scope
 All newly authored applicable content: character bodies, hair, eyes, cosmetics, accessories, weapons, Companion/Mount models, environments and decorations where appropriate, skill effects, Energy, auras, trails, particles, beams, lights, textures, UI themes, icons, gradients and animations that drive color. Not every color needs to be player-editable: identify channels that may be customized versus semantic, faction, accessibility, readability or otherwise protected channels. Do not silently make enemy telegraphs or rarity/status meaning ambiguous.
 
