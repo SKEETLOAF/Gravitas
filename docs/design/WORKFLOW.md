@@ -1,5 +1,7 @@
 # Design notebook workflow
 
+> **December 12 review handoff:** Read [REVIEW-BASELINE.md](REVIEW-BASELINE.md) first for the latest consolidated owner direction and known conflicts, [ASSET-CUSTOMIZATION.md](ASSET-CUSTOMIZATION.md) for recolor-ready production standards, and [CODEX-REVIEW.md](CODEX-REVIEW.md) for independent review instructions. Existing specifications below retain useful detail but contain older assumptions pending reconciliation. Do not implement conflicting rules without reviewing their provenance.
+
 - Start with [current direction](DIRECTION.md) and the [master tree](MASTER-TREE.md). The master tree is a stable index, not a commitment or release schedule.
 - Keep one canonical system document per subject. When a decision changes, edit its current rule in place, update affected cross-references, and remove obsolete alternatives or examples that no longer help. Git history retains previous versions; do not append chronological correction logs to active specifications.
 - Distinguish Established (owner-confirmed), Proposed (under review), Future (deferred), and Open (not yet decided). Never silently promote assistant examples into canon.
