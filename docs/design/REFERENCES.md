@@ -2,6 +2,9 @@
 
 These references define study priorities, not imported mechanics, assets or lore. Use the current canonical specs when references conflict. The lead references are owner-selected; the hierarchy below is an integration aid. The three core idle RPG references should be understood before designing new systems. Existing [external research](../research/external-review/README.md) contains tested hypotheses; do not repeat its broad research unnecessarily.
 
+## Visual production companion
+[Visual and media board](../references/VISUAL-BOARD.md) contains source-linked screenshots, developer art breakdowns, gameplay and VFX media, Roblox reference rigs and greybox-to-polish samples. Owner visual target: anime-stylized Roblox with semi-realistic materials/lighting and restrained cel-like shading, avoiding toy/plastic and hyperreal looks. Study it alongside the gameplay references; final art still follows playability-first gates.
+
 ## Primary identity references (read first)
 
 | Reference | What to study for TOAT | Boundary |
