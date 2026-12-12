@@ -21,6 +21,7 @@ Post-R&D integration is in progress. Owner directs a fresh production implementa
 - [Development roadmap and agent handoff](docs/design/DEVELOPMENT-ROADMAP.md) — design completion packages, incremental build sequence and readiness gates.
 - [Notebook workflow](docs/design/WORKFLOW.md) — maintenance and current priorities.
 - [References](docs/design/REFERENCES.md) — design inspiration and study targets.
+- [Visual and media reference board](docs/references/VISUAL-BOARD.md) — actual source-linked screenshots, gameplay/production media and anime-stylized Roblox greybox-to-polish workflow.
 
 ## System specifications
 - [Combat resolution contract and test vectors](docs/design/COMBAT-CONTRACT.md) — proposed prototype formulas and authoritative execution order.
