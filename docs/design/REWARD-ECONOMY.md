@@ -1,5 +1,7 @@
 # Reward economy and collection progression
 
+Historical quantitative reference. Current currency, five-grade itemization, summoning and passive architecture follow ECONOMY.md, ITEMIZATION.md, SUMMONING.md and PASSIVE-ECONOMY.md. Seven-grade drop tables and separate offline Adventure ledger below are comparison cases only; do not implement them as current rules.
+
 Status: candidate tuning and implementation contract, 2026-12-02. Not approved launch odds or measured pacing. Established economy and itemization rules in ECONOMY.md, ITEMIZATION.md, SKILLS-AND-COLLECTION.md, DUO-PROGRESSION.md and COMBAT-BUDGETS.md take precedence. Distinguish ordinary equipment rarity (seven tiers) from active-skill rarity (Normal/Rare/Legendary). Reward economy should support Gravitas' own dual-class, inherited-skill, elemental and cross-tree builds, not reproduce another game's economy. [Numerical reference](fixtures/economy-reference-v1.json): 14 standalone arithmetic comparisons passed; no runtime or economy simulation validation.
 
 ## Reward sources
