@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tower of All Trades • Feedback study</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--ink:#e7eee9;--gold:#ffdb90;--teal:#79eddb;--line:#34454a;--muted:#adbfbe;--bg:#091518}
+body{margin:0;background:radial-gradient(ellipse at 50% 35%,#153038,#080f13 76%);min-height:100svh;color:var(--ink);font:15px/1.42 system-ui,sans-serif}
+main{width:min(100%,790px);margin:auto;padding:18px 16px 28px}
+h1,h2,p{margin:0}h1,h2{font:normal clamp(24px,5vw,35px) Georgia,serif;letter-spacing:-.5px}
+header,nav,.row,.stats,footer,.buttons{display:flex;align-items:center;gap:8px;justify-content:space-between}
+header{margin-bottom:16px}small,.tag{font:bold 11px/1.5 system-ui;letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
+button{min-height:44px;background:#15262e;border:1px solid var(--line);border-radius:8px;padding:8px 14px;font:bold 14px/1.2 system-ui;color:inherit;cursor:pointer}
+button:hover{border-color:var(--gold)}button:focus-visible{outline:3px solid white;outline-offset:2px}
+.gold{background:var(--gold);border-color:var(--gold);color:#132328}
+nav{padding:4px;border:1px solid var(--line);border-radius:12px;background:#081417;margin:12px 0}
+nav button{flex:1;background:none;color:var(--muted);border-color:transparent;padding:6px 4px}
+nav [aria-pressed=true]{background:#254143;color:var(--teal);border-color:#45706b}
+#scene{position:relative;isolation:isolate;background:#0b2026;border:1px solid #3e595d;border-radius:16px;overflow:hidden}
+#art{width:100%;height:clamp(246px,37svh,340px);display:block}
+#hazard{position:absolute;left:50%;transform:translateX(-50%);top:8px;text-align:center;width:max-content;max-width:95%;font-size:14px;font-weight:bold;line-height:1.25;padding:8px 12px;color:#ffe7ac;background:#0b171ef7;border-radius:6px;border:1px solid #7e735a}
+#hazard.warn{background:#502a1b;color:#ffedde;border-color:#ffab7d}
+#float{position:absolute;top:28%;left:54%;text-align:center;color:white;font:bold 23px Georgia;text-shadow:0 1px 4px black,0 1px 7px black;max-width:45%;pointer-events:none}
+
+#float:not(:empty){animation:lift .25s ease-out}
+@keyframes lift{from{transform:translateY(7px);opacity:.45}}
+#stack{position:absolute;top:24%;right:2%;display:grid;gap:4px;pointer-events:none;max-width:61%}
+#stack span{background:#0b171ef5;border-left:3px solid var(--gold);padding:5px 9px;font-size:13px;text-align:left}
+#cue{min-height:69px;padding:10px 15px;background:#102329;border-top:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}
+#cue b{color:var(--gold);font-size:16px}#cue span,p,footer{font-size:14px;color:var(--muted)}
+#track{height:3px;background:#2a3f42}#fill{background:var(--teal);height:100%;width:0}
+.stats{font-size:14px;font-variant-numeric:tabular-nums;margin:10px 0 14px;color:var(--muted);flex-wrap:wrap}.stats b{color:var(--ink)}
+.buttons button{flex:1;padding:9px 6px}#focus{color:var(--teal)}#focus.hot{background:var(--teal);border-color:var(--teal);color:#082526}
+footer{margin-top:14px;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px}
+footer button{background:none}footer label{display:flex;gap:6px;align-items:center;min-height:44px}input{width:18px;height:18px;accent-color:var(--teal)}
+dialog{background:linear-gradient(165deg,#1c363b,#0c171f 65%);color:var(--ink);border:1px solid #586d68;border-radius:16px;width:min(420px,94%);padding:20px;max-height:90svh;box-shadow:0 16px 80px #0008}
+dialog::backdrop{background:#03090dcf}dialog h2{font-size:28px;margin:8px 0}
+dialog p{margin:10px 0 16px}dialog .buttons{margin-top:14px}dialog .row{border-bottom:1px solid var(--line);padding:9px 0;font-size:14px}dialog .row b{color:var(--teal)}
+#gem{margin:16px auto 22px;width:64px;height:64px;transform:rotate(45deg);border:2px solid #adeee7;box-shadow:0 0 25px #60dbda55,inset 0 0 16px #082833;background:conic-gradient(#6497b3,#235267,#79eddb,#376494,#acebde,#1d5e82,#6497b3);display:grid;place-items:center}
+#gem:after{content:'';width:29px;height:29px;border:3px double #e1fff4;background:#10383c}
+#total{color:var(--teal)}#info{margin-top:10px}
+@media(max-width:490px){main{padding:12px 10px 18px}header{margin-bottom:9px}header button{padding:7px}h1{font-size:22px}.stats{font-size:13px;gap:4px}small,.tag{letter-spacing:.1em;font-size:10px}#cue{padding:9px 10px}nav button,.buttons button{font-size:13px}#float{font-size:19px}footer{gap:6px}footer button{padding:6px}.row{gap:4px}}
+@media(prefers-reduced-motion:reduce){#float:not(:empty){animation:none}}
+@media(max-height:690px) and (orientation:portrait){#art{height:205px}main>p:first-of-type{font-size:13px}nav{margin:7px 0}}
+@media(max-height:520px) and (orientation:landscape) and (min-width:630px){
+ main{display:grid;grid-template-columns:1.65fr 1fr;gap:8px 12px;padding:8px;max-width:900px}
+ header{grid-column:2;grid-row:1;margin:0}header h1{font-size:18px}header small,main>p:first-of-type{display:none}
+ nav{grid-column:2;grid-row:2;margin:0}nav button{font-size:12px}
+ #scene{grid-column:1;grid-row:1/6;align-self:start}#art{height:clamp(192px,67svh,305px)}
+ .stats,.buttons,#info{grid-column:2;margin:0}.buttons button{font-size:12px}.stats{font-size:13px}footer{grid-column:1/3;margin-top:0}
+}
+</style>
+<main>
+<header><div><small>Field test &nbsp; / &nbsp; Combat feedback</small><h1>Tower of All Trades</h1></div><button id="history">Run log</button></header>
+<p>Compare the same 14 seconds of a scripted fight. Try focusing during the charge, or let Auto handle it.</p>
+<nav aria-label="Feedback density"><button aria-pressed="false">Quiet</button><button aria-pressed="true">Focused</button><button aria-pressed="false">Every drop</button></nav>
+<section id="scene" aria-label="Final exchange">
+<svg xmlns="http://www.w3.org/2000/svg" id="art" viewBox="0 0 720 330" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A cloaked climber faces an armored Guardian on a high bridge.">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#091727"/><stop offset=".49" stop-color="#30606d"/><stop offset=".8" stop-color="#acafa0"/><stop offset="1" stop-color="#15232e"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#ffefb9" stop-opacity=".54"/><stop offset="1" stop-color="#ebddae" stop-opacity="0"/></radialGradient>
+<linearGradient id="steel" x2=".8" y2=".4"><stop stop-color="#87a5a0"/><stop offset=".5" stop-color="#345564"/><stop offset=".55" stop-color="#183244"/><stop offset="1" stop-color="#0a1827"/></linearGradient>
+<g id="tower"><path d="M0 310V119h-5l12-16 5-42 5 42 13 16h-5v191z"/><path stroke="#ffdc9f" stroke-width="3" d="M8 136v11m8-11v11m-8 17v11m8-11v11"/></g>
+<g id="arch"><path fill="#091a26" d="M0 330V0h227Q79 57 88 249l34 81z"/><path d="M106 233Q110 60 261 0M118 250Q123 62 278 0" stroke="#7cb7b7" opacity=".5" fill="none"/></g>
+<g id="plate" stroke="#709394" fill="url(#steel)"><path d="M0 0l-21 2-24-14 7 23-17 22 26 4 24-17z"/><path d="M-42 39l17-4 9 29-19 12-19-8z"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0h720v330H0z"/>
+<circle fill="url(#glow)" cx="360" cy="137" r="162"/><circle cx="360" cy="137" r="68" fill="#f6e7b7" opacity=".91"/>
+<g stroke="#f2d99c" fill="none" opacity=".75"><circle cx="360" cy="137" r="76"/><circle cx="360" cy="137" r="83"/><path d="M360 44v186M268 137h184"/></g>
+<g fill="#325060" opacity=".62"><use href="#tower" x="116" y="6"/><use href="#tower" x="300" y="90"/><use href="#tower" x="550" y="-27"/><use href="#tower" x="224" y="4"/><use href="#tower" x="490" y="25"/><path d="M0 238l133-69 65 55 108-39 60 30 117-36 99 36 138-43v158H0z"/></g>
+<g fill="#163340"><use href="#tower" x="180" y="-29"/><use href="#tower" x="513" y="-18"/><use href="#tower" x="575" y="42"/><use href="#tower" x="129" y="35"/></g>
+<use href="#arch"/><use href="#arch" transform="translate(720) scale(-1 1)"/>
+<path fill="#0a1822" d="M0 277h720v53H0z"/><path stroke="#638688" d="M0 277h720M0 284h720M0 310h720M203 277l-65 53m160-53-23 53m173-53 32 53m83-53 62 53"/>
+<ellipse cx="362" cy="278" rx="154" ry="16" stroke="#83e1ce" stroke-opacity=".55" fill="#0f242d"/>
+<g id="boss" transform="translate(425 162)">
+<path fill="#0b1d2c" d="M-30 1l43-3 49 110-32-12-13 17-25-23-31 22z"/>
+<path fill="url(#steel)" stroke="#618384" d="M-31 66l22 3-2 31 5 15h-40l13-14zM2 69l20-5 12 37 13 14H8l4-13z"/>
+<use href="#plate" x="-9"/><use href="#plate" x="-9" transform="scale(-1 1)"/>
+<path stroke="#9aafa7" fill="url(#steel)" d="M-28 1L0 11 28 1l-9 50L0 72l-19-21zM-13-8l-16-26 20 13 9-8 9 8 20-13-16 26-2 12L0 14-11 4z"/>
+<path fill="#ffbe76" d="M-11-10L0-6l11-4-11 10zM0 15l10 13L0 47-10 28z"/>
+<path stroke="#c2b388" fill="none" d="M-23 35L0 55l23-20M-21 45L0 65l21-20"/>
+<circle id="ring" r="22" cy="29" fill="none" stroke="#ffe490" stroke-width="3" stroke-dasharray="29 5" opacity="0"/>
+</g>
+<g transform="translate(285 225)">
+<path fill="#081928" d="M-11 0L0-7 14 3l-4 20 10 29H4L0 29-12 52h-15l16-32z"/>
+<path fill="#0d776e" stroke="#77deca" d="M-9-3l-20 16-26 10 16 3-20 17 25-5-11 9 25-6 17-32z"/>
+<path fill="url(#steel)" stroke="#8fb6be" d="M-11-5l1-14L2-26l9 10-2 14L3 1zM-6 4L8-2l8 10-8 16-11-4z"/>
+<path fill="#80fce5" d="M-1-14l14 3-11 3z"/><path fill="#cafcf4" d="M13 11L57-23 19 17z"/><path stroke="#efc67d" stroke-width="3" d="M10 6l13 16"/>
+</g>
+<path id="arc" fill="#d4fff4" d="M301 249q42-73 119-63-62 1-119 63" opacity="0"/>
+</svg>
+<div id="hazard" role="status">Guardian · Auto ready</div><div id="float"></div><div id="stack"></div>
+<div id="cue"><b id="title">Floor 01 · Guardian</b><span id="desc">Your Water relic needs a matching partner.</span></div>
+<div id="track"><div id="fill"></div></div></section>
+<div class="stats"><span id="clock">0.0 / 14 s</span><span id="total">0 XP · 0 coins · 0 ore</span><b id="count">0 notices</b></div>
+<div class="buttons"><button id="go" class="gold">Play</button><button id="focus">Focus</button><button id="skip">Skip to loot</button></div>
+<p id="info">Focused groups routine pickups and saves the reveal for a safe moment.</p>
+<footer><button id="away">Away summary</button><label><input type="checkbox" id="audio">Sound</label><button id="reset">Reset</button></footer>
+</main>
+<dialog id="panel" aria-labelledby="panelTitle"><div id="body"></div><div class="buttons"><button id="close">Close</button><button class="gold" id="action">Compare</button></div></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), modes=[...document.querySelectorAll('nav button')];
+// Time in tenths of a second. Immutable inputs. All views use the same settled events.
+const events=[[4,'hit','84'],[8,'xp',12],[12,'coin',6],[16,'hit','126'],[21,'ore',1],[26,'xp',12],[29,'hit','94'],[32,'coin',8],[36,'ore',1],[40,'warn','Charge'],[43,'coin',4],[47,'xp',12],[50,'ore',1],[55,'hit','115'],[58,'coin',10],[65,'hit','138'],[65,'resolve',''],[73,'xp',12],[79,'coin',9],[83,'hit','98'],[89,'ore',2],[95,'hit','112'],[101,'xp',12],[106,'coin',7],[112,'hit','160'],[117,'coin',12],[120,'hit','216'],[123,'clear','3 stars · 25.0 s · New best'],[126,'xp',200],[129,'coin',80],[132,'ore',3],[136,'rare','Keeper’s Knot']];
+const rewards={xp:'XP',coin:'coins',ore:'ore'};
+let tick=0,mode=1,aim=false,running=false,equipped=false,ctx,stamp=0,timer,notice='',lastHit='',resume=false;
+function tone(freq,delay=0){
+ if(!$('audio').checked||!ctx)return;
+ const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+delay;
+ o.frequency.value=freq;o.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(.045,t);g.gain.exponentialRampToValueAtTime(.0001,t+.26);o.start(t);o.stop(t+.27)
+}
+$('audio').onchange=()=>{if($('audio').checked&&window.AudioContext){ctx??=new AudioContext();ctx.resume();tone(523)}};
+function say(title,desc){$('title').textContent=title;$('desc').textContent=desc}
+const outcome=()=>aim?'Armor broken · Charge stopped':'Auto guard · Strike absorbed';
+function label([t,k,v]){return rewards[k]?'+'+v+' '+rewards[k]:k==='hit'?v+' damage':k==='resolve'?outcome():v}
+function state(t,m){
+ const past=events.filter(e=>e[0]<=t),totals={xp:0,coin:0,ore:0};
+ const cards=[];
+ for(const e of past){
+   const [time,k,v]=e;
+   if(rewards[k]){totals[k]+=v;if(m===2)cards.push([time,label(e)])}
+   if(k==='rare')cards.push([time,'Rare · '+v]);
+ }
+ if(m===1&&t>=85)cards.push([85,'Pickups grouped']);
+ return {past,totals,cards}
+}
+function pickups(cards,t,life=21){return cards.filter(e=>t>=e[0]&&t-e[0]<life&&e[0]<136)}
+function measure(m,t=140,life=21){
+ const {cards,totals}=state(t,m);let peak=0,overlap=0;
+ for(let i=0;i<t;i++){
+  const stack=m===2?pickups(cards,i,life).length:0;
+  peak=Math.max(stack,peak);
+  if(i>=40&&i<65&&stack)overlap++;
+ }
+ return {notices:cards.length,peak,overlap:overlap/10,totals}
+}
+function render(silent=false){
+ const {past,totals,cards}=state(tick,mode);
+ const charging=tick>=40&&tick<65, hit=past.filter(x=>x[1]==='hit').at(-1);
+ $('total').textContent=Object.keys(totals).map(k=>totals[k]+' '+rewards[k]).join(' · ');
+ $('count').textContent=cards.length+' notice'+(cards.length===1?'':'s');
+ $('clock').textContent=(tick/10).toFixed(1)+' / 14 s';
+ $('fill').style.width=tick/1.4+'%';
+ let msg=tick>=123?'★ ★ ★   Stage cleared':tick>=65&&tick<85?outcome():charging?(aim?'◇ Focus locked':'⚠ Charge · Focus now'):tick?'Guardian · Auto':'Guardian · Auto ready';
+ if($('hazard').textContent!==msg){$('hazard').textContent=msg;if(!silent){if(charging&&!aim){tone(244);tone(244,.18)}if(tick===65)tone(aim?620:200)}}
+ $('hazard').className=charging?'warn':'';
+ $('ring').setAttribute('opacity',charging?'1':'0');
+ $('boss').setAttribute('opacity',tick>=123?'.15':'1');
+ $('focus').className=charging&&!aim?'hot':'';
+ $('focus').textContent=tick>=136?'Inspect':aim?'Focused':'Focus';
+ $('arc').setAttribute('opacity',hit&&tick-hit[0]<2&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'.9':'0');
+ let val=hit&&tick-hit[0]<6&&!(tick>=65&&tick<71)&&mode!==0?(hit[0]===120?'216!':hit[2]):'';
+ if(lastHit!==val){lastHit=val;$('float').textContent=val;if(val&&!silent)tone(hit[0]===120?288:145)}
+ $('stack').innerHTML=mode===2?pickups(cards,tick).map(e=>'<span>'+e[1]+'</span>').join(''):'';
+ if(tick>=136)say('◆ Rare · Keeper’s Knot',equipped?'Equipped · Water pair active · Capacity 6/6':'Water pair found · Inspect to see why it fits.');
+ else if(tick>=123)say('New best · 25.0 s','Three stars · Run totals below.');
+ else if(charging)say(aim?'Next hit targets Armor':'Focus on the weak point',aim?'Auto continues your rotation.':'Optional · Auto will guard if you wait.');
+ else if(tick>=65&&tick<85)say(aim?'Shield Bash interrupted the strike':'Protect absorbed the strike',aim?'Focus hit the exposed Armor.':'Your automatic defense held.');
+ else if(tick>=85&&tick<113&&mode===1){const pack=state(85,mode).totals;say('+'+pack.xp+' XP · '+pack.coin+' coins · '+pack.ore+' ore','Through 8.5 s · Full details in Run log')}
+ else if(tick)say('Warrior + Cleric · Auto','Floor 01 · Final exchange');
+ else say('Floor 01 · Guardian','Your Water relic needs a matching partner.');
+ if(tick===136&&!silent){tone(440);tone(554,.1);tone(659,.2)}
+ if(tick===136)notice='New best · 25.0 s. Inspect the relic or replay with another setting.';
+ if(tick===65)notice=aim?'Your focus stopped the blow. The reward stays the same.':'Auto kept you safe. The reward stays the same.';
+ if(notice){$('info').textContent=notice;notice=''}
+ $('go').textContent=tick===140?'Replay':running?'Pause':tick?'Resume':'Play'
+}
+function halt(){running=false;clearInterval(timer);render(true)}
+function start(){
+ running=true;stamp=performance.now()-tick*100;render(true);
+ timer=setInterval(()=>{const end=Math.min(140,Math.floor((performance.now()-stamp)/100));
+ while(tick<end){tick++;render(end-tick>1)}
+ if(tick>=140)halt()},40)
+}
+function reset(){clearInterval(timer);running=false;aim=equipped=false;tick=0;
+ notice=['Quiet keeps totals, warnings and the rare find.','Focused groups routine pickups and saves the reveal for a safe moment.','Every drop shows separate pickup notices, including during the charge.'][mode];render(true)}
+modes.forEach((b,i)=>b.onclick=()=>{mode=i;modes.forEach(x=>x.setAttribute('aria-pressed',x===b));reset()});
+$('go').onclick=()=>{if(running)return halt();if(tick===140)reset();start()};
+$('reset').onclick=reset;
+$('focus').onclick=()=>{if(tick>=136)return inspect();if(tick>=40&&tick<65){aim=true;notice='Focus selected for the charge.'}else notice=tick<40?'Focus is available when the charge starts at 4 seconds.':'The charge has ended. Replay to try the other outcome.';render(true)};
+$('skip').onclick=()=>{halt();tick=140;notice='Skipped the presentation. All drops are in the run log.';render(true);inspect()};
+function show(title,body,action,fn){
+ if(!$('panel').open){resume=running;halt()}
+ $('body').innerHTML='<small>TOAT &nbsp; / &nbsp; Sample data</small><h2 id="panelTitle">'+title+'</h2>'+body;
+ $('action').hidden=!action;$('action').textContent=action||'';$('action').onclick=fn||null;
+ if(!$('panel').open)$('panel').showModal();$('panel').scrollTop=0;$('close').focus()
+}
+$('close').onclick=()=>$('panel').close();
+$('panel').onclose=()=>{if(resume)start();resume=false};
+function row(a,b){return '<div class="row"><span>'+a+'</span><b>'+b+'</b></div>'}
+function inspect(){show('Keeper’s Knot','<div id="gem"></div><small>Rare · Water relic</small><p>Matches your Tideglass. The pair reduces the new relic’s cost by one, so both fit.</p>'+row('Relic cost','2 → 1')+row('Capacity used','5/6 → 6/6')+row('Maximum HP','1,080 → 1,116')+'<p>'+(equipped?'Equipped in this preview.':'Already saved. Keep it or try the change here.')+'</p>',equipped?'Undo equip':'Try equip',()=>{equipped=!equipped;render(true);inspect()})}
+$('history').onclick=()=>{const {past}=state(tick,mode),q=measure(mode,tick);show('Run log','<p>'+q.notices+' reward notices · '+q.peak+' peak floating pickups · '+q.overlap+' s of pickups during the charge</p><p>'+ $('total').textContent+' · '+(aim?'Focus selected':'Auto')+'</p>'+(past.map(e=>row((e[0]/10).toFixed(1)+' s',label(e))).join('')||'Play the encounter to record events.'),tick>=136?'Inspect relic':null,inspect)};
+$('away').onclick=()=>show('While you were away','<p>Separate return example · 8 hours stored. Your frontier is unchanged.</p>'+row('Base XP','+1,120')+row('Equipment stored','16 pieces')+row('Pinned goal · Ore','18 → 24 / 24')+'<p>Shield enhancement is ready. All earnings are saved.</p>','View upgrade',()=>show('Shield · +3 → +4',row('Defense','72 → 76')+row('Cost','24 ore')+'<p>Preview only. Your saved gear and current fight are unchanged.</p>'));
+document.addEventListener('visibilitychange',()=>{if(document.hidden){resume=false;halt()}});
+reset()
+</script>
+</html>

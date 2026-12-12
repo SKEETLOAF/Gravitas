@@ -1,9 +1,10 @@
 # Tower of All Trades · external review
 
-12 December 2026 · Reviewed main at `54a6db5`. Independent working decisions for Codex to evaluate against the [handoff](../../design/REVIEW-BASELINE.md). Only the arithmetic and simplified Python encounters have run. External links throughout were checked 12 December 2026. Store pages document positioning, community reports identify risks, neither establishes prevalence or commercial performance.
+12 December 2026 · Design snapshot `54a6db5` · external review extended from `a6eb9b8`. Independent working decisions for Codex to evaluate against the [handoff](../../design/REVIEW-BASELINE.md). Tested arithmetic, simplified encounters and scripted UI logic. No Studio or player validation. External links throughout were checked 12 December 2026. Store pages document positioning, community reports identify risks, neither establishes prevalence or commercial performance.
 
 | Integration order | Evidence and next test |
 |---|---|
+| FP03–11 | [Enjoyment, reward pop-ups and playtests](engagement.md) · download [feedback.html](feedback.html) and open locally to compare three presentation styles. |
 | FP03–06 | [Combat and first session](play.md) · reproduce the weak-point reversal, then test a temporary Break threshold and Heal reserve. |
 | FP07–09 | [Progression and economy](systems.md) · test first-session timing, isolate mastery from Prestige, protect targeted summons. |
 | Before a second server or shop | [Platform and commercial decisions](delivery.md) · prove one reward owner, replay-safe purchases and cross-device cues. |

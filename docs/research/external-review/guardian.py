@@ -164,3 +164,9 @@ if __name__ == '__main__':
                       sum(a[0]=='win' and b[0]!='win' for a,b in pairs))
     for temp,aim in [(False,False),(False,True),(True,True)]:
         print('phase test',temp,aim,fight('rush',.65,aim=aim,pattern='charge',temporary=temp))
+
+    # Paired practice-room cases in engagement.md, holding pressure and gear fixed.
+    for regen in (2, 6):
+        for policy in ('cycle', 'reserve'):
+            print('practice', regen, policy,
+                  fight(policy, regen=regen, pattern='recovery', temporary=True)[:3])
