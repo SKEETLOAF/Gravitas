@@ -1,0 +1,37 @@
+# What the player should discover
+
+## Show the second discipline before asking for a long grind
+
+[Incremental RPG](https://www.roblox.com/games/102709017670490/Incremental-RPG) advertises offline training. [Swordburst 3](https://www.roblox.com/games/11523257493/Swordburst-3) already sells the fantasy of climbing floors with friends. [AFK Dungeon](https://apps.apple.com/us/app/afk-dungeon-idle-action-rpg/id1554265852) markets repeatable 3D action and [Sword x Staff](https://apps.apple.com/us/app/sword-x-staff/id6751270546) advertises autonomous pursuit and repositioning. An idle label, Tower and moving combat alone give a player little reason to switch games.
+
+**Selected experiment.** Keep the listing title and [mid-P0 unlock](../../design/FEATURE-UNLOCKS.md). Show one avatar going from Shield Bash to a Cleric rescue in the same pull. Use actual footage when available. In the opening three minutes offer a skippable practice encounter with two loaned disciplines and one toggle, “Save Energy for Heal”. Let the player run the same threat twice, keep the preferred preset as a preview and pin its permanent unlock. No extra character, trial summon, progression credit or borrowed gear enters the save. Label the loan and end point before starting. If loss of access feels punitive, keep practice replayable from the Codex and compare against an NPC demonstrating the same sequence.
+
+[Roblox discovery](https://create.roblox.com/docs/discovery) tracks early bounce, repeat days and intentional co-play. Randomize new accounts between ordinary opening and loan, hold thumbnail constant, then separately test the footage. Compare exits under 60s and at 61–180s, first voluntary preset change, completion of the first real fight after the loan, day-two return and friend rejoin. Split by input and first-time RPG familiarity. Reject a click lift that increases early abandonment. In moderated tests ask players who owns the two classes and what unlocks later. The modeled L40 wait is [168 active minutes](systems.md).
+
+## A weak point can punish the player who hits it
+
+[First map](../../design/FIRST-MAP.md) gives a successful aim +20 Break once during a charge. A Break during charge can cancel it. The [budget fixture](../../design/fixtures/first-combat-balance-v1.json) supplies average pressure alone. [guardian.py](guardian.py) separates those assumptions.
+
+At 65% incoming pressure the aggressive Warrior clears in 59.50s with 49 HP. Aiming moves first Break from 31.75s to 29.05s, just before the next charge. The Warrior dies at 55.20s with 321 enemy HP. Even granting five seconds of recovery on every first Break can shift subsequent normal attacks enough to lose this case.
+
+**Decision.** During a charge, the first eligible aimed hit lets the party break the remaining 20 Armor early, including on subsequent hits within that exposure. Show the temporary threshold as a notch. Never bank the bonus against a future cast. Ordinary Armor damage persists. This restores the above win with Break at 31.10s. It sacrifices some positive outcomes.
+
+| Rotation | Auto wins | Persistent +20 wins (gains / losses vs auto) | Temporary threshold wins (gains / losses) |
+|---|---:|---:|---:|
+| Free Warrior chain | 6 | 6 (0 / 0) | 6 (0 / 0) |
+| Cleave, Bash, chain by priority | 24 | 18 (0 / 6) | 24 (0 / 0) |
+| Cycle both kits | 84 | 85 (2 / 1) | 84 (0 / 0) |
+| Keep 16 Energy for Heal, switch below or at 65% HP | 83 | 96 (13 / 0) | 89 (6 / 0) |
+
+Each row pairs 126 charge cases per treatment, pressure 50–150% by 5 points × regen 2/4/6 × extra swap delay 0/250ms. Some inputs are inert for single-class policies. Across all four rows the temporary rule eliminated seven adverse flips but retained only six of fifteen favorable ones. With five seconds of recovery on every Break the temporary variant produced **zero** outcome flips. If recovery ships, test a visible, immediate interruption benefit before adding another meter. Never infer strong manual value from a faster Break alone.
+
+**Method and limits.** Fixed L20 stats, Sword and Shield, K=150, single actor taking all pressure, payment at commit, atomic Core at completion, incoming wins ties. Normal hit 115 every 2.4s. Charge replaces basics at 15s intervals, resolves after 3s for 200, interrupted charge gets 5s recovery. First Break only. Perfect focus uses the first eligible impact. No adds, movement, Block, status, aggro split, latency simulation, refill or real input. In flat pressure aim alone shifts cycle Break 51.65→41.90s with identical outcome. Cancelling one flat hit on first Break rescued 13 of 252 cycle comparisons. Neither flat case models charged play.
+
+**Next gate.** Replay the 65% case in Luau with per-hit timing, recovery, a second life for Armor, travel and two simultaneous aim requests. Require one benefit per encounter window, no free hit, no duplicate payment, legal resumption after target death. Check standard auto with a borrowed partner on every required boss. [Muffin healers](https://www.reddit.com/r/GoGoMuffin/comments/1hhrjxm) described manual barrier and cleanse duties in December 2024. [Boarhat's CC1 guide](https://boarhat.gg/games/go-go-muffin/guide/cc1-guide/) documents dispel and positional demands. Keep the tactical judgment in choosing a reserve or priority. Avoid making support the only role obliged to watch the screen.
+
+## A Floor that teaches instead of repeating
+
+- Reuse one arena for a scattered pack, an armored escort and the charging Guardian. Each introduces one decision, pursuit, Bash timing or sustain. A second route swaps ranged pressure for a clustered wave with the same reward budget. Explain the next threat on the Atlas and remember the chosen farm. Reject a module whose only distinction is its HP.
+- On failure, save the last decisive event and link it to a free action. Example text reads “Heal needed 16 Energy. You had 11. Try saving 16.” Only show it when traced. Open the relevant skill, legal alternatives and a same-seed practice retry without drops. Hide unseen Secret identities. [Pick Me Up](https://tapas.io/series/pick-me-up/info) frames learning boss patterns through expendable heroes. Here the persistent character keeps the knowledge. The owner’s Anime Crusaders X in-game Wiki remains a design reference. External fan indexes did not verify its interface.
+- [Wuthering Waves' tutorial transcription](https://wutheringwaves.fandom.com/wiki/Tutorial/Outro_Skill_%26_Intro_Skill) links a resource cue to switching. [Phantom Blade Zero’s developer overview](https://blog.playstation.com/2026/10/28/phantom-blade-zero-how-boss-weapons-transform-combat-and-exploration/) describes interrupts and limited-use tools. Borrow the readable payoff. Highlight the receiving skill only when legal after the 0.5s swap and pursuit. Same-class players get a finisher cue in the same space. Compare correct follow-ups and wasted swaps before adding cancel complexity.
+- Keep personal frontier and party destination separate. Offer “Follow next clear” or “Stay farming”. Replace a departing ally at the next safe boundary using a published preset. [FFXIV Duty Support](https://na.finalfantasyxiv.com/game_manual/dutysupport/) provides a queue-independent precedent. Preserve unrestricted help and offer optional downscaling for teaching, informed by [GW2](https://wiki-en.guildwars2.com/wiki/Level_scaling). Keep 3★ and live bonuses additive on repeat XP only. Tag assisted records, award each eligible clear once, exclude borrowed owners and never require damage share for support.
