@@ -1,4 +1,4 @@
-# Recolor-ready asset and UI production standard
+# TOAT — Recolor-ready asset and UI production standard
 
 Owner direction, 2026-12-12: when creating VFX, models, UI or other applicable assets, create them in a way that allows color customization through a future gamepass or entitlement. Design this capability into source assets now; do not defer it until customization ships. The goal is to avoid reauthoring assets later.
 
