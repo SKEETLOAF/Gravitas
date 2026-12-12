@@ -1,5 +1,7 @@
 # Numerical progression and balance framework
 
+For the TOAT player-facing total power calculator, see [POWER-LEVEL.md](POWER-LEVEL.md). Historical power indices in these fixtures are scaling references, not a finalized Power Level rating.
+
 Status: proposed reference model for playtesting (2026-12-02), not final launch balance. Owner reaffirmed real-time semi-idle hack-and-slash, not turn-based. Independent enemy actions and concurrent combat remain essential. Established rules in PROGRESSION.md, TALENTS.md, COMBAT-FOUNDATIONS.md and ITEMIZATION.md supersede numerical examples. [XP boundary reference](fixtures/progression-reference-v1.json) and [candidate reward/growth reference v2](fixtures/progression-reference-v2.json) generated and checked in standalone JS, not Studio. V2 natural growth supersedes the exponential candidate for proposed first-playable tuning; v1 stat snapshots are historical.
 
 ## Continuous XP
