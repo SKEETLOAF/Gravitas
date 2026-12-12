@@ -11,7 +11,7 @@ R&D is autonomous: agents are delegated design decisions; Codex owns integration
 - [Power Level and combat readiness](docs/design/POWER-LEVEL.md) — total equipped-build power calculator, candidate scoring models, encounter recommendations and calibration requirements.
 - [Codex independent review brief](docs/design/CODEX-REVIEW.md) — research, reconciliation, simulation, technical review and staged development deliverables.
 
-Post-R&D integration is in progress. Reconciled system documents take precedence over conflicting historical material in the review baseline. See its integration status for remaining dependencies. [External research library](docs/research/external-review/README.md) contains evidence, models, presentation study and concept reserve.
+Post-R&D integration is in progress. Owner directs a fresh production implementation; do not use or depend on the game created by Codex. Standalone design models and research remain useful. Reconciled system documents take precedence over conflicting historical material in the review baseline. See its integration status for remaining dependencies. [External research library](docs/research/external-review/README.md) contains evidence, models, presentation study and concept reserve.
 
 ## Start here
 - [Current direction](docs/design/DIRECTION.md) — concise project overview and decisions.
@@ -38,11 +38,15 @@ Post-R&D integration is in progress. Reconciled system documents take precedence
 - [Character and class progression](docs/design/PROGRESSION.md)
 - [Skills and companions](docs/design/SKILLS-AND-COLLECTION.md)
 - [Equipment and cosmetics](docs/design/ITEMIZATION.md)
+- [Relics](docs/design/RELICS.md)
+- [Companions](docs/design/COMPANIONS.md)
+- [Mounts](docs/design/MOUNTS.md)
+- [Activities and guilds](docs/design/ACTIVITY-UNLOCKS.md)
 - [World, multiplayer and idle progression](docs/design/WORLD-AND-IDLE.md)
 - [Economy and currencies](docs/design/ECONOMY.md)
 
 ## Current implementation handoff
-Prioritize the [first playable](docs/design/FIRST-PLAYABLE.md): one arena and two kits, a modular Floor and recovery, then two-client/device validation. Integrate and migrate remaining numerical fixtures before using them as acceptance tests. Research evidence is analytic/scripted, not Studio or human playtest evidence. No production or live monetization readiness claim.
+Start from the [clean development roadmap](docs/design/DEVELOPMENT-ROADMAP.md), not existing Codex gameplay. Prioritize the [first playable](docs/design/FIRST-PLAYABLE.md): one arena and two kits, a modular Floor and recovery, then two-client/device validation. Integrate and migrate remaining numerical fixtures before using them as acceptance tests. [Standalone arithmetic fixture](docs/design/fixtures/independent-balance-v1.js) checks provisional power scoring and Relic capacity. Research evidence is analytic/scripted, not Studio or human playtest evidence. No production or live monetization readiness claim.
 
 - [Skill, equipment and enemy budget reference](docs/design/COMBAT-BUDGETS.md) — historical numerical comparison fixtures, not calibrated current balance.
 - [Adventure map and dungeon contract](docs/design/FIRST-MAP.md) — modular stages, Guardian intervention and five-minute re-entry experiment.
