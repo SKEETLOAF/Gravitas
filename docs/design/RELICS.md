@@ -31,3 +31,5 @@ Dark Matter enhances Relic ranks; initial +15 comparison cap, further ranks gate
 | stillpoint | 5 / None | Conditional survival effect with explicit cap and long cooldown; no automatic revival. |
 
 These are mechanic identities, not final content or coefficients. Preserve element system terminology from reconciled ELEMENTS.md; Force is the working neutral catalyst, None is absence of affinity. Avoid compulsory matching sets or one clearly dominant combination. Tests: enumerate legal sets, compare one/two element pairs and nonmatching strong effects, verify exact capacity boundary, no duplicated IDs, Secret limit, discounts cannot increase overflow, monotonic bounded output, replacement/preset transaction and no cyclic trigger. Evaluate attack, support and Break builds at equal investment.
+
+Standalone [capacity fixture](fixtures/independent-balance-v1.js) enumerates all 64 subsets of the six example IDs (including empty). Legal counts at capacity 6/8/12/36: 24/39/57/57. At 36 the overflow multiplier is 1.8; no extra legal combinations arise beyond 12. This is a combinatorial sanity check, not proof of build diversity or effect balance.
