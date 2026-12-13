@@ -22,6 +22,55 @@ Use [FIRST-PLAYABLE.md](FIRST-PLAYABLE.md) as detailed task map. Each stage is i
 7. Expand class and encounter catalogs, gear/collection features, Base and optional activities only after useful first playable evidence. Relics, mount equipment, guilds, raids, trading, events and commercial systems have independent prerequisites; not all needed in first slice. Preserve future concepts, no fixed public release date or Floor count.
 8. Human enjoyment and usability tests, accessibility, measured performance, data security, economy and release checks before production deployment. No live publishing or purchases without authorization.
 
+## Detailed dependency-ordered work packages
+Recommended implementation order, not player unlock order or public launch commitment. Every package needs a testable result; work on bounded independent tasks in parallel after agreeing interfaces. Early placeholders and development-only fixtures are intentional. Keep one integration build.
+
+| # | Package | Concrete output / exit |
+|---|---|---|
+| 1 | Reconcile design and references | Current slice contracts, Go Go Muffin movement priority, owner R6 references, resolve legacy contradictions only as needed. |
+| 2 | Environment and toolchain | Fresh implementation workspace, version control, reproducible Studio build/test, actual tool access documented. |
+| 3 | Registries | Stable typed IDs, stat/content schemas, validation and asset indirection. |
+| 4 | Networking and authority | Server-owned outcomes and transactions, validated/rate-limited requests, replicated presentation state. |
+| 5 | Dev tools | Spawn/equip/reset tools, deterministic RNG, logs and formula tests, dev-only permissions. |
+| 6 | R6 actor and camera | Rig/joints, grips, hitboxes, navigation and touch/controller camera. |
+| 7 | Combat laboratory | Neutral graybox with spawn markers, obstacles, attack/telegraph volumes and repeatable tests. |
+| 8 | Stat resolver | Ordered main/soft growth, damage, mitigation, crit, block, shield, health and resource tests. |
+| 9 | Action execution | Core chains, recovery, cooldowns, Energy, hit windows, valid targets and cancellation. |
+| 10 | Enemy AI | Melee/ranged archetypes, target choice, pursuit, attacks, recovery and reset. |
+| 11 | Auto movement and rotation | Go Go Muffin movement study, AFK Dungeon cadence, spacing, target switching, skill readiness, no stalls. |
+| 12 | First class and weapons | Warrior and sword/shield fixture, equipped stats/compatibility, one weapon skill each. |
+| 13 | Second class and switching | Cleric, shared resources, two classes/weapons, 0.5s swap, same-class rules and pursuit. |
+| 14 | Effects and reactions | Armor/Break, Impulse, healing, buffs, debuffs, DoT/CC, Mage elemental test, proc guards. |
+| 15 | Guardian and optional input | Authored phases, weak points/zone commands, auto fallback, manual advantage not obligation. |
+| 16 | Combat presentation | Placeholder animations, trails, hits, warnings, sound, HUD, camera/feedback timing; developed alongside 9–15. |
+| 17 | Persistence and transactions | Account/save ownership, schema migrations, single writer, recovery, idempotent reward settlement; parallel after 3–4. |
+| 18 | XP, rank, mastery and Prestige | Permanent per-save progress, 100/75/150 mastery, rank overlap guard, lossless Prestige, class eligibility. |
+| 19 | Inventory, loot and equipment | Five grades, stat rolls, equipment/equip compare, locks/overflow, persistent slot upgrades and dismantle. |
+| 20 | Skill growth and talents | Three ordinary slot tracks, skill identities/stars, shared TP budget, sample native/universal graph/respec. |
+| 21 | Power and economy calibration | PL estimates, earned sources/sinks, time to upgrades, role scenarios, no client-authored grants. |
+| 22 | Functional UI and feedback | HUD, build/inventory/talent screens, safe popups, exact receipt history, readable failure and return. |
+| 23 | First Floor graybox and stage framework | Modular stage recipes, independent frontier, rating, farm/retry/next clear, 3–5 representative records first. |
+| 24 | Dungeon and outskirts | Multi-stage dungeon/guardian, first/repeat rewards, success-only five-minute wait, productive farm. |
+| 25 | Entry, onboarding and unlock framework | Two-save shell, starter class, level 0→1 tutorial, optional loan practice, permanent feature grants, no production debug. |
+| 26 | First playable review | Earn/equip/upgrade/clear/save/rejoin; human play and traces; iterate before expanding. |
+| 27 | Duo and borrowed AI | Party eligibility, two-client state, support credit, partner snapshot, no duplicate rewards. |
+| 28 | Online farming, Base and offline | One authorized Adventure owner, headless parity, construction, storage cap and offline receipts; no offline frontier/summons. |
+| 29 | R6 visual target and art proof | Original rig/outfit, hair/face, material swatches, two weapons, enemy, arena chunk; measure at gameplay distance. Parallel small probes earlier. |
+| 30 | Asset library and art pipeline | Modular rigs/gear, reusable environment kit, animation timing, VFX masks/tints, audio cues, provenance, import/validation. |
+| 31 | UI visual system and Codex | Themes, reusable controls/icons, item/source cross-links, searchable index, accessible HUD/menus, macro presets/editor in later scope. |
+| 32 | First Floor art and vertical slice | Replace graybox with modular polished assets, preserve geometry/timing, mobile performance and representative boss/reward loop. |
+| 33 | Foundation classes and promotions | Five foundation kits and staged promotion catalog, native/ancestral skills, trials, identity and team/solo balance. |
+| 34 | Skill/companion/mount/relic acquisition | Earned pools, focus/pity, guaranteed paths, duplicate safeguards, feature-specific acquisition and growth. |
+| 35 | Companions, Mounts and Relics | Independent companion attacks/moves, expeditions, universal mount growth, capacity/synergy and advancement; release windows separate. |
+| 36 | Advanced gear, talents and hybrids | Reforge/refinement/advancement, class and universal sections, parent ranks, hybrid trials/inheritance and shared budgets. |
+| 37 | Content scale and world direction | Reusable encounters, authored regional narratives, difficulty/reward curves, modular Floors; work toward 50 as main culmination. |
+| 38 | Activities and social | Daily/weekly choice, achievements, guild progression, raids and later global settlement; gate each on actual dependencies. |
+| 39 | Cosmetic identity and ethical monetization | R6 creator expansion, wardrobe/style/title and recolor, direct purchase receipts, earnable alternatives, policy checks. |
+| 40 | Launch qualification | Device/network tests, exploit/transaction regressions, data recovery, human UX tests, economy tuning, analytics, release/rollback readiness. |
+| 41 | Later expansion | Floor 45 third slot (optional to equip; distinct future design), Floor 50 culmination, 51–100 upper ascent, further systems only on own evidence gates. |
+
+FP00–11 remain the first-playable acceptance tests; packages above refine the sequence without replacing them. The first vertical slice is the goal through package 32, not a requirement to finish all art or all P0 systems before testing. Feature launch scope and exact Floor count remain evidence-dependent. Progression/data, UX wireframes and art probes can begin alongside combat, but no final art mass production until the slice is validated.
+
 ## Agent execution model (recommended working organization)
 Claude can execute this roadmap solo, switching hats in dependency order, or serve as lead integration/architecture agent for a small team. Do not treat the roster as a requirement for separate subscriptions or simultaneous sessions. Start FP00–01 before broad parallel implementation. Lead owns shared schemas, remote contracts, source/asset interfaces, task dependencies, merge decisions and integrated test place. Each specialist gets one bounded task, exclusive file ownership, contract revision, acceptance criteria and branch. Parallel tasks:
 - Combat/AI: FP02–06; action validation, damage, movement, switching, automation, enemy states and timing. Use versioned content and presentation events; not persistence or HUD ownership.
