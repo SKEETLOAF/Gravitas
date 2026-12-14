@@ -9,6 +9,7 @@
 | FP07–09 | [Progression and economy](systems.md) · test first-session timing, isolate mastery from Prestige, protect targeted summons. |
 | Before a second server or shop | [Platform and commercial decisions](delivery.md) · prove one reward owner, replay-safe purchases and cross-device cues. |
 | Environment prototype | [Environmental identity and world presentation](environment-presentation.md) · authored modular layouts, Base expression, scene transition and device validation. |
+| Expression prototype | [Personal expression and customization](expression-presentation.md) · wardrobe, independent tint channels, portraits, poses, Base displays and [appearance fixture](expression-presentation.js). |
 | UI/UX prototype | [Suggested HUD design](suggested-hud-design.md) · owner direction, Base/Play separation, compact tracker, navigation and QoL proposals; not canonical. |
 | UI/UX prototype | [Functional interface flows](interface-flows.md) · all remaining screen-level flows, references, acceptance gates; [route test](interface-routes.js) and [combat-text density](hud-density.js) and [burst refinement](hud-density-refinement.js). |
 
