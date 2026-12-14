@@ -4,8 +4,8 @@
 
 | Integration order | Evidence and next test |
 |---|---|
-| FP03–11 | [Enjoyment, reward pop-ups and playtests](engagement.md) · download [feedback.html](feedback.html) and open locally to compare three presentation styles. |
-| FP03–06 | [Combat and first session](play.md) · reproduce the weak-point reversal, then test a temporary Break threshold and Heal reserve. |
+| FP03–11 | [Enjoyment, reward pop-ups and playtests](engagement.md) · download [feedback.html](feedback.html) and open locally to compare three presentation styles; [reward](reward-presentation.js) and [progression](progression-presentation.js) presentation checks. |
+| FP03–06 | [Combat and first session](play.md) · weak-point reversal, Heal reserve, choreography, camera/audio and [combat cue budget](combat-presentation.js). |
 | FP07–09 | [Progression and economy](systems.md) · test first-session timing, isolate mastery from Prestige, protect targeted summons. |
 | Before a second server or shop | [Platform and commercial decisions](delivery.md) · prove one reward owner, replay-safe purchases and cross-device cues. |
 | UI/UX prototype | [Suggested HUD design](suggested-hud-design.md) · owner direction, Base/Play separation, compact tracker, navigation and QoL proposals; not canonical. |
