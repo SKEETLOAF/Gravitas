@@ -11,7 +11,18 @@ function audit(){
   const key=e=>[e.target,e.owner,e.k,e.effect].join("/");
   function show(e,t){
    const pri=p[e.k],life=pri>=3?22:pri===2?14:10;
-   if(mode==="lanes"){
+   if(mode==="burstAware"){
+    // Group only identical target/source/outcome/effect; never sum different critical tiers.
+    // A recent group may remain readable briefly after the last update, with a bounded total life.
+    const match=active.find(a=>a.key===key(e)&&t-a.start<=10&&a.end-t>=4);
+    if(match){match.ids.push(...e.ids);match.amount+=e.amount;match.end=Math.min(match.start+26,Math.max(match.end,t+8));updates++;merged+=e.ids.length;for(const id of e.ids)represented.add(id);return}
+    if(pri<3&&(active.length>=4||active.filter(a=>a.target===e.target&&a.p<3).length>=2)){skipped+=e.ids.length;return}
+    if(active.length>=8){
+      const victim=active.findIndex(a=>a.p<3&&a.p<pri);
+      if(victim<0){skipped+=e.ids.length;return}
+      active.splice(victim,1);evicted++;
+    }
+   }else if(mode==="lanes"){
     const match=active.find(a=>a.key===key(e)&&t-a.start<=10&&a.end-t>=4);
     if(match){match.ids.push(...e.ids);match.amount+=e.amount;updates++;merged+=e.ids.length;for(const id of e.ids)represented.add(id);return}
     const limit=pri>=3?8:4;
@@ -33,6 +44,6 @@ function audit(){
   }
   const crits=input.filter(critical);return {mode,events:input.length,created,merged,updates,evicted,peak,notRepresented:input.length-represented.size,critRepresented:crits.filter(e=>represented.has(e.id)).length,critTotal:crits.length,critNaturalExpiry:crits.filter(e=>full.has(e.id)).length}
  }
- return [trace,events].flatMap((a,i)=>["focused","lanes"].map(m=>({trace:i?"burst":"baseline",...sim(a,m)})));
+ return [trace,events].flatMap((a,i)=>["focused","lanes","burstAware"].map(m=>({trace:i?"burst":"baseline",...sim(a,m)})));
 }
 console.table(audit());
