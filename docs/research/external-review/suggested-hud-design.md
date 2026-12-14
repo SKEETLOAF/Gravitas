@@ -2,6 +2,8 @@
 
 13 December 2026 · Owner discussion and proposed UX direction. **Non-canonical; for independent review and prototyping.** See [workflow](../../design/WORKFLOW.md), [review baseline](../../design/REVIEW-BASELINE.md) and [feedback study](engagement.md). Where an example conflicts with the current combat or progression rules, the canonical rule wins.
 
+For screen-level design decisions across Atlas, combat, inventory, development, summoning, Codex, social, rewards, onboarding, commerce and settings, see [Functional interface flows](interface-flows.md). This proposal retains the global HUD and owner direction; the companion contains the detailed operation flows and route experiment.
+
 ## Owner direction
 - Gather inspiration from comparable games; learn what feels good, but build a recognizable TOAT identity rather than a reskin.
 - Prioritize quick navigation, discoverability and meaningful quality of life.
