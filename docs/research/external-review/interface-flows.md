@@ -125,3 +125,16 @@ Sources checked 13 Dec 2026, documentation and qualitative examples, not direct 
 5. Test route model + actual greybox, then style experiments. Formative 6–10 testers spanning new/experienced and touch/PC/controller, record raw successes, median completion, wrong routes, help, actual focus steps, interruption and preference. Initial 80% no-help goal and one/two navigation targets are hypotheses. Include high-load/late-game, long localization and accessibility cases. In live Studio verify server state, device layout and real performance separately.
 
 Open dependencies: exact facility/operation registry, full eligibility table, advanced automation legal actions and timing, detailed data schemas, costs and item catalogs, party/transfer settlement, final profile customization scope, input bindings, real usability and Studio performance. No user approval gate for further routine research; keep owner direction and canonical changes distinct.
+
+### Route-model check completed
+Run `node interface-routes.js`. Synthetic directed graph models the four-root shell, flat Menu, direct profile access and persistent Base facility sidebar. It checks all ordered pairs (including self-pairs), one-action Play return and direct sibling facility access once Base exists. Results obtained executing the same function before commit:
+
+| Illustrative account | Root buttons | Destinations | Ordered pairs | Longest shortest route |
+|---|---:|---:|---:|---:|
+| Onboarding | 2 | 3 | 9 | 2 |
+| Early | 3 | 14 | 196 | 2 |
+| Base unlocked | 4 | 17 | 289 | 2 |
+| Dual class | 4 | 21 | 441 | 2 |
+| Mature | 4 | 23 | 529 | 2 |
+
+1,464 ordered pairs passed under the modeled edges. This tests a proposed topology, not visible placement, real tap counts including object selection, controller focus, discoverability, actual eligibility or performance. The fixture intentionally excludes unreleased/unspecified Trade, Shop and Raid gates, uses illustrative levels, and assumes direct access to the flat directory and sidebar. It cannot validate the real game. Narrow-screen drawer may add one action to sibling access. Replace with generated route/permission fixtures before production and test actual UI on devices.
