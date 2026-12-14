@@ -9,7 +9,7 @@
 | FP07–09 | [Progression and economy](systems.md) · test first-session timing, isolate mastery from Prestige, protect targeted summons. |
 | Before a second server or shop | [Platform and commercial decisions](delivery.md) · prove one reward owner, replay-safe purchases and cross-device cues. |
 | UI/UX prototype | [Suggested HUD design](suggested-hud-design.md) · owner direction, Base/Play separation, compact tracker, navigation and QoL proposals; not canonical. |
-| UI/UX prototype | [Functional interface flows](interface-flows.md) · all remaining screen-level flows, references, acceptance gates; [route test](interface-routes.js) and [combat-text density](hud-density.js). |
+| UI/UX prototype | [Functional interface flows](interface-flows.md) · all remaining screen-level flows, references, acceptance gates; [route test](interface-routes.js) and [combat-text density](hud-density.js) and [burst refinement](hud-density-refinement.js). |
 
 Run `python3 guardian.py` and `python3 economy.py` here with Python 3.10+ and the repository fixture. No installs, network or seeds. Rerun after changing the fixture. Interpret grid counts as sensitivity checks, never player win rates. Each decision below lives with its reason and reversal test. Replace superseded findings in place and retire integrated decisions once the canonical spec carries the evidence.
 
