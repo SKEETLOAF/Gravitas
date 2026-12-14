@@ -256,6 +256,21 @@ Run `node hud-density.js` here. [Script](hud-density.js) was executed as JavaScr
 
 Peak display occupancy fell by ~81% in this trace (42 to 8), but 96 Focused evictions show churn remains. Do not call this validated legibility. Next compare per-target limits, shorter/longer buckets and in-place updating vs evictions, burst of simultaneous crits exceeding cap, cross-target/ally cases, non-damaging events and contrast. Prefer bounded pooled client labels, screen projection near hit/target with distance-aware offsets and stable lanes; keep center telegraphs and controls clear, no full mini-window behind each number. No per-hit object churn; reuse pool, coalesce routine events, never drop authoritative events or use client text as damage calculation. For camera movement, do not let numbers float across unrelated targets. A critical burst may need grouped or deferred visual presentation; exact events remain in bounded log/history. Reserve independent tactical cue path so a renderer cap never hides warnings. On low-power mode reduce cosmetic feedback/remote FX, not outcome correctness. Studio profile and device testing required.
 
+
+### Follow-up density stress test (executed)
+Run [hud-density-refinement.js](hud-density-refinement.js) with Node. Same 531-event baseline and a harder trace adding 24 simultaneous critical/super-critical events across four targets at t=6s (555 total, 54 critical events). Compare original Focused, stable per-target label reuse with four ordinary slots and no preemption (Lanes), and a variant allowing high-priority events to preempt an ordinary label when necessary (Burst-aware). All use bounded eight-label global cap; aggregation is target/source/outcome/effect specific, never merges normal and super tiers or different targets. An event is represented if included in a label when created/updated, not necessarily individually visible. Natural expiry is not guaranteed readable lifetime for an event added late. No spatial layout or device simulation.
+
+| Trace / mode | Created | Early evictions | Peak | Events not represented | Critical events represented |
+|---|---:|---:|---:|---:|---:|
+| Baseline / Focused | 209 | 96 | 8 | 229 | 30/30 |
+| Baseline / Lanes | 75 | 0 | 6 | 305 | 30/30 |
+| Baseline / Burst-aware | 59 | 0 | 6 | 385 | 30/30 |
+| Burst / Focused | 202 | 93 | 8 | 265 | 34/54 |
+| Burst / Lanes | 74 | 0 | 8 | 336 | 37/54 |
+| Burst / Burst-aware | 62 | 2 | 8 | 387 | 46/54 |
+
+**Decision:** prioritize prototyping stable labels with bounded updates and rare priority preemption, but do not ship any tested policy unchanged. Burst-aware preserves more critical events with less churn, at the cost of suppressing more routine feedback; it still loses eight critical events in this stress trace. Preserve exact outcomes in the combat log; add an explicit per-target/critical-tier burst aggregation (total plus count, visibly grouped, or max hit with explicit max label) and a bounded late/overflow policy. Never present grouped sum as a single hit or promise every number will show. Aesthetic target: a few decisive readable impacts rather than constant replacement. Compare reaction/defense outcomes as well as crits, with same trace and preferences; test player's ability to recognize actual critical tier, own attack, enemy status and tactical warning. No protected warning goes through the cosmetic cap. Tune separate number/category budgets per device only after player/readability tests; Quiet/Focused/Detailed/Off and free customization retained.
+
 ### Completion gates for remaining areas
 - Navigation: four-root experiment plus Base sidebar; routine unlocked destinations <=2 navigation activations, sibling Base facility one, Play one where legal. Test meaningful confirmation separately. Measure mature account overflow and focus steps, not just clicks.
 - Combat HUD: one/two/three classes with consistent action cluster; no HUD growth proportional to systems, no duplicate self HP or stage bar, status inspect and legal controls on all inputs. Test single-class/identical-class/three-class, exhausted Energy, cooldown, shield, target loss, disconnect.
