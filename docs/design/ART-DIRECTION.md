@@ -42,11 +42,11 @@ The Warrior starter outfit is a promising basis. Use the high contrast of the da
 
 ![R6 pair with adjusted shoulders](art/bases.jpg)
 
-Use the supplied Blender R6 reference and the approved blank heads. Keep the six rigid parts and rest pivots. The base should suggest muscle and soft abdominal planes without bony ridges or extreme definition. The female torso has a gentler waist and two round contours blended into the rib cage. Preserve the slimmer arms. Both shoulders are aligned by rigid translation. Each female arm moved 0.019 studs inward and 0.039 down. Each male arm moved 0.005 inward and 0.035 down. No sculpting or welding at the seam. Neutral clearance passed. Movement is untested. Keep cosmetic choice open across both body fits.
+Use the supplied Blender R6 reference. The current masters already include the 0.10125 stud lift on each blank head. Keep the six rigid parts and original rest pivots. The female torso uses a softer contour in the skin value map. The base should suggest muscle and soft abdominal planes without bony ridges or extreme definition. The female torso has a gentler waist and two round contours blended into the rib cage. Preserve the slimmer arms. Both shoulders are aligned by rigid translation. Each female arm moved 0.019 studs inward and 0.039 down. Each male arm moved 0.005 inward and 0.035 down. No sculpting or welding at the seam. Neutral clearance passed. Movement is untested. Keep cosmetic choice open across both body fits.
 
 Leave hair and face separate. Aim for a less cute expression when face concepts start. Reference faces guide styling only. The blank mannequins deliberately isolate fitting.
 
-[Shoulder alignment close-up](art/shoulders.jpg)
+[Shoulder alignment close-up](art/shoulders.jpg) · [Head fit](art/head-fit.jpg) · [Contour comparison](art/contours.jpg) · [Fit results](art/Fit.json)
 
 ## Hair studies
 
@@ -58,7 +58,7 @@ Leave hair and face separate. Aim for a less cute expression when face concepts 
 | Kestrel | Short male preview. Broken swept fringe and controlled angular tips. |
 | Reed | Long male preview. High tie with a rounded gathered back. One directional fall with a few split tips. Avoid a flat nape and parallel ropes. |
 | Sable | Short female preview. Pixie supersedes bob. Rounded off-center crown, cheek wisps, gaps in the brow fringe and an optional longer sweep over one eye. Study all three supplied portraits. |
-| Willow | Long female preview. A coherent fall with weighted ends. Keep the cheeks clear and use fewer, broader turns. |
+| Willow | Long female preview. Sweep the fringe over one eye. Fork two broad locks at collarbone height and fan the longer back into uneven points. |
 | Briar | A slightly messy natural afro above a clean taper fade. Keep the front level and blend the temples and nape. Avoid individual coil shapes. |
 | Crown | Half-up locs. Distinct loc structure, roots seated behind a level hairline, softened temple corners and separate cuff tint. No widow’s peak. |
 

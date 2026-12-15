@@ -1,0 +1,150 @@
+{
+  "Female": {
+    "shift_studs": 0.10125,
+    "original_pivots": true,
+    "unchanged_torso_and_limbs": true,
+    "head_torso_before": 74,
+    "head_torso_after": 0,
+    "head_base_z": 4.00004
+  },
+  "Male": {
+    "shift_studs": 0.10125,
+    "original_pivots": true,
+    "unchanged_torso_and_limbs": true,
+    "head_torso_before": 76,
+    "head_torso_after": 0,
+    "head_base_z": 4.00004
+  },
+  "Willow": {
+    "shift_studs": 0.10125,
+    "original_pivots": true,
+    "unchanged_torso_and_limbs": true,
+    "head_torso_before": 74,
+    "head_torso_after": 0,
+    "head_base_z": 4.00004,
+    "hair_samples": {
+      "(0, 0)": {
+        "Female": 0,
+        "Male": 0,
+        "within_hair_surface": 0
+      },
+      "(0, -1)": {
+        "Female": 0,
+        "Male": 0,
+        "within_hair_surface": 0
+      },
+      "(0, 1)": {
+        "Female": 0,
+        "Male": 0,
+        "within_hair_surface": 0
+      }
+    }
+  },
+  "Sable": {
+    "shift_studs": 0.10125,
+    "original_pivots": true,
+    "unchanged_torso_and_limbs": true,
+    "head_torso_before": 74,
+    "head_torso_after": 0,
+    "head_base_z": 4.00004,
+    "hair_samples": {
+      "(0, 0)": {
+        "Female": 0,
+        "Male": 0,
+        "within_hair_surface": 0
+      },
+      "(0, -1)": {
+        "Female": 0,
+        "Male": 0,
+        "within_hair_surface": 0
+      },
+      "(0, 1)": {
+        "Female": 0,
+        "Male": 0,
+        "within_hair_surface": 0
+      },
+      "(1, 0)": {
+        "Female": 0,
+        "Male": 0,
+        "within_hair_surface": 0
+      },
+      "(1, -1)": {
+        "Female": 0,
+        "Male": 0,
+        "within_hair_surface": 0
+      },
+      "(1, 1)": {
+        "Female": 0,
+        "Male": 0,
+        "within_hair_surface": 0
+      }
+    }
+  },
+  "Crown": {
+    "shift_studs": 0.10125,
+    "original_pivots": true,
+    "unchanged_torso_and_limbs": true,
+    "head_torso_before": 74,
+    "head_torso_after": 0,
+    "head_base_z": 4.00004,
+    "hair_samples": {
+      "(0, 0)": {
+        "Female": 0,
+        "Male": 0
+      }
+    }
+  },
+  "Kestrel": {
+    "shift_studs": 0.10125,
+    "original_pivots": true,
+    "unchanged_torso_and_limbs": true,
+    "head_torso_before": 76,
+    "head_torso_after": 0,
+    "head_base_z": 4.00004,
+    "hair_samples": {
+      "(0, 0)": {
+        "Female": 0,
+        "Male": 0
+      }
+    }
+  },
+  "Briar": {
+    "shift_studs": 0.10125,
+    "original_pivots": true,
+    "unchanged_torso_and_limbs": true,
+    "head_torso_before": 76,
+    "head_torso_after": 0,
+    "head_base_z": 4.00004,
+    "hair_samples": {
+      "(0, 0)": {
+        "Female": 0,
+        "Male": 0
+      }
+    }
+  },
+  "Reed": {
+    "shift_studs": 0.10125,
+    "original_pivots": true,
+    "unchanged_torso_and_limbs": true,
+    "head_torso_before": 76,
+    "head_torso_after": 0,
+    "head_base_z": 4.00004,
+    "hair_samples": {
+      "(0, 0)": {
+        "Female": 0,
+        "Male": 0,
+        "within_hair_surface": 0
+      },
+      "(0, -1)": {
+        "Female": 0,
+        "Male": 0,
+        "within_hair_surface": 0
+      },
+      "(0, 1)": {
+        "Female": 0,
+        "Male": 0,
+        "within_hair_surface": 0
+      }
+    }
+  }
+}

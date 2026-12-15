@@ -95,3 +95,7 @@ Keep the shorter pixie and rounded ponytail. The owner singled out the fringe in
 The owner liked the lower strand count and found Willow too smooth. Keep the broad flowing silhouette. Model the changes of plane and use tapered, asymmetric shadow strokes for internal separation. Preserve a pinned root and give the tips the most motion. Review the shoulder break with clothes before adding more volume.
 
 **Recommended next check.** Fit the existing collar to one body at a time and review the three sway settings at the back and sides. This costs a fitting pass and uses the existing meshes. Allow separate clearance for the ponytail band.
+
+## Willow reference and fit
+
+Willow’s earlier long front locks hung away from the torso. Shift the length to the back and keep the fork low. Review with a face to check sightlines. The R6 head correction applies to both bodies and all six hair studies.

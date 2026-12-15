@@ -318,3 +318,7 @@ Vault folder **walking-with-death-murloc**
 Towers summon monsters, power comes from fighting inside them, regression stones fork timelines, and floor 100 plus the tower's origin are the long-term mysteries · Informs: Tower mystery layering, FP09 template framing, prestige/regression analogy later
 
 Vault folder **world-after-the-fall**
+
+## Willow reference and fit
+
+The owner’s silver-haired anime portrait anchors Willow’s diagonal fringe, low split, shorter face framing and broad, pointed fan. The source image stays local.

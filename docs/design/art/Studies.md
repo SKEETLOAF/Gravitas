@@ -369,6 +369,12 @@ Select the revised hair under Hair in the Outliner. Under Object Data Properties
 
 Checks.json records Blender readback, packed textures, color swaps and torso and limb surface intersections on both R6 bases. Sable was checked in both fringe lengths at all three sway values. Willow and Reed were checked at all three sway values. Hair meets the head by design. Reed's intersections between separate components are confined to the tied base. These samples do not cover intermediate motion, outfitted shoulders, Roblox import, shader parity or phone performance.
 
-## Willow shoulder fit
+## Updated fitting study
 
-Willow now drapes over the shoulder before the lengths separate. The old upper split left a triangular opening beside the neck. On the female base the smallest vertical gap sampled over each central shoulder fell from about 0.28 studs to 0.023 and 0.025 studs. The revised surface adds 92 triangles. It clears the torso and limbs of both bases at the three tested sway settings. Test the collar separately. [Compare both profiles](willow.jpg)
+Willow uses the supplied silver-haired portrait for its diagonal fringe and the contrast between short front locks and long hair behind the shoulders. The two broad locks fork near the collarbones. The back opens into a wider fan with uneven tips. Lavender, tapered shadows and broken satin highlights keep the TOAT palette. The lined shell uses 16,496 triangles. The Sway control leaves the roots fixed.
+
+The head meshes moved up 0.10125 studs in both bases and all six hair studies. The original R6 rest pivots, torsos, arm positions and legs are intact. The hair follows the head with a smaller lift at the long ends. The female under-bust line is a softer arc in the packed Tone map. Its mesh is unchanged.
+
+After reloading all eight files, the head and torso had zero intersecting surface pairs at rest. Fit.json records the separate tests against both bodies. The shoulder and chest checks use blank fitting bodies. Verify the fringe with eyes, and the shoulder fork with the warrior collar, before production.
+
+[Willow](willow.jpg) · [Head fit](head-fit.jpg) · [Contour comparison](contours.jpg) · [Measurements](Fit.json)
