@@ -353,8 +353,18 @@ Local source **TOAT Hair/Collection/README.md**
 
 Open any of the six .blend files in Blender 5.1 with EEVEE rendered view. The editable hair mesh is under Hair in the Outliner. It shares the head mount and can be worn on either fit. The different body and color combinations are examples. Both arm positions match the revised R6 masters.
 
-The hair color controls are Primary and Highlight in the material nodes. Trim controls the ponytail band and loc cuffs. The Stroke UV and neutral value map carry directional accents on the four straight and wavy cuts. Briar uses a density mask at the fade. Crown keeps separate loc shapes. Sable has a Long sweep shape key, with 0 for the standard fringe and 1 for the longer version.
+### Fitting and paint
 
-The owner liked the silhouette at a distance. Sable, Willow and Reed remain open for close-up revision. Use broader continuous surfaces and paint internal light, texture and overlap instead of building so many thick individual strands. Check the face and rear at portrait scale before accepting them.
+Sable follows the three supplied pixie portraits. The part sits slightly behind the hairline. The roots soften together at the crown. The side fringe follows one continuous surface. Long sweep at 1 gives an optional over-eye silhouette.
 
-Checks.json covers Blender readback, color control isolation and neutral intersections with the torso and limbs. The hairstyle intentionally meets the head. No motion, clothing, mobile or Roblox shader parity test is included.
+Reed keeps the high tie and gathered arc. The two front points belong to the crown. The tail falls from the band and separates only at the bottom. Its only overlapping components meet at the binding.
+
+Willow has one continuous, lined surface. Broad ridges change direction at the temples, pass around the shoulders and open into offset points. A shadow along one side of each ridge gives the impression of a second layer. The three revised cuts use Paint UVs and a packed neutral mask with value in red and broken highlights in green. The Depth attribute shapes the painted shadows. Sable also uses a Crown mask.
+
+Adjust Primary and Highlight on each hair material. Trim controls Reed’s band and Crown’s cuffs. Briar retains a density mask at the fade. Crown’s separate loc forms are intentional.
+
+### How to check the fall
+
+Select the revised hair under Hair in the Outliner. Under Object Data Properties, move the Sway shape key from −1 through 0 to 1. Zero is the saved rest pose. The Sway | tips vertex group gives the ends more freedom. The roots and tie stay fixed. There are no keyframed clips.
+
+Checks.json records Blender readback, packed textures, color swaps and torso and limb surface intersections on both R6 bases. Sable was checked in both fringe lengths at all three sway values. Willow and Reed were checked at all three sway values. Hair meets the head by design. Reed's intersections between separate components are confined to the tied base. These samples do not cover intermediate motion, outfitted shoulders, Roblox import, shader parity or phone performance.

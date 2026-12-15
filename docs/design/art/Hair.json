@@ -43,7 +43,7 @@
     "three_primary_swaps_independent": true
   },
   "Reed": {
-    "triangles": 15736,
+    "triangles": 17660,
     "channels": [
       "Primary",
       "Highlight",
@@ -55,10 +55,52 @@
     },
     "packed_textures": true,
     "readback": true,
-    "three_primary_swaps_independent": true
+    "three_primary_swaps_independent": true,
+    "manifold_edges": true,
+    "pose_tests": {
+      "(0, 0)": {
+        "body": {
+          "M": 0,
+          "F": 0
+        },
+        "surface": {
+          "Pulled crown / Tie": 872,
+          "Ponytail / Tie": 138,
+          "Ponytail / Pulled crown": 253
+        }
+      },
+      "(0, 1)": {
+        "body": {
+          "M": 0,
+          "F": 0
+        },
+        "surface": {
+          "Pulled crown / Tie": 872,
+          "Ponytail / Tie": 138,
+          "Ponytail / Pulled crown": 253
+        }
+      },
+      "(0, -1)": {
+        "body": {
+          "M": 0,
+          "F": 0
+        },
+        "surface": {
+          "Pulled crown / Tie": 872,
+          "Ponytail / Tie": 138,
+          "Ponytail / Pulled crown": 253
+        }
+      }
+    },
+    "pose_key_order": [
+      "Long sweep (Sable only, otherwise 0)",
+      "Sway"
+    ],
+    "mount": "R6 head",
+    "note": "Intentional overlap between separate parts at the tied base only."
   },
   "Sable": {
-    "triangles": 16016,
+    "triangles": 13412,
     "channels": [
       "Primary",
       "Highlight"
@@ -69,10 +111,61 @@
     },
     "packed_textures": true,
     "readback": true,
-    "three_primary_swaps_independent": true
+    "three_primary_swaps_independent": true,
+    "manifold_edges": true,
+    "pose_tests": {
+      "(0, 0)": {
+        "body": {
+          "M": 0,
+          "F": 0
+        },
+        "surface": {}
+      },
+      "(0, 1)": {
+        "body": {
+          "M": 0,
+          "F": 0
+        },
+        "surface": {}
+      },
+      "(0, -1)": {
+        "body": {
+          "M": 0,
+          "F": 0
+        },
+        "surface": {}
+      },
+      "(1, 0)": {
+        "body": {
+          "M": 0,
+          "F": 0
+        },
+        "surface": {}
+      },
+      "(1, 1)": {
+        "body": {
+          "M": 0,
+          "F": 0
+        },
+        "surface": {}
+      },
+      "(1, -1)": {
+        "body": {
+          "M": 0,
+          "F": 0
+        },
+        "surface": {}
+      }
+    },
+    "pose_key_order": [
+      "Long sweep (Sable only, otherwise 0)",
+      "Sway"
+    ],
+    "mount": "R6 head",
+    "note": "Continuous hair shell."
   },
   "Willow": {
-    "triangles": 13472,
+    "triangles": 16360,
     "channels": [
       "Primary",
       "Highlight"
@@ -83,6 +176,36 @@
     },
     "packed_textures": true,
     "readback": true,
-    "three_primary_swaps_independent": true
+    "three_primary_swaps_independent": true,
+    "manifold_edges": true,
+    "pose_tests": {
+      "(0, 0)": {
+        "body": {
+          "M": 0,
+          "F": 0
+        },
+        "surface": {}
+      },
+      "(0, 1)": {
+        "body": {
+          "M": 0,
+          "F": 0
+        },
+        "surface": {}
+      },
+      "(0, -1)": {
+        "body": {
+          "M": 0,
+          "F": 0
+        },
+        "surface": {}
+      }
+    },
+    "pose_key_order": [
+      "Long sweep (Sable only, otherwise 0)",
+      "Sway"
+    ],
+    "mount": "R6 head",
+    "note": "Continuous hair shell."
   }
 }

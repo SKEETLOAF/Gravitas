@@ -87,3 +87,11 @@ Archived in order. Later corrections take priority. Original owner wording appea
 ## Final shoulder correction
 
 Keep both shoulder seams and the original separate arm shapes. The earlier joined sculpt was discarded. The owner requested “Don’t sculpt it with the body, it just needs to be a bit closer like the normal r6” and “Now lower it to line up, do the same for the male body as well”. See the current fit measurements on the direction page.
+
+## Hair fit and flow
+
+Keep the shorter pixie and rounded ponytail. The owner singled out the fringe intersections and a knot on the viewer’s upper right. The third pixie portrait anchors the soft sweep. Move converging marks back from the forehead and taper their contrast. Test both lengths and view the crown from above.
+
+The owner liked the lower strand count and found Willow too smooth. Keep the broad flowing silhouette. Model the changes of plane and use tapered, asymmetric shadow strokes for internal separation. Preserve a pinned root and give the tips the most motion. Review the shoulder break with clothes before adding more volume.
+
+**Recommended next check.** Fit the existing collar to one body at a time and review the three sway settings at the back and sides. This costs a fitting pass and uses the existing meshes. Allow separate clearance for the ponytail band.

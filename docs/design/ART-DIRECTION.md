@@ -62,7 +62,11 @@ Leave hair and face separate. Aim for a less cute expression when face concepts 
 | Briar | A slightly messy natural afro above a clean taper fade. Keep the front level and blend the temples and nape. Avoid individual coil shapes. |
 | Crown | Half-up locs. Distinct loc structure, roots seated behind a level hairline, softened temple corners and separate cuff tint. No widow’s peak. |
 
-**Latest owner review.** The distant silhouettes work. Reed, Sable and Willow still read as modeling clay up close. Keep their depth while replacing repeated swollen strands with broad sculpted faces. Paint directional shadow, fine strand groups and broken light on the faces. Only split geometry where the contour or overlap actually changes. Preserve the deliberate structure of locs. This is the next test, not an approved close-up result.
+**Hair review.** Earlier layered cuts read well from afar but crossed at the forehead. The revised pixie and ponytail use continuous fringes. Sable’s part softens into the crown and Reed keeps the approved high tie. Willow needed more depth after the thick strands were removed. Its new ridges and tapered shadows follow the turn over the shoulders. Preserve the separate forms on locs.
+
+[Compare the revised fronts and backs](art/fringe.jpg) · [Blender checks](art/Hair.json)
+
+The three updated studies have an editable tip weight and Sway control in Blender. Twelve sampled poses cleared both bodies’ torsos and limbs. The remaining contact between separate hair components sits at Reed’s tie. Designs remain open for review.
 
 ## Production boundary
 
