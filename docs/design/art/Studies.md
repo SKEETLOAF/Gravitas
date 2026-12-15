@@ -373,7 +373,13 @@ Checks.json records Blender readback, packed textures, color swaps and torso and
 
 Willow uses the supplied silver-haired portrait for its diagonal fringe and the contrast between short front locks and long hair behind the shoulders. The two broad locks fork near the collarbones. The back opens into a wider fan with uneven tips. Lavender, tapered shadows and broken satin highlights keep the TOAT palette. The lined shell uses 16,496 triangles. The Sway control leaves the roots fixed.
 
-The head meshes moved up 0.10125 studs in both bases and all six hair studies. The original R6 rest pivots, torsos, arm positions and legs are intact. The hair follows the head with a smaller lift at the long ends. The female under-bust line is a softer arc in the packed Tone map. Its mesh is unchanged.
+The head meshes moved up 0.10125 studs in both bases and all six hair studies. The head adjustment preserved the R6 pivots, torso and limb positions. The hair follows the head with a smaller lift at the long ends.
+
+### Female contour revision
+
+The female torso now has a more gradual slope below the collarbone, a slightly lower center of fullness and a smooth transition into the ribs. The packed Tone map uses a short, tapered shadow under the lower turn and a quieter highlight. The outer edge fades before it reaches the side. The topology, waist, limbs and pivots are unchanged. The male base keeps its original shape. Its Opposite fit control follows the revised female surface.
+
+Inspect the front and three-quarter views with Definition at zero and then at its saved value. Turning off the paint isolates the shape. If a ridge survives, adjust the surface first. Check the contour again with the arms visible. Fit.json includes the reopened female shape checks and sampled hair poses. The head and shoulder checks are historical steps in the same fitting study.
 
 After reloading all eight files, the head and torso had zero intersecting surface pairs at rest. Fit.json records the separate tests against both bodies. The shoulder and chest checks use blank fitting bodies. Verify the fringe with eyes, and the shoulder fork with the warrior collar, before production.
 

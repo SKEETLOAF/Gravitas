@@ -2,23 +2,36 @@
   "Female": {
     "shift_studs": 0.10125,
     "original_pivots": true,
-    "unchanged_torso_and_limbs": true,
     "head_torso_before": 74,
     "head_torso_after": 0,
-    "head_base_z": 4.00004
+    "head_base_z": 4.00004,
+    "head_pass_unchanged_torso_and_limbs": true,
+    "female_contour": {
+      "updated": "base and packed Tone",
+      "same_pivots_and_limbs": true,
+      "head_hits": 0,
+      "nonmanifold_edges": 0,
+      "self_intersections": 0
+    }
   },
   "Male": {
     "shift_studs": 0.10125,
     "original_pivots": true,
-    "unchanged_torso_and_limbs": true,
     "head_torso_before": 76,
     "head_torso_after": 0,
-    "head_base_z": 4.00004
+    "head_base_z": 4.00004,
+    "head_pass_unchanged_torso_and_limbs": true,
+    "female_contour": {
+      "updated": "opposite fit geometry only",
+      "same_pivots_and_limbs": true,
+      "head_hits": 0,
+      "nonmanifold_edges": 0,
+      "self_intersections": 0
+    }
   },
   "Willow": {
     "shift_studs": 0.10125,
     "original_pivots": true,
-    "unchanged_torso_and_limbs": true,
     "head_torso_before": 74,
     "head_torso_after": 0,
     "head_base_z": 4.00004,
@@ -38,12 +51,19 @@
         "Male": 0,
         "within_hair_surface": 0
       }
+    },
+    "head_pass_unchanged_torso_and_limbs": true,
+    "female_contour": {
+      "updated": "base and packed Tone",
+      "same_pivots_and_limbs": true,
+      "head_hits": 0,
+      "nonmanifold_edges": 0,
+      "self_intersections": 0
     }
   },
   "Sable": {
     "shift_studs": 0.10125,
     "original_pivots": true,
-    "unchanged_torso_and_limbs": true,
     "head_torso_before": 74,
     "head_torso_after": 0,
     "head_base_z": 4.00004,
@@ -78,12 +98,19 @@
         "Male": 0,
         "within_hair_surface": 0
       }
+    },
+    "head_pass_unchanged_torso_and_limbs": true,
+    "female_contour": {
+      "updated": "base and packed Tone",
+      "same_pivots_and_limbs": true,
+      "head_hits": 0,
+      "nonmanifold_edges": 0,
+      "self_intersections": 0
     }
   },
   "Crown": {
     "shift_studs": 0.10125,
     "original_pivots": true,
-    "unchanged_torso_and_limbs": true,
     "head_torso_before": 74,
     "head_torso_after": 0,
     "head_base_z": 4.00004,
@@ -92,12 +119,19 @@
         "Female": 0,
         "Male": 0
       }
+    },
+    "head_pass_unchanged_torso_and_limbs": true,
+    "female_contour": {
+      "updated": "base and packed Tone",
+      "same_pivots_and_limbs": true,
+      "head_hits": 0,
+      "nonmanifold_edges": 0,
+      "self_intersections": 0
     }
   },
   "Kestrel": {
     "shift_studs": 0.10125,
     "original_pivots": true,
-    "unchanged_torso_and_limbs": true,
     "head_torso_before": 76,
     "head_torso_after": 0,
     "head_base_z": 4.00004,
@@ -106,12 +140,19 @@
         "Female": 0,
         "Male": 0
       }
+    },
+    "head_pass_unchanged_torso_and_limbs": true,
+    "female_contour": {
+      "updated": "opposite fit geometry only",
+      "same_pivots_and_limbs": true,
+      "head_hits": 0,
+      "nonmanifold_edges": 0,
+      "self_intersections": 0
     }
   },
   "Briar": {
     "shift_studs": 0.10125,
     "original_pivots": true,
-    "unchanged_torso_and_limbs": true,
     "head_torso_before": 76,
     "head_torso_after": 0,
     "head_base_z": 4.00004,
@@ -120,12 +161,19 @@
         "Female": 0,
         "Male": 0
       }
+    },
+    "head_pass_unchanged_torso_and_limbs": true,
+    "female_contour": {
+      "updated": "opposite fit geometry only",
+      "same_pivots_and_limbs": true,
+      "head_hits": 0,
+      "nonmanifold_edges": 0,
+      "self_intersections": 0
     }
   },
   "Reed": {
     "shift_studs": 0.10125,
     "original_pivots": true,
-    "unchanged_torso_and_limbs": true,
     "head_torso_before": 76,
     "head_torso_after": 0,
     "head_base_z": 4.00004,
@@ -145,6 +193,14 @@
         "Male": 0,
         "within_hair_surface": 0
       }
+    },
+    "head_pass_unchanged_torso_and_limbs": true,
+    "female_contour": {
+      "updated": "opposite fit geometry only",
+      "same_pivots_and_limbs": true,
+      "head_hits": 0,
+      "nonmanifold_edges": 0,
+      "self_intersections": 0
     }
   }
 }
