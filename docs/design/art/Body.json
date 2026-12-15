@@ -1,0 +1,54 @@
+{
+  "Female": {
+    "displacements": {
+      "Right Arm": [
+        0.019,
+        0.0,
+        -0.039
+      ],
+      "Left Arm": [
+        -0.019,
+        0.0,
+        -0.039
+      ]
+    },
+    "pivots_match": true,
+    "rigid_arm_translation": true,
+    "reopened": true,
+    "neutral_arm_torso_leg_hits": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "opposite_fit_arms_match": true,
+    "parts": 6,
+    "triangles": 22890
+  },
+  "Male": {
+    "displacements": {
+      "Right Arm": [
+        0.005,
+        0.0,
+        -0.035
+      ],
+      "Left Arm": [
+        -0.005,
+        0.0,
+        -0.035
+      ]
+    },
+    "pivots_match": true,
+    "rigid_arm_translation": true,
+    "reopened": true,
+    "neutral_arm_torso_leg_hits": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "opposite_fit_arms_match": true,
+    "parts": 6,
+    "triangles": 22890
+  }
+}

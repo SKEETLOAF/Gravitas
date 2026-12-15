@@ -7,6 +7,7 @@ Public Roblox listing: **Tower of All Trades [Incremental Idle RPG]**. Former de
 ## December 12 review handoff — start here
 R&D is autonomous: agents are delegated design decisions; Codex owns integration and canonical documentation, Work supplies independent evidence. Follow [autonomous R&D and documentation hygiene](docs/design/WORKFLOW.md). No owner approval gate for ordinary or consequential design choices.
 - [Latest consolidated design baseline](docs/design/REVIEW-BASELINE.md) — current direction across all major systems, provisional values, unresolved conflicts and future features.
+- [Art direction and study archive](docs/design/ART-DIRECTION.md) — visual decisions, R6 fits, references and Blender review images.
 - [Recolor-ready production standards](docs/design/ASSET-CUSTOMIZATION.md) — models, VFX, UI and other applicable assets must be designed for future palette customization from the beginning.
 - [Power Level and combat readiness](docs/design/POWER-LEVEL.md) — total equipped-build power calculator, candidate scoring models, encounter recommendations and calibration requirements.
 - [Codex independent review brief](docs/design/CODEX-REVIEW.md) — research, reconciliation, simulation, technical review and staged development deliverables.

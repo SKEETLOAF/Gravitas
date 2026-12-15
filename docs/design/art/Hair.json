@@ -1,0 +1,88 @@
+{
+  "Briar": {
+    "triangles": 12684,
+    "channels": [
+      "Primary",
+      "Highlight"
+    ],
+    "neutral_torso_and_limb_hits": {
+      "M": 0,
+      "F": 0
+    },
+    "packed_textures": true,
+    "readback": true,
+    "three_primary_swaps_independent": true
+  },
+  "Crown": {
+    "triangles": 16604,
+    "channels": [
+      "Primary",
+      "Highlight",
+      "Trim"
+    ],
+    "neutral_torso_and_limb_hits": {
+      "M": 0,
+      "F": 0
+    },
+    "packed_textures": true,
+    "readback": true,
+    "three_primary_swaps_independent": true
+  },
+  "Kestrel": {
+    "triangles": 12348,
+    "channels": [
+      "Primary",
+      "Highlight"
+    ],
+    "neutral_torso_and_limb_hits": {
+      "M": 0,
+      "F": 0
+    },
+    "packed_textures": true,
+    "readback": true,
+    "three_primary_swaps_independent": true
+  },
+  "Reed": {
+    "triangles": 15736,
+    "channels": [
+      "Primary",
+      "Highlight",
+      "Trim"
+    ],
+    "neutral_torso_and_limb_hits": {
+      "M": 0,
+      "F": 0
+    },
+    "packed_textures": true,
+    "readback": true,
+    "three_primary_swaps_independent": true
+  },
+  "Sable": {
+    "triangles": 16016,
+    "channels": [
+      "Primary",
+      "Highlight"
+    ],
+    "neutral_torso_and_limb_hits": {
+      "M": 0,
+      "F": 0
+    },
+    "packed_textures": true,
+    "readback": true,
+    "three_primary_swaps_independent": true
+  },
+  "Willow": {
+    "triangles": 13472,
+    "channels": [
+      "Primary",
+      "Highlight"
+    ],
+    "neutral_torso_and_limb_hits": {
+      "M": 0,
+      "F": 0
+    },
+    "packed_textures": true,
+    "readback": true,
+    "three_primary_swaps_independent": true
+  }
+}
