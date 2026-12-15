@@ -368,3 +368,7 @@ Adjust Primary and Highlight on each hair material. Trim controls Reed’s band 
 Select the revised hair under Hair in the Outliner. Under Object Data Properties, move the Sway shape key from −1 through 0 to 1. Zero is the saved rest pose. The Sway | tips vertex group gives the ends more freedom. The roots and tie stay fixed. There are no keyframed clips.
 
 Checks.json records Blender readback, packed textures, color swaps and torso and limb surface intersections on both R6 bases. Sable was checked in both fringe lengths at all three sway values. Willow and Reed were checked at all three sway values. Hair meets the head by design. Reed's intersections between separate components are confined to the tied base. These samples do not cover intermediate motion, outfitted shoulders, Roblox import, shader parity or phone performance.
+
+## Willow shoulder fit
+
+Willow now drapes over the shoulder before the lengths separate. The old upper split left a triangular opening beside the neck. On the female base the smallest vertical gap sampled over each central shoulder fell from about 0.28 studs to 0.023 and 0.025 studs. The revised surface adds 92 triangles. It clears the torso and limbs of both bases at the three tested sway settings. Test the collar separately. [Compare both profiles](willow.jpg)
