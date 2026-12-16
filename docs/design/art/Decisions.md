@@ -111,3 +111,7 @@ The heavier contact study formed a dark fork. The softer version tapers before t
 ### Upper light
 
 The first two upper light trials made bright domes at player scale. Preserve the broader area and lower its contrast. Shape the sheen with a narrow arc. Its painted apex moves from 0.433 to 0.351 studs off center and from 3.687 to 3.763 studs in height. The center strip and geometry match Soft Contact. [Matched views](upper-light.jpg).
+
+### Outer curve
+
+The first shadow ran too high and left a dark wedge at the shoulder. Taper the shadow as it rises, leave a soft transition toward the front and reduce it in profile. Only the lateral tone map changed. [Matched views](outer-curve.jpg).
