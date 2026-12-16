@@ -7,7 +7,8 @@
     "head_base_z": 4.00004,
     "head_pass_unchanged_torso_and_limbs": true,
     "female_contour": {
-      "updated": "base and packed Tone",
+      "updated": "restored full form and packed contour shading",
+      "matches_fuller_source_vertices": true,
       "same_pivots_and_limbs": true,
       "head_hits": 0,
       "nonmanifold_edges": 0,
@@ -22,7 +23,8 @@
     "head_base_z": 4.00004,
     "head_pass_unchanged_torso_and_limbs": true,
     "female_contour": {
-      "updated": "opposite fit geometry only",
+      "updated": "restored original opposite fit",
+      "matches_fuller_source_vertices": true,
       "same_pivots_and_limbs": true,
       "head_hits": 0,
       "nonmanifold_edges": 0,
@@ -54,7 +56,8 @@
     },
     "head_pass_unchanged_torso_and_limbs": true,
     "female_contour": {
-      "updated": "base and packed Tone",
+      "updated": "restored full form and packed contour shading",
+      "matches_fuller_source_vertices": true,
       "same_pivots_and_limbs": true,
       "head_hits": 0,
       "nonmanifold_edges": 0,
@@ -101,7 +104,8 @@
     },
     "head_pass_unchanged_torso_and_limbs": true,
     "female_contour": {
-      "updated": "base and packed Tone",
+      "updated": "restored full form and packed contour shading",
+      "matches_fuller_source_vertices": true,
       "same_pivots_and_limbs": true,
       "head_hits": 0,
       "nonmanifold_edges": 0,
@@ -122,7 +126,8 @@
     },
     "head_pass_unchanged_torso_and_limbs": true,
     "female_contour": {
-      "updated": "base and packed Tone",
+      "updated": "restored full form and packed contour shading",
+      "matches_fuller_source_vertices": true,
       "same_pivots_and_limbs": true,
       "head_hits": 0,
       "nonmanifold_edges": 0,
@@ -143,7 +148,8 @@
     },
     "head_pass_unchanged_torso_and_limbs": true,
     "female_contour": {
-      "updated": "opposite fit geometry only",
+      "updated": "restored original opposite fit",
+      "matches_fuller_source_vertices": true,
       "same_pivots_and_limbs": true,
       "head_hits": 0,
       "nonmanifold_edges": 0,
@@ -164,7 +170,8 @@
     },
     "head_pass_unchanged_torso_and_limbs": true,
     "female_contour": {
-      "updated": "opposite fit geometry only",
+      "updated": "restored original opposite fit",
+      "matches_fuller_source_vertices": true,
       "same_pivots_and_limbs": true,
       "head_hits": 0,
       "nonmanifold_edges": 0,
@@ -196,7 +203,8 @@
     },
     "head_pass_unchanged_torso_and_limbs": true,
     "female_contour": {
-      "updated": "opposite fit geometry only",
+      "updated": "restored original opposite fit",
+      "matches_fuller_source_vertices": true,
       "same_pivots_and_limbs": true,
       "head_hits": 0,
       "nonmanifold_edges": 0,

@@ -102,4 +102,4 @@ Willow’s earlier long front locks hung away from the torso. Shift the length t
 
 ## Female R6 silhouette
 
-A ridge at the outer rib transition remained visible with painted shading off. The long outline and paired highlights exaggerated it. Smoothing the surface, lowering the fullness slightly and tapering the painted shadow kept the round silhouette at three-quarter view. Compare [both angles](contours.jpg) under matching lights. Repeat with the starter outfit before approving garment clearance.
+The smaller resculpt sharpened the profile. Restore the fuller shape, lock its vertices and judge the paint on matching front and three-quarter cameras. A short crease left a sharp meeting point with the silhouette at steep angles. The new profile blend lets the shadow carry that edge. The higher light arc and quieter collarbone keep the main curve readable. [Compare the three passes](contours.jpg). Test the two packed tone channels at a fixed mix in Studio before committing to a runtime material.

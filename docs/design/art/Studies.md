@@ -377,9 +377,9 @@ The head meshes moved up 0.10125 studs in both bases and all six hair studies. T
 
 ### Female contour revision
 
-The female torso now has a more gradual slope below the collarbone, a slightly lower center of fullness and a smooth transition into the ribs. The packed Tone map uses a short, tapered shadow under the lower turn and a quieter highlight. The outer edge fades before it reaches the side. The topology, waist, limbs and pivots are unchanged. The male base keeps its original shape. Its Opposite fit control follows the revised female surface.
+Use the fuller R6 female base from before the smaller resculpt. The new paint follows the lower arc with a warm crease and a soft band of cel shadow. An eggshell highlight sits higher on the curve. The clavicle accents retain 18% of their earlier contrast. The comparison shows the rejected sculpt, the original fuller mesh and that same mesh with new paint.
 
-Inspect the front and three-quarter views with Definition at zero and then at its saved value. Turning off the paint isolates the shape. If a ridge survives, adjust the surface first. Check the contour again with the arms visible. Fit.json includes the reopened female shape checks and sampled hair poses. The head and shoulder checks are historical steps in the same fitting study.
+The packed Tone texture uses red for frontal ink and green for softer profile shading. The Blender material blends them by view angle so the painted line stays clear of the silhouette in profile. This effect requires a separate Roblox test. For a static preview, try a neutral mix of the two values under the same tint. Fit.json records the vertex comparison against the fuller body source and the sampled hair checks. The male shape is unchanged. Opposite fit matches the restored surface.
 
 After reloading all eight files, the head and torso had zero intersecting surface pairs at rest. Fit.json records the separate tests against both bodies. The shoulder and chest checks use blank fitting bodies. Verify the fringe with eyes, and the shoulder fork with the warrior collar, before production.
 
