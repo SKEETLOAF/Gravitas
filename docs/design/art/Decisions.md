@@ -103,3 +103,7 @@ Willow’s earlier long front locks hung away from the torso. Shift the length t
 ## Female R6 silhouette
 
 The smaller resculpt sharpened the profile. Restore the fuller shape, lock its vertices and judge the paint on matching front and three-quarter cameras. A short crease left a sharp meeting point with the silhouette at steep angles. The new profile blend lets the shadow carry that edge. The higher light arc and quieter collarbone keep the main curve readable. [Compare the three passes](contours.jpg). Test the two packed tone channels at a fixed mix in Studio before committing to a runtime material.
+
+### Center shading
+
+The heavier contact study formed a dark fork. The softer version tapers before the inner curves diverge. This change is confined to the center of the packed Tone texture. All body vertices and shape keys matched the raised light pass after reopening. [Matched views](center.jpg).
