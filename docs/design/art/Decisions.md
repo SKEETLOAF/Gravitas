@@ -115,3 +115,7 @@ The first two upper light trials made bright domes at player scale. Preserve the
 ### Outer curve
 
 The first shadow ran too high and left a dark wedge at the shoulder. Taper the shadow as it rises, leave a soft transition toward the front and reduce it in profile. Only the lateral tone map changed. [Matched views](outer-curve.jpg).
+
+### Lighter shadow and tint checks
+
+Keep the lateral curve and weaken the extra shadow by half. A simple multiply lost all detail at black and clipped bright highlights near white. Use a small near-black ambient fill and allow headroom at bright tints. Both masters were reopened and test-rendered. [Color trials](body-tints.jpg).

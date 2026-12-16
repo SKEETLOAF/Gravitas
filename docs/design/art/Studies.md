@@ -384,3 +384,11 @@ The packed Tone texture uses red for frontal ink and green for softer profile sh
 After reloading all eight files, the head and torso had zero intersecting surface pairs at rest. Fit.json records the separate tests against both bodies. The shoulder and chest checks use blank fitting bodies. Verify the fringe with eyes, and the shoulder fork with the warrior collar, before production.
 
 [Willow](willow.jpg) · [Head fit](head-fit.jpg) · [Contour comparison](contours.jpg) · [Measurements](Fit.json)
+
+## Recolor both R6 bases
+
+Open either base in Blender. Select any visible body part. In the Shader Editor choose the painted cel material in the first slot. The teal RGB node **Change skin here • all six parts** near the upper left accepts the full color picker, including hex values. The six parts share the material. To give a second figure an independent tint, assign it a separate copy of this material on all six parts.
+
+Use the EEVEE rendered view or F12. Near black, a faint cool fill reveals the shadow bands. Bright colors reserve room for highlights. The chosen RGB is the base value and the final pixel includes the cel lighting and rim. The grayscale paint controls shading. Ink and hair keep their own materials. These Blender controls have not been transferred to Studio.
+
+The softer female outer curve uses half the additional lateral shadow from the previous study. The center, high light arcs and body shapes are unchanged. The files open with the original tint. Both reopened bases were rendered in umber, jade, violet, black and white.
