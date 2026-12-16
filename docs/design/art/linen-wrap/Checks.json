@@ -1,0 +1,69 @@
+{
+  "rest": {
+    "Head": 0,
+    "Torso": 0,
+    "Right Arm": 0,
+    "Left Arm": 0,
+    "Right Leg": 0,
+    "Left Leg": 0
+  },
+  "swing": {
+    "Head": 0,
+    "Torso": 0,
+    "Right Arm": 0,
+    "Left Arm": 0,
+    "Right Leg": 0,
+    "Left Leg": 0
+  },
+  "reverse": {
+    "Head": 0,
+    "Torso": 0,
+    "Right Arm": 0,
+    "Left Arm": 0,
+    "Right Leg": 0,
+    "Left Leg": 0
+  },
+  "turn": {
+    "Head": 0,
+    "Torso": 0,
+    "Right Arm": 0,
+    "Left Arm": 0,
+    "Right Leg": 0,
+    "Left Leg": 0
+  },
+  "central coverage": [
+    429,
+    429
+  ],
+  "triangles": 4928,
+  "single surface before thickness": 2288,
+  "Unadjusted Willow vs wrap at -1,0,1": [
+    44,
+    40,
+    14
+  ],
+  "Willow wrap clearance in studs": 0.038,
+  "Adjusted Willow vs wrap and limbs by Sway": {
+    "-1.0": 0,
+    "-0.9": 0,
+    "-0.8": 0,
+    "-0.7": 0,
+    "-0.6": 0,
+    "-0.5": 0,
+    "-0.4": 0,
+    "-0.3": 0,
+    "-0.2": 0,
+    "-0.1": 0,
+    "0.0": 0,
+    "0.1": 0,
+    "0.2": 0,
+    "0.3": 0,
+    "0.4": 0,
+    "0.5": 0,
+    "0.6": 0,
+    "0.7": 0,
+    "0.8": 0,
+    "0.9": 0,
+    "1.0": 0
+  }
+}

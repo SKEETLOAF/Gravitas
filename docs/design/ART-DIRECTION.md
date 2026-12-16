@@ -83,3 +83,5 @@ The editable Blender studies are local. The original previews here document a po
 ## Linen wrap
 
 Use a continuous cloth band as the female player’s base underlayer. The front has one shallow diagonal overlap. The back continues the same fold and the sides narrow below the arms. Give the garment its own tint and keep the fitting mesh intact. [Linen study and dyes](art/linen-wrap.jpg).
+
+[Linen wrap fitting instructions and local source location](art/linen-wrap/README.md) · [Blender checks](art/linen-wrap/Checks.json)
