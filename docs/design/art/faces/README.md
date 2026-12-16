@@ -1,5 +1,5 @@
 # TOAT • R6 expression study
-16 December 2026 · Character art R&D · Awaiting art review
+16 December 2026 · Character art R&D · Accepted as a working baseline. Keep current defaults. Consider adjustable eye spacing in the character creator.
 
 [Front](Heads.png) · [Angles](Angles.png) · [Matching palette](Expressions.png) · [100 px](Distance.png) · [Mixed example](Mixed.png)
 

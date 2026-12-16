@@ -88,4 +88,4 @@ Use a continuous cloth band as the female player’s base underlayer. The front 
 
 ## Face study
 
-[Six expressions on the R6 head](art/faces/README.md) · [On-head comparison](art/faces/Heads.png) · [Matched palette](art/faces/Expressions.png). Two neutral, two feminine and two masculine choices per slot. Keep every combination open. This is a local Blender study awaiting art review.
+[Six expressions on the R6 head](art/faces/README.md) · [On-head comparison](art/faces/Heads.png) · [Matched palette](art/faces/Expressions.png). Two neutral, two feminine and two masculine choices per slot. Keep every combination open. The six faces are accepted as a working baseline. Keep the default spacing. The owner cites Black Desert and Where Winds Meet for customization depth. A modest eye spacing slider with reset is a proposal for later testing.
