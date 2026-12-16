@@ -392,3 +392,7 @@ Open either base in Blender. Select any visible body part. In the Shader Editor 
 Use the EEVEE rendered view or F12. Near black, a faint cool fill reveals the shadow bands. Bright colors reserve room for highlights. The chosen RGB is the base value and the final pixel includes the cel lighting and rim. The grayscale paint controls shading. Ink and hair keep their own materials. These Blender controls have not been transferred to Studio.
 
 The softer female outer curve uses half the additional lateral shadow from the previous study. The center, high light arcs and body shapes are unchanged. The files open with the original tint. Both reopened bases were rendered in umber, jade, violet, black and white.
+
+## Linen wrap
+
+The [linen bandeau](linen-wrap.jpg) follows the owner’s two gray R6 wrap references. The first pass stepped at the back seam. Matching the fold height and slope at both ends of the UV strip fixed it. The separate torso layer uses one material, a packed neutral fold map and 2,288 triangles before thickness. The evaluated version uses 4,928. All 429 central front rays met cloth first. Rest, two arm swings and one torso turn cleared the body. The Willow preview offsets the tips up to 0.038 studs using a separate shape key. It cleared the band and limbs across 21 sampled sway values. Validate outfit clearance and baked tint in Studio before production.

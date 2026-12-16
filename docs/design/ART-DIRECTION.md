@@ -79,3 +79,7 @@ The editable Blender studies are local. The original previews here document a po
 - [Interim UI decisions](art/UI.md) cover the later interface choices. Montserrat replaces the earlier type proposal. Keep placeholder icons until the Figma pass.
 - Motion and VFX remain research only. Preserve finisher-only hit stop for light chains. Limit camera accents to meaningful hits. Use flat cel and ink over restrained glow. Reduced motion keeps two readable key poses and removes camera kicks, trails and follow-through.
 - [Forest asset inventory](art/Forest-assets.csv) records the Bellwood study. [Body fit checks](art/Body.json) and [hair checks](art/Hair.json) describe Blender source meshes only.
+
+## Linen wrap
+
+Use a continuous cloth band as the female player’s base underlayer. The front has one shallow diagonal overlap. The back continues the same fold and the sides narrow below the arms. Give the garment its own tint and keep the fitting mesh intact. [Linen study and dyes](art/linen-wrap.jpg).
