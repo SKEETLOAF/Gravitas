@@ -1,0 +1,4 @@
+interface:
+  display_name: "Craft · Animation"
+  short_description: "Direct poses, weight, timing and character performance"
+  default_prompt: "Use $craft-animation to check the weight transfer and contact in this attack on the actual rig."

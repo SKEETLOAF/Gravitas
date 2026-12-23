@@ -1,0 +1,4 @@
+interface:
+  display_name: "Craft · VFX"
+  short_description: "Stage readable effects from first cue to last trace"
+  default_prompt: "Use $craft-vfx to make the hit feel heavier without hiding the next warning."

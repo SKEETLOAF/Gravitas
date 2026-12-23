@@ -1,0 +1,4 @@
+interface:
+  display_name: "Craft · Directing"
+  short_description: "Choose the viewpoint, performance and payoff of a scene"
+  default_prompt: "Use $craft-directing to find the decisive moment of this scene and direct the picture and sound around it."

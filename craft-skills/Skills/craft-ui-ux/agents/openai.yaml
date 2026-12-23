@@ -1,0 +1,4 @@
+interface:
+  display_name: "Craft · UI & UX"
+  short_description: "Shape game screens, input flows and responsive layouts"
+  default_prompt: "Use $craft-ui-ux to improve this game screen for touch and controller while keeping its visual identity."

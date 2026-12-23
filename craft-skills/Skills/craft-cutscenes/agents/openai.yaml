@@ -1,0 +1,4 @@
+interface:
+  display_name: "Craft · Cutscenes"
+  short_description: "Plan shots, continuity, skips and the return to play"
+  default_prompt: "Use $craft-cutscenes to stage this reveal and make the handoff back to the player feel natural."

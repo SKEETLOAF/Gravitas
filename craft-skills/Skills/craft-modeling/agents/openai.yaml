@@ -1,0 +1,4 @@
+interface:
+  display_name: "Craft · Modeling"
+  short_description: "Build readable 3D forms that work at player scale"
+  default_prompt: "Use $craft-modeling to block out this prop for the gameplay camera and check the moving parts."
