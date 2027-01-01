@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TOAT launch and live plan</title>
+<meta name="claude:search" content="A launch-readiness and live-game design plan for Tower of All Trades, a Roblox semi-idle RPG. It shows what is already designed and what was missing, a pre-launch checklist, an optional active-play reward layer, a scripted tutorial and 14-day onboarding, a three-row season battle pass with missions and a pace calculator, an event calendar with an event pass, a dungeon menu, a two-monthly update roadmap with pet potential, and a sound and feedback guide with playable sound sketches. Laid out as a dark game menu with a battle pass track as its opening picture. Also known as a live-ops plan, season design or game design document.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:dark;--sky:#2b1238;--ink:#fff3e2;--soft:#e3cfe0;--stone:#4a2857;--stone2:#3a1d48;--edge:#7b4a86;--gold:#ffc531;--pink:#ff6fa5;--mint:#5fe0b0;--dark:#1b0a25;--rare:#4f8df5;--epic:#a66bff;--leg:#ffb21f;--sec:#6b2a9c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--sky);color:var(--ink);font:500 16px/1.55 Montserrat,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:900}
+h1{font-size:clamp(32px,6.5vw,50px)}
+h2{font-size:clamp(25px,5vw,34px)}
+h3{font-size:19px;line-height:1.2}
+p{margin:0 0 .7em;max-width:70ch}
+a{color:var(--gold)}
+.band{padding:clamp(26px,5vw,56px) max(5vw,16px)}
+.in{max-width:1180px;margin:auto}
+.top{background:linear-gradient(#ff8f6b,#d9527f 42%,#6d2a72 100%)}
+.top .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:center}
+.say{display:grid;gap:12px}
+.say p{color:#fff;margin:0}
+.btn{min-height:44px;padding:0 18px;border:0;border-radius:12px;background:var(--dark);color:#fff;font:700 15px Montserrat,sans-serif;cursor:pointer}
+.btn.gold{background:var(--gold);color:#2a1200}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.small{font-size:14px;color:var(--soft)}
+.pass{background:var(--dark);border-radius:18px;padding:14px;display:grid;gap:8px}
+.pass .hd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;align-items:baseline}
+.pass .hd b{font-size:18px}
+.track{display:grid;grid-template-columns:62px minmax(0,1fr);gap:6px 8px;align-items:center}
+.track .lab{font-size:13px;font-weight:700;color:var(--soft)}
+.tiles{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
+.tile{aspect-ratio:1;border-radius:9px;border:0;cursor:pointer;display:grid;place-items:center;font:900 13px Montserrat,sans-serif;color:#fff;background:var(--c);box-shadow:inset 0 -4px 0 rgba(0,0,0,.28);position:relative;padding:0}
+.tile.got{opacity:.45}
+.tile.big{outline:2px solid var(--gold);outline-offset:1px}
+.lvl{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px;align-items:center}
+.lvl .bar{height:10px;background:#3a1d48;border-radius:6px;overflow:hidden}
+.lvl .bar i{display:block;height:100%;width:64%;background:linear-gradient(90deg,var(--gold),#ff8f6b)}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);background:var(--dark);white-space:nowrap}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:99px;background:var(--stone);font-weight:700;font-size:15px}
+section{border-top:6px solid var(--dark)}
+section:nth-of-type(odd){background:var(--stone2)}
+section:nth-of-type(even){background:var(--stone)}
+.lead{margin:8px 0 20px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.card{background:var(--dark);border-radius:16px;padding:16px clamp(14px,3vw,22px);display:grid;gap:8px;align-content:start}
+.card p{margin:0;font-size:15.5px}
+.card ul{margin:0;padding-left:1.1em;font-size:15.5px}
+.card li{margin-bottom:5px}
+.tag{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;color:#2a1200;justify-self:start}
+.done{background:var(--mint)}.part{background:var(--gold)}.miss{background:var(--pink)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--dark);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--stone);vertical-align:top}
+th{font-size:14px;color:var(--gold)}
+td b{color:var(--gold)}
+.steps{display:grid;gap:8px;counter-reset:s;margin:0;padding:0;list-style:none}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 12px;background:var(--dark);border-radius:14px;padding:12px 14px;counter-increment:s}
+.steps li::before{content:counter(s);grid-row:span 2;font:900 26px/1 Montserrat,sans-serif;color:var(--gold)}
+.steps span{color:var(--soft);font-size:15px}
+.steps em{font-style:normal;color:var(--mint);font-size:14px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;background:var(--dark);border-radius:16px;padding:18px}
+.calc label{display:grid;gap:4px;font-size:15px;font-weight:700}
+.calc input{width:100%;accent-color:var(--gold);min-height:32px}
+.calc output{color:var(--gold)}
+.big{font:900 clamp(32px,6vw,46px)/1 Montserrat,sans-serif;color:var(--gold)}
+.weeks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.wk{background:var(--dark);border-radius:12px;padding:10px;display:grid;gap:6px;align-content:start}
+.wk b{font-size:14px;color:var(--gold)}
+.wk span{font-size:13px;border-radius:8px;padding:5px 7px;background:var(--c);color:#fff;font-weight:700}
+.sounds{display:flex;flex-wrap:wrap;gap:8px}
+.sounds button{min-height:44px;padding:0 14px;border-radius:12px;border:2px solid var(--edge);background:var(--dark);color:var(--ink);font:700 14px Montserrat,sans-serif;cursor:pointer}
+.ladder{display:grid;gap:8px}
+.rung{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:center;background:var(--dark);border-radius:12px;padding:10px 14px}
+.rung b{color:var(--c);font-size:17px}
+.rung p{margin:0;font-size:15px}
+textarea.copy{width:100%;height:140px;margin-top:10px;font:14px monospace;background:var(--dark);color:var(--ink);border:2px solid var(--edge);border-radius:10px}
+.zone{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}
+.zone div{border-radius:10px;padding:10px;background:var(--c);font-size:14px;font-weight:700;color:#fff}
+.zone small{display:block;font-weight:500;font-size:13px}
+@media(max-width:780px){.top .in,.calc{grid-template-columns:minmax(0,1fr)}.weeks{grid-template-columns:repeat(2,minmax(0,1fr))}.zone{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--stone)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.8em;white-space:normal;color:var(--gold);font-weight:700}.stack td:empty{display:none}.rung{grid-template-columns:minmax(0,1fr)}.tiles{gap:3px}.tile{font-size:11px;border-radius:6px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+<header class="band top"><div class="in">
+<div class="say">
+<h1>TOAT is ready for the build, and its live game now has a plan</h1>
+<p class="toat-note" style="margin:10px 0 14px;padding:10px 14px;border:1px solid currentColor;border-radius:8px;font-size:15px;line-height:1.5"><b>Suggestions only.</b> Everything here is a suggestion. Take what works and is healthy for the game while keeping TOAT successful, profitable and enjoyable, and follow your creative vision.</p>
+<p>Your playtest concerns, now fixes 1 to 32, and the to-do items that can be designed early are already specced for your build session. This page fills what was still thin: what to check before release, an optional active-play reward, the tutorial and first 14 days, Prestige pace, the season pass, events with their own pass, a hands-on PvPvE tournament, 6 months of content and a full sound and feedback guide.</p>
+<p>Everything sits on TOAT's own Floors, classes, dungeons, Base, Orbs and shop, and was rechecked on December 31 against fixes 17 to 32. Numbers marked as mine are starting guesses for your build session to tune.</p>
+<div><button class="btn" id="copyAll">Copy the whole plan as text</button></div>
+<p class="small" id="copyNote"></p>
+</div>
+<div class="pass" aria-label="Season pass track sketch. Tap a tile to hear its claim sound">
+<div class="hd"><b>Season 1 pass, tiers 1 to 10</b><span class="small">Tap a tile to hear its claim</span></div>
+<div class="track"><span class="lab">Free</span><div class="tiles" id="rowF"></div>
+<span class="lab">Premium</span><div class="tiles" id="rowP"></div>
+<span class="lab">VIP+ Elite</span><div class="tiles" id="rowE"></div></div>
+<div class="lvl"><span class="lab small">Tier 7</span><div class="bar"><i></i></div></div>
+<p class="small" style="margin:0">Sketch of the track layout. Tile colors show reward rarity, and gold outlines mark the big levels.</p>
+</div>
+</div></header>
+<nav><a href="#stand">Where it stands</a><a href="#launch">Before release</a><a href="#active">Active play</a><a href="#onboard">Tutorial and onboarding</a><a href="#prestige">Prestige pace</a><a href="#pass">Season pass</a><a href="#events">Events</a><a href="#arena">PvPvE tournament</a><a href="#breakin">Break In menu</a><a href="#updates">Major updates</a><a href="#six">6 months</a><a href="#feel">Sounds and feedback</a><a href="#decide">Your calls</a></nav>
+<main>
+
+<section class="band" id="stand"><div class="in">
+<h2>Most of TOAT was already designed. Four areas were thin.</h2>
+<p class="lead">Checked against the pages and threads in your main channel and the design docs in your public GitHub design repo. I couldn't see the build itself or your Tower to-do list page, so the to-do count comes from the playtest fixes page.</p>
+<div class="grid" id="standCards"></div>
+</div></section>
+
+<section class="band" id="launch"><div class="in">
+<h2>What to check before release, after the to-do list</h2>
+<p class="lead">Grouped by when it matters. Items marked <b style="color:var(--pink)">only you</b> need your Roblox account or your own testing.</p>
+<div class="grid" id="launchCards"></div>
+</div></section>
+
+<section class="band" id="active"><div class="in">
+<h2>Idle pays the full rate. Active play adds Focus on top.</h2>
+<p class="lead">Nothing in ordinary content needs your taps. AUTO earns every reward it earns today. Playing actively fills a Focus meter that pays extra and pushes a little harder, and only raids and big party content near the suggested Power Level need real mechanics, as you said.</p>
+<div class="grid">
+<div class="card"><h3>The Focus meter</h3><p>A thin bar above the skill buttons, from 0 to 100. Only your own inputs fill it; AUTO never does. (All values here are mine.)</p>
+<ul><li>Perfect skill timing (fix 9): +10. Good: +4.</li><li>Tapping a boss weak point in its window: +15.</li><li>Winning a clash prompt: +20.</li><li>Picking the safe zone before a telegraph lands: +10.</li><li>Landing a manual Break finisher: +15.</li>
+<li>Dodging a hit with the dash (fix 24): +10.</li></ul><p>After 8 seconds with no input it drains 4 a second, so it only rewards attention, never time logged in. It fills the same way in the expedition, Break In, Hollow Floors and raids.</p></div>
+<div class="card"><h3>In the Zone</h3><p>At 100, the hero lights up for 20 seconds:</p>
+<ul><li>+25% Coins, XP and Event Currency from kills.</li><li>+10% damage. With Perfects and weak points, that's how good play beats a boss 10 to 15% under its suggested Power Level, as fix 12d plans.</li><li>Perfect windows widen by 0.05 s, so a streak feels like flow.</li></ul>
+<p>Then the meter resets. A focused player gets In the Zone about once a minute. It never stacks with itself and never touches offline earnings.</p></div>
+<div class="card"><h3>Other places active play pays</h3>
+<ul><li><b>Stars:</b> faster boss clears already earn 2★ and 3★ and the +25% three-star bonus in your docs. Focus makes 3★ easier to reach.</li><li><b>Boss Hunt and event score fights:</b> weak points and clashes add score. Personal milestone rewards, never leaderboard-only rewards, as your docs say.</li><li><b>MVP line-up:</b> Perfect share already counts in the MVP score from your to-do concepts.</li><li><b>Break In:</b> exploring rooms, hidden rooms, puzzles and challenges earn the Stellar rating and its better chest (fix 25). AUTO still gets the boss loot and a Clear.</li><li><b>Raids and floor bosses:</b> clearing at the suggested PL lands raid gear at its level cap (fix 31), and Extreme gives the best Secret set pack odds. Mechanics are what make those clears possible.</li><li><b>Titles:</b> hidden achievements such as 50 Perfects in one boss fight, and a title for clearing an Extreme raid.</li></ul></div>
+</div>
+<h3 style="margin:26px 0 8px">Raids and the big floor bosses: when mechanics start to matter</h3>
+<p class="small">Measured as your party's Power Level against the raid's suggested Power Level. Ratios are mine.</p>
+<div class="zone" id="zone"></div>
+<p class="small" style="margin-top:10px">AUTO always tries each mechanic, but late: it moves to the safe zone once a telegraph is half done and taps weak points at random times. That's enough when you overpower a fight and too slow near the suggestion. The same holds for fix 32's 4-seat bosses on every 5th floor and 8-seat bosses on every 10th, and AI copies that fill empty seats follow the partner nerf. The hourly World Boss stays idle-friendly, since it scores contribution, not a clear.</p>
+</div></section>
+
+<section class="band" id="onboard"><div class="in">
+<h2>A four-minute tutorial, then every feature taught when it opens</h2>
+<p class="lead">This follows your docs: the tutorial takes Level 0 to Level 1 with 100 XP, the dual-class practice is optional, the 14-day guide never punishes a missed day, and stages are never level-locked. The beats and timings are mine.</p>
+<h3 style="margin-bottom:10px">The tutorial, beat by beat</h3>
+<ol class="steps" id="tutSteps"></ol>
+<p class="small" style="margin-top:10px">Every beat completes even if the player taps nothing, because AUTO finishes it. A new save on an account that has finished the tutorial before can skip it, as your docs say.</p>
+<h3 style="margin:28px 0 10px">The first session, to Floor 1's boss</h3>
+<ol class="steps" id="sessSteps"></ol>
+<h3 style="margin:28px 0 10px">The 14-day guide</h3>
+<p class="small">Counted in days played, not calendar days, so a missed day loses nothing. Day 7 and Day 14 rewards are from your docs. Days 1 to 7 follow fix 12c's week before Prestige 1; the rest are mine.</p>
+<div class="scroll"><table class="stack" id="guideTab"><thead><tr><th>Day</th><th>Goal</th><th>What it teaches</th><th>Reward</th></tr></thead><tbody></tbody></table></div>
+<div class="grid" style="margin-top:20px">
+<div class="card"><h3>Help that waits until it's needed</h3><ul><li>Each new feature uses fix 8's three-step spotlight, replayable from a ? button.</li><li>After 2 losses on the same stage, AUTO drops to farming and shows the one upgrade to make (fix 13).</li><li>If a highlighted button isn't pressed within 10 s, it pulses once. Never more than once per feature.</li><li>Every locked button says what opens it and has a Take me there button (fix 6).</li></ul></div>
+<div class="card"><h3>Players coming back</h3><ul><li>Away 7 days or more: a Welcome back card with the offline chest, what's new this season, and the one thing to do first.</li><li>A 3-day return guide with a selectable chest on day 3.</li><li>Season pass catch-up XP until they're back on pace (see the pass section).</li></ul></div>
+<div class="card"><h3>Measure where players leave</h3><ul><li>Log each tutorial beat and each guide day as a funnel step with Roblox's AnalyticsService.</li><li>Healthy tutorial completion is about 70 to 80% (from the playbook's research).</li><li>Your docs already plan to track first-session exits and day 7 returns.</li></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="prestige"><div class="in">
+<h2>Prestige pace: each one takes longer than the last</h2>
+<p class="lead">Your XP curve already rises every level, 100 plus 10 per level. But enemy XP rises with the content too, so in your docs' reference model every Prestige after the first takes about the same 3 weeks. That's the steady every-few-floors feel you don't want. A Prestige multiplier on the XP each level needs fixes it, so each Prestige takes longer and Floor 40 lands at Prestige 3 to 4, as you said. Times are for a player on about an hour a day in that model; stars, duo play, Focus and events shorten them. The multiplier, times and floor ranges are mine.</p>
+<div class="scroll"><table class="stack" id="presTab"><thead><tr><th>Prestige</th><th>Level cap</th><th>XP per level</th><th>Takes about</th><th>Reached around</th><th>Floors while in it</th></tr></thead><tbody></tbody></table></div>
+<div class="grid" style="margin-top:20px" id="presCards"></div>
+</div></section>
+<section class="band" id="pass"><div class="in">
+<h2>The season pass: tier 50 for everyone, 100 for active players, 200 for the dedicated</h2>
+<p class="lead">Updated December 31 with your picks: a season of about 2 months, tiers up to 200, weekly missions worth 2.5 tiers and monthlies worth 5, with bonus tiers for finishing a full set. Premium is 100 Orbs, the Secret class is on Free, the Secret pet on Premium, and the Secret set at tier 25 and a new Secret mount at tier 50 on VIP+ Elite, which comes with VIP+, a one-time pass, with the pet and mount maxed by tier 100. Premium stays its own purchase, so VIP+ owners still buy it each season. A Premium owner earns 200 Orbs in all. Pass progress only comes from playing. Everything not in that list is my suggestion.</p>
+<div class="grid" id="passCards"></div>
+<h3 style="margin:26px 0 10px">Pass missions: weeklies are 2.5 tiers each, monthlies 5</h3>
+<div class="scroll"><table class="stack" id="xpTab"><thead><tr><th>Set</th><th>Free</th><th>Premium adds</th><th>VIP+ Elite adds</th><th>Finish the set</th></tr></thead><tbody></tbody></table></div>
+<p class="small" style="margin-top:8px">Weeklies give 2.5 tiers and monthlies 5, as you asked, and finishing a full set adds the same again as a bonus, with a chest. To keep your tier goals, I changed one earlier pick: each daily is now a third of a tier, so a full daily set gives 2 tiers a day. With whole-tier dailies on top of these weeklies, a player on 4 days a week would pass tier 125, and tier 100 would stop being the active player's goal. Counts are mine.</p>
+<h3 style="margin:26px 0 10px">Check the pace</h3>
+<div class="calc">
+<div style="display:grid;gap:14px">
+<label for="cRow">Pass row<select id="cRow" style="min-height:44px;font:600 16px Montserrat,sans-serif;border-radius:10px;padding:0 10px;background:#2f1a3b;color:var(--ink);border:2px solid var(--edge)"><option value="0">Free</option><option value="1">Premium</option><option value="2">Premium and VIP+ Elite</option></select></label>
+<label for="cDays">Days played each week <output id="oDays"></output><input type="range" id="cDays" min="1" max="7" step="1" value="5"></label>
+<label for="cDaily">Daily missions done on those days <output id="oDaily"></output><input type="range" id="cDaily" min="0" max="5" step="1" value="3"></label>
+<label for="cWeek">Weekly missions done <output id="oWeek"></output><input type="range" id="cWeek" min="0" max="5" step="1" value="3"></label>
+<label for="cMin">Minutes played a day, AUTO counts <output id="oMin"></output><input type="range" id="cMin" min="0" max="480" step="15" value="45"></label>
+</div>
+<div style="display:grid;gap:8px;align-content:center">
+<span class="small">Tier at the end of the 56-day season</span><span class="big" id="rLvl"></span>
+<span class="small" id="rDay"></span>
+<span class="small" id="rNote"></span>
+</div>
+</div>
+<h3 style="margin:26px 0 10px">What each row holds</h3>
+<div class="scroll"><table class="stack" id="rowTab"><thead><tr><th>Tiers</th><th>Free</th><th>Premium</th><th>VIP+ Elite</th></tr></thead><tbody></tbody></table></div>
+<p class="small" style="margin-top:8px">Your picks are marked; the rest are mine. I read the VIP+ Elite Secret set as a cosmetic set, since Secret gear sets drop only from raids; say if you meant gear. Season 1 is the pixel theme you picked.</p>
+</div></section>
+
+<section class="band" id="events"><div class="in">
+<h2>Events: 2 or 4 weeks each, and something small every weekend</h2>
+<p class="lead">Your docs set the rules: Event Currency counts toward its pass when earned, not when spent, leftovers turn into Legacy Currency at a poor rate, and old tracks come back in the archive so nothing is lost to a deadline. The calendar and templates below build on that.</p>
+<div class="weeks" id="weeks"></div>
+<p class="small" style="margin-top:8px">Always on: the hourly World Boss from your docs, now the one shared boss since the 2-hour server boss was dropped. Once the Ascendant Games open, they run every week beside these events, and the Guild War and Arena from the mode map fold into them. The Games stay optional.</p>
+<h3 style="margin:26px 0 10px">Event types, each built from a mode TOAT has or has planned</h3>
+<div class="grid" id="evCards"></div>
+<h3 style="margin:26px 0 10px">The event pass</h3>
+<div class="grid" id="epCards"></div>
+</div></section>
+
+<section class="band" id="arena"><div class="in">
+<h2>The Ascendant Games: a hands-on PvPvE tournament from Floor 40</h2>
+<p class="lead">Your brief: a mode that isn't idle, around Floor 40 or 50, one event a week with tiers, a battle royale, exclusive gear, advancements, cosmetics and skills, and two tracks at once, your own guilds sending representatives and five game sides with points, balancing and a passive that grows. It takes its shape from Pick Me Up's Raid Festa, server battles and guild wars, which a wiki summary describes as a solo tournament with semifinals, a pair battle, world-against-world matches and all-out guild wars. I couldn't find a reliable account of the Niflheim tournament arc that wasn't a pirated copy, so this borrows the shape, not the story. The name and everything not in your brief are mine.</p>
+<div class="grid" id="arCards"></div>
+<h3 style="margin:26px 0 10px">One event a week, eight weeks a season</h3>
+<div class="scroll"><table class="stack" id="arTab"><thead><tr><th>Week</th><th>Event</th><th>How it plays</th><th>The PvE part</th></tr></thead><tbody></tbody></table></div>
+<h3 style="margin:26px 0 10px">Track 1: your guilds send representatives</h3>
+<div class="grid" id="gldCards"></div>
+<h3 style="margin:26px 0 10px">Track 2: pick one of five sides</h3>
+<div class="grid" id="sideCards"></div>
+<div class="grid" style="margin-top:16px" id="banCards"></div>
+<h3 style="margin:26px 0 10px">Rewards you can only get here</h3>
+<div class="grid" id="arRew"></div>
+</div></section>
+<section class="band" id="breakin"><div class="in">
+<h2>Break In from a menu, with every reward shown before you go in</h2>
+<p class="lead">You said Break In feels weak and is a hassle to get into. This makes it one tap from anywhere and gives it reasons to come back. It changes Break In's entry, which sits with the playtest fixes work (fixes 23 to 25), so it goes there when you pass the plan on. Details are mine.</p>
+<div class="grid" id="biCards"></div>
+</div></section>
+<section class="band" id="updates"><div class="in">
+<h2>A major update every 2 months, built from what your repo already plans</h2>
+<p class="lead">Your design repo holds a lot that isn't in the game or this plan yet: Prestige II and III, ten hybrids, special classes, companion generations, evolutions and Mythic Moves, mount skills and equipment, Relics, awakened skills and professions. Lined up as one major update per season, that's about a year of updates before anything new has to be invented. The order is my suggestion. Your docs mention updates every 2 weeks, so I'd keep small 2-week updates for events and fixes between the majors.</p>
+<div class="grid" id="saveCards"></div>
+<h3 style="margin:26px 0 10px">The roadmap</h3>
+<div class="scroll"><table class="stack" id="roadTab"><thead><tr><th>Update</th><th>Headline</th><th>From your repo</th><th>New on top</th></tr></thead><tbody></tbody></table></div>
+<h3 style="margin:26px 0 10px">Pet Potential: your pet IV idea, built on TOAT's pets</h3>
+<div class="grid" id="petCards"></div>
+</div></section>
+<section class="band" id="six"><div class="in">
+<h2>Six months of content, month by month</h2>
+<p class="lead">Three pass seasons of 2 months, each opened by a major update, with the Ascendant Games opening in month 5. This assumes the Tower's content reaches Floor 40 by month 4, so it's ready when regular players arrive there around month 5, at Prestige 3 to 4. If it gets there later, the Games move with it, and the five sides can open early as a pledge with PvE bonuses only. The order is my suggestion.</p>
+<div class="scroll"><table class="stack" id="sixTab"><thead><tr><th>Month</th><th>Pass and major update</th><th>Events</th><th>Tournament</th><th>2-week updates</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+<section class="band" id="feel"><div class="in">
+<h2>Sounds and feedback: every reward is seen, heard and felt, sized to how much it matters</h2>
+<p class="lead">This builds on fix 2 (three reward sizes, the claim button, the rewards log) and fix 3 (buying). It adds two bigger sizes, every progress moment in the game, combat feel, music and how it all mixes. The buttons play rough sound sketches made in your browser, so you can hear the idea; real sounds would be richer.</p>
+<div class="sounds" id="sndBtns"></div>
+<p class="small" id="sndNote" style="margin-top:6px"></p>
+<h3 style="margin:24px 0 10px">Five sizes</h3>
+<div class="ladder" id="ladder"></div>
+<h3 style="margin:26px 0 10px">Every moment, what you see and hear</h3>
+<div class="scroll"><table class="stack" id="momTab"><thead><tr><th>Moment</th><th>Size</th><th>What you see</th><th>What you hear</th></tr></thead><tbody></tbody></table></div>
+<div class="grid" style="margin-top:20px" id="mixCards"></div>
+</div></section>
+
+<section class="band" id="decide"><div class="in">
+<h2>Every call is settled</h2>
+<p class="lead">Everything on this page can go to your build session as it is, with the numbers marked as mine still open to tuning.</p>
+<ol class="steps" id="decSteps"></ol>
+<p class="small" style="margin-top:14px">Made on December 31, 2026, and updated the same day against fixes 17 to 32, then with your notes on weekly and monthly missions, the PvPvE tournament and 6 months of content, and on January 1 with your VIP+, Premium and VIP+ price answers. This page doesn't change your playtest fixes page or shop plan; where it suggests a change to them, it says so.</p>
+</div></section>
+</main>
+<script>{
+const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=i=>document.getElementById(i);
+const STAND=[
+["Your playtest concerns","done","Specced as fixes 1 to 32 on the playtest fixes page, in build order. Since this plan was first made, fixes 17 to 32 added bulk upgrades, gear sorting, settings, the admin gift tool, Break In by hand with AUTO, aim and dash, the ladder, new drop rates, the blacksmith, Secret sets from raids only as whole-set packs, Mythic sets at the blacksmith, and big party bosses on every 5th and 10th floor."],
+["The Tower to-do list","part","Concepts are on the same page, now including raids in your own server and a map of every mode with PvP and chill solo ideas. The rest wait on the code, art or you: the Unique and hybrid classes, Floor 7 to 10 bosses and art, guilds, mounts, walks and emotes."],
+["Shop and monetization","done","Shop plan, launch spec, Orb ladder, Starter Pack at 29 Robux, Tower Patron, Orb packs and a tap-through mockup. VIP+ is a one-time pass, your answer on January 1, so the shop plan's Tower Patron line changes when this is passed on: Tower Patron stays monthly for its daily Orb claim, Quick Earnings charge and monthly cosmetic, and VIP+ sits beside it as its own pass."],
+["Cosmetics and colors","done","PvE bonuses, the eye toggle, VIP swaps, the VIP+ wheel and gradients, and the NetEase reference."],
+["Tutorial and onboarding","part","Your docs have the Level 0 tutorial, the loaned practice, the Codex and the 14-day guide, and the playbook matched the unlock ladder. Missing: the tutorial script and what each guide day does. Added below."],
+["Season pass","miss","One concept card and a 399 Robux price. Missing: XP sources, pace, row contents and catch-up. Added below."],
+["Events and event pass","miss","Your docs set the rules for Event and Legacy Currency. Missing: a calendar, event types and the event pass itself. Added below."],
+["Active-play rewards","miss","Perfect timing (fix 9) and weak points exist, but nothing pays extra for them yet. Added below as Focus."],
+["Sounds and feedback","part","Fix 2 covers reward sizes and their sounds, and weather sounds are on the to-do page. Missing: leveling, forging, stars, boss kills, combat feel, music and the mix. Added below."],
+["Release checks","miss","Save safety, receipts, rating, phone testing and analytics were scattered across docs. Gathered below."]];
+const TG={done:["done","Designed"],part:["part","Partly designed"],miss:["miss","Thin, added here"]};
+$('standCards').innerHTML=STAND.map(([t,g,p])=>`<div class="card"><span class="tag ${TG[g][0]}">${TG[g][1]}</span><h3>${E(t)}</h3><p>${E(p)}</p></div>`).join('');
+const LAUNCH=[
+["Must work before release",[
+"Saves: session locking, UpdateAsync, a save on every claim and purchase, a save on shutdown, and a schema version so later updates can convert old saves. Test rejoining mid-claim and a server closing mid-fight.",
+"Purchases: every product created in Creator Hub (only you), ProcessReceipt safe to run twice, prices read live, and a test buy of each in Studio.",
+"Server-side rewards: every grant decided by the server, remote calls rate-limited, AUTO intents checked like player presses, as your docs require.",
+"Balance check: run fix 13's Starter, Normal and Strong test heroes through every released Floor, check fix 12d's wall times, and time a normal hero's path to first Prestige against fix 12c's week.",
+"Player text: anything a player types that others see, like guild names, saved look names or shared look codes, goes through Roblox's text filter.",
+"Paid random items stay off, with PolicyService checks before any Orb spend on a random reward, as your docs say.",
+"Settings: audio sliders, Focused and Quiet modes, effect presets, UI scale and reduced flashing, all from your docs."]],
+["Your own steps on Roblox",[
+"The Maturity and Compliance questionnaire, the game icon, thumbnails and description (only you).",
+"Server size, Tower Patron in Creator Hub, and a web address for refund questions (only you, from your to-do list).",
+"Matchmaking: test the seat fill order (your server, party and friends, other servers, then AI copies after the wait) and the move to a match server and back, with the expedition carrying over.",
+"A test on a low-end phone with a friend: menus, a 4-player raid, an 8-seat floor boss, Break In and the World Boss, with effects on Low, against fix 21's targets (only you).",
+"A closed alpha with a small group before public release, as your docs plan."]],
+["Good to have at launch",[
+"Funnel analytics for the tutorial and the 14-day guide, plus economy events for Orbs and Coins earned and spent.",
+"An in-game bug report that saves to a DataStore you can read, with the build version and the last few seconds of the combat log.",
+"A friend invite button, a Discord or community page, and an in-game update log.",
+"A soft shutdown for updates: players get a warning, their save, and a rejoin into the new version.",
+"Content runway: Season 1's pass, its two big events and the next Floors ready before launch, so the first weeks don't stall."]],
+["Right after launch",[
+"A weekly update rhythm, even when it's small.",
+"Roblox's price tests once sales are high enough, as your shop plan says.",
+"Guilds switched on, then trading at Prestige 1, Hollow Floors and mounts.",
+"Season 2 planned using what Season 1's funnel shows."]]];
+$('launchCards').innerHTML=LAUNCH.map(([h,L])=>`<div class="card"><h3>${E(h)}</h3><ul>${L.map(x=>`<li>${E(x).replace(/\(only you([^)]*)\)/g,'<b style="color:var(--pink)">(only you$1)</b>')}</li>`).join('')}</ul></div>`).join('');
+const ZONE=[["#3f7f5f","1.5× or more","AUTO clears Normal on its own."],["#8a6a12","1.2× to 1.5×","AUTO can clear Normal, but slowly. Mechanics make it fast."],["#a8455b","Up to 1.2×","Mechanics needed: zone picks, weak points and clashes."],["#5b2a8a","Extreme","Always needs mechanics. Its title and cosmetic are the reward."]];
+$('zone').innerHTML=ZONE.map(([c,a,b])=>`<div style="--c:${c}">${E(a)}<small>${E(b)}</small></div>`).join('');
+const TUT=[
+["Cold open","0:00 to 0:20","The gate at the base of the Tower opens on the title. One line: Climb. Every floor makes you stronger."],
+["Make your hero","0:20 to 1:30","A simple look, then a pick from the foundations. Each has a Try button: a 10-second fight with that class, so the pick is felt, not read."],
+["First fight on AUTO","1:30 to 2:20","AUTO is on from the start, with one spotlight on its toggle. Small rewards tick in, and the XP bar moves."],
+["First skill","2:20 to 2:50","The skill ring closes, with the line Tap when it glows for a Perfect. If they don't tap, AUTO casts it and the line becomes AUTO did it, and tapping on time hits harder."],
+["First upgrade","2:50 to 3:30","A guaranteed weapon drop. A Medium card shows the stat difference, and they press Equip themselves. The next enemy falls visibly faster."],
+["The gate guardian","3:30 to 4:15","A small boss with one weak point. Tapping it gives a Perfect and Focus; AUTO wins anyway. Level 1 lands as a Big moment, and Adventure opens."],
+["Try two classes?","optional, 3 min","The loaned Warrior and Cleric practice from your docs, with Skip. It ends with the line Two classes at once opens at Level 40, pinned on the milestone screen."]];
+$('tutSteps').innerHTML=TUT.map(([a,t,b])=>`<li><b>${E(a)} <em>${E(t)}</em></b><span>${E(b)}</span></li>`).join('');
+const SESS=[
+["Stages 1 to 5","Levels 1 to 4. Gear drops, the Small and Medium reward cards, the first star rating on a stage boss."],
+["Skills open at Level 5","The three-step guide, a free skill upgrade, and the practice grounds."],
+["The offline chest","Taught at about 15 minutes, before the first logout: the chest fills while you're away up to its cap. Leaving the game shows a goal card with what will be ready and when."],
+["Floor 1's boss","Weak point and clash prompts, a first-clear Big moment, and Pets opening with a free starter pet (fix 6)."],
+["Starter Pack offer","Your timing: after the first dungeon clear or the first failed floor boss, whichever comes first, instead of after the tutorial. Your shop plan bans purchase prompts after a failed fight, so on a failed boss the fail screen shows fix 13's upgrade tip, and the offer card waits for the next time they return to the Base. This changes the shop plan's timing line when the plan is passed on."]];
+$('sessSteps').innerHTML=SESS.map(([a,b])=>`<li><b>${E(a)}</b><span>${E(b)}</span></li>`).join('');
+const GUIDE=[
+["1","Clear Floor 1's boss and pick a starter pet","AUTO, gear, Pets and the first dungeon","Coins, 2 skill tickets"],
+["2","Run each side road once and try on an outfit","Side roads and the Wardrobe","Materials, 1 Orb"],
+["3","Finish a Break In and dress up at the Dressing tent","Break In by hand, with AUTO as a switch","Forge Crystal, Coins"],
+["4","Spend talent points along a path and raise your Style rank","Talents and Style rank","Talent reset token, 1 Orb"],
+["5","Send a pet on a trip and upgrade a Base store","Pet trips and the Base","Timber, Stone, Metal"],
+["6","Equip your second class","Two classes and the swap","Skill XP, 2 skill tickets"],
+["7","Finish 4 daily tasks and open the Prestige preview","Daily tasks and what Prestige keeps","Large chest and 2 selections, from your docs"],
+["8","Forge a set piece at the Blacksmith","Forge Crystals and set bonuses","Forge Crystal"],
+["9","Clear a stage in duo or with a friend","Duo and live co-op bonus","Coins, 2 skill tickets"],
+["10","Get 3★ on a stage boss","Stars and Focus","2 Orbs"],
+["11","Climb 10 floors of the ladder","The ladder, which climbs only while you play","Ladder chest"],
+["12","Clear a Resource Trial","Resource Trials","Trial materials"],
+["13","Save a second preset","Presets for farming and bosses","Coins, 1 Orb"],
+["14","Reach Prestige 1, or the next Floor","The road ahead","Grand chest and 5 selections, from your docs"]];
+$('guideTab').querySelector('tbody').innerHTML=GUIDE.map(r=>`<tr>${r.map((c,i)=>`<td>${i===0?'<b>'+E(c)+'</b>':E(c)}</td>`).join('')}</tr>`).join('');
+const PRES=[
+["0 to 1","80","×1, as now","7 days, fix 12c's week","Day 7","1 to 8"],
+["1 to 2","120","×1.5","3½ weeks. Reaching level 80 again takes about 15 days, twice as long as in Prestige 0","Day 31","9 to 18"],
+["2 to 3","150","×2","6 weeks","Day 75","19 to 30"],
+["3 to 4","150","×3","10 weeks","Day 145, about month 5","31 to 40"],
+["4 to 5","150","×4","13½ weeks","Day 240","40 to 50"],
+["5 to 6","150","×5.5","About 19 weeks","Day 372","50 and up"]];
+$('presTab').querySelector('tbody').innerHTML=PRES.map(r=>`<tr>${r.map((c,i)=>`<td>${i===0?'<b>'+E(c)+'</b>':E(c)}</td>`).join('')}</tr>`).join('');
+const PRC=[
+["Why it flattens today","Without a multiplier, the Prestiges after the first take about 16, 22, 23 and 24 days in that model, because each level's XP and each enemy's XP grow at nearly the same rate."],
+["How the multiplier works","It multiplies the XP each level needs, on top of your 100 plus 10 per level, and changes nothing else: enemy XP, drops and the level caps stay as they are. Each Prestige still gives your ×1.5 main stats and keeps everything. Since they come less often, each one should feel bigger: a Huge moment, a new Prestige crest and whatever opens with it."],
+["Goals between Prestiges","Longer gaps need steps in between. A milestone chest every 20 levels, a Prestige bar on the profile that previews what the next one gives, and the pass, events and the Games paying every day whatever Prestige you're on."],
+["Late starters","A player below the Prestige most players are at gets +50% XP until they catch up, so joining in month 4 still gets them to the Games and to their guild's level. (Mine.)"],
+["Docs to update","Your design repo expects Prestige 7 to 9 when the third class slot opens at Floor 45, and 8 to 9 at Floor 50. At this pace those become about Prestige 4 and 5. The Floor 45 unlock itself stays."]];
+$('presCards').innerHTML=PRC.map(([h,p])=>`<div class="card"><h3>${E(h)}</h3><p>${E(p)}</p></div>`).join('');
+const PASS=[
+["Season length and goals","About 2 months, your length. I use 8 weeks, 56 days, so it lines up with your 2-week and 4-week events. Tier 50 is the goal for most players, tier 100 for active players and tier 200 for the dedicated, as you set. With the new mission values, a free player on 4 days a week who does 2 dailies and 2 weeklies reaches tier 50 around day 39 and ends near 77. A free player on 6 days with most missions reaches 100 around day 42. Doing every mission every day, Premium reaches 200 on the last day and Premium with VIP+ Elite around day 49, while Free stops near 177. Tiers 101 to 200 cost twice the Pass XP, which keeps 200 for the dedicated."],
+["Free row","Everyone. Coins, materials, tickets, Forge Crystals, Epic set pieces, a Secret class trial at tier 50 and the Secret class itself at tier 100. Orbs: 60 by tier 100 and 100 by tier 200, your total. Pass XP never comes from spending."],
+["Premium row","100 Orbs, your price. A free player earns that in about 2 to 3 weeks of free Orbs, or from one full Free row. Holds the two-element Secret pet at tier 20, its star-ups to 4★ by tier 100, a Legendary set, MVP win pose, trail, and 100 more Orbs across tiers 1 to 200, so a Premium owner can earn 200 in all."],
+["VIP+ Elite row","Comes with VIP+, your call, and VIP+ is a one-time pass, your answer on January 1. So one purchase opens the Elite row in every season from then on, and it's a big part of why VIP+ costs more than VIP. Every season it holds the Secret set at tier 25 and the Secret mount at tier 50, extra pet star shards so the pet reaches its max 5★ at tier 100, mount star-ups so the mount is maxed at tier 100, animated color sets past 100 and the prism Secret set at 200, plus its own missions, with no tier skips. Buying VIP+ mid-season opens every Elite tier already reached, and an archived season's Elite row opens too when you finish that season from the archive. (Those two are mine.)"],
+["VIP+ and Premium","Your answer on January 1: Premium is its own thing, and the Elite pass is a benefit of VIP+. So the Elite row sits on top of Premium instead of including it, and VIP+ owners still buy Premium each season for 100 Orbs, like everyone else. Premium stays the Orb spend that every player shares. Elite's pet star shards wait in storage until you own the Secret pet from Premium. (The storage rule is mine.)"],
+["Pet: max by 50 or 100","Every paid row gets the pet, and I suggest VIP+ Elite maxes it at tier 100, not 50. Maxing at 50 would leave the pet with nothing to give for half the season and make tier 100 weaker. Premium ends at 4★, so it's still strong, and the last star is the Elite reward. (The 5★ cap is my guess; use your pet star cap.)"],
+["Tier 100","Every row's best reward sits there. Free: the Secret class, a season title and 10 Orbs. Premium: the pet's 4th star and its animated color set. VIP+ Elite: the pet's 5th star, the mount's last star and a Secret name frame. Everyone who reaches it gets a Tier 100 crest on their profile and in the MVP line-up."],
+["Tiers 101 to 200","The extension, your max of 200, for the dedicated. Every tier gives a Coins and materials chest, and every 5th tier gives Orbs on the Free and Premium rows. VIP+ Elite gets animated color sets for the Secret set and mount at 125, 150 and 175. Tier 200 gives a Tier 200 crest and title on every row, and a prism variant of the Secret set on VIP+ Elite. The archive lets anyone finish later. (Rewards mine.)"],
+["Orbs from the pass","Your call: a Premium owner earns 200 Orbs in all, 100 from the Free row and 100 from the Premium row. VIP+ Elite adds no more Orbs; its value is the Secret set, the mount and the star-ups."],
+["Economy check","Free's 100 Orbs equals the Premium price, so a free player can buy next season's Premium with this season's Orbs, or spend them on 5 Secret cosmetics instead. That fits your free-to-play stance. Premium pays back 200 Orbs for 100, so it funds the next Premium with 100 left. One flag remains: the shop plan prices Premium at 399 Robux, while your Orb packs sell 100 Orbs for about 4,900 Robux, so buying Premium with Robux would be the cheapest way to get Orbs by far. I suggest selling Premium for Orbs only, or pricing its Robux version to match. VIP+ is about 1,999 Robux, your pick on January 1, up from the draft's 799, since as a one-time pass it pays out two Secret items every season for life."],
+["Missed days","Missed daily missions bank for up to 3 days, the way your shop plan already banks daily tasks, so a weekend away costs nothing. Every mission has an AUTO route, and one free swap a day changes a mission you don't like. (Mine.)"],
+["Mission examples","Daily: clear 30 stages, finish a Break In, claim the offline chest. Weekly: forge or merge 3 pieces, clear a floor boss, finish 15 daily missions. Monthly: reach a new floor, clear a raid on Hard, fill a Journal page. Once the Ascendant Games open, one weekly can be done there, and it always has a PvE choice, so no one has to play PvP for the pass. Premium and VIP+ Elite missions are the same kind of goal, never ones that need spending. (All mine.)"],
+["When the season ends","The track moves to the archive. Bought rows and claims stay, and archived progress comes from Legacy Currency earned, as your docs say. A missed season can still be finished later."]];
+$('passCards').innerHTML=PASS.map(([h,p])=>`<div class="card"><h3>${E(h)}</h3><p>${E(p)}</p></div>`).join('');
+const XP=[["Daily","3, each a third of a tier","+1","+1","+1 tier and a daily chest"],["Weekly","3, each 2.5 tiers","+1","+1","+2.5 tiers and a weekly chest"],["Monthly, twice a season","2, each 5 tiers","+1","+1","+5 tiers and a monthly chest"],["Play, AUTO counts","5 Pass XP a minute; 150 for a raid or floor boss clear; 1,000 Pass XP a tier up to 100, then 2,000","","","No daily limit, as fix 18 asks"]];
+$('xpTab').querySelector('tbody').innerHTML=XP.map(r=>`<tr>${r.map((c,i)=>`<td>${i===0?'<b>'+E(c)+'</b>':E(c)}</td>`).join('')}</tr>`).join('');
+const ROWS=[
+["1 to 19","Coins, Ore, Skill XP; a skill ticket every 3 tiers; a Forge Crystal at 8 and 16","Orbs and materials; a Legendary emote at 10","Gradient preset at 5; animated color set at 15"],
+["20","Epic set piece","Two-element Secret pet at 1★","Secret pet star shard"],
+["25","3 Orbs","Legendary set piece","Secret set (your pick)"],
+["30 to 45","Epic set pieces at 30 and 40; 3 Orbs at 35","Legendary set pieces at 30 and 40; MVP win pose at 35; Mythic Forge Crystal at 45","Pet star shards at 30 and 40; Secret weapon skin at 35"],
+["50","Secret class trial in the practice grounds; 5 Orbs","Secret pet 2★","Secret mount (your pick)"],
+["55 to 95","Coins chests every 5th tier; Orbs every 10th; Epic pieces at 60, 70, 80, 90","Legendary trail at 60; weapon skins at 70 and 90; pet 3★ at 75","Mount star-ups at 60, 70, 80 and 90; pet star shards at 65 and 85; Secret aura at 75"],
+["100","Secret class (your pick), season title, Tier 100 crest; 60 Orbs in all so far","Secret pet 4★, its animated color set; 40 Orbs in all so far","Secret pet 5★ (max), mount maxed, Secret name frame"],
+["101 to 199","Coins and materials every tier; 2 Orbs every 5th tier","3 Orbs every 5th tier","Animated color sets for the Secret set and mount at 125, 150 and 175"],
+["200","Tier 200 crest and title; 100 Orbs in all","Tier 200 crest; 100 Orbs in all from this row","Prism Secret set variant"]];
+$('rowTab').querySelector('tbody').innerHTML=ROWS.map(r=>`<tr>${r.map((c,i)=>`<td>${i===0?'<b>'+E(c)+'</b>':E(c)}</td>`).join('')}</tr>`).join('');
+const CAL=[
+["Week 1",[["Major update and its 4-week event start","#a8455b"],["Weekend: 2× ladder first clears","#3f7f5f"]]],
+["Week 2",[["4-week event, week 2","#a8455b"],["Weekend: 2× Forge Crystals","#3f7f5f"]]],
+["Week 3",[["4-week event, week 3","#a8455b"],["Weekend: Stellar Hunt in Break In","#3f7f5f"]]],
+["Week 4",[["4-week event ends","#a8455b"],["Weekend: Raid weekend","#3f7f5f"]]],
+["Week 5",[["2-week event or collab starts","#5b2a8a"],["Weekend: 2× Pet trip rewards","#3f7f5f"]]],
+["Week 6",[["2-week event ends","#5b2a8a"],["Weekend: Floor Boss Rally","#3f7f5f"]]],
+["Week 7",[["Second 2-week event starts","#5b2a8a"],["Weekend: side roads +5","#3f7f5f"]]],
+["Week 8",[["Event and season end","#8a6a12"],["Next major update teased","#8a6a12"]]]];
+$('weeks').innerHTML=CAL.map(([w,L])=>`<div class="wk"><b>${E(w)}</b>${L.map(([t,c])=>`<span style="--c:${c}">${E(t)}</span>`).join('')}</div>`).join('');
+const EV=[
+["Invasion","Adventure stages","Themed enemies join every stage you've cleared and drop Event Currency. AUTO farms them, and the offline chest pays them at half rate. The idle backbone of most big events."],
+["Event dungeon","The dungeon template","A limited dungeon with your 5-minute re-entry and outskirts farming, in three difficulties by suggested Power Level. Stars and Focus earn more currency."],
+["Boss Rush","Boss Hunt","A themed boss with your 90-second scoring. Personal score milestones pay out, and weak points and clashes add score."],
+["Raid weekend","Raids","A raid in your own server with an event twist, like a rotating element weakness. During a Raid weekend, clears add double pity points toward the Secret set pack, instead of raising its drop chance, so unlucky players get there sooner without speeding up fast teams. Extreme gives the event's title."],["Stellar Hunt","Break In","Seeded runs with event rooms and an event secret in every run. Stellar chests drop Event Currency, and AUTO's Clear still earns a share. Played by hand first, as fix 23 sets."],
+["Depth Race","Hollow Floors","Personal depth milestones in your endless mode (fix 26), with Hollow Sigils doubled for the week."],["Floor Boss Rally","Fix 32's big floor bosses","A weekend where every 10th floor's 8-seat boss gets an event twist and drops Event Currency. Seats fill with real players first and AI copies after the wait, so a solo player can still join."],
+["Community goal","All modes","A server-wide or game-wide count, like 10 million event enemies, unlocks an extra exchange item for everyone. Joining in counts, not damage rank."]];
+$('evCards').innerHTML=EV.map(([h,m,p])=>`<div class="card"><h3>${E(h)}</h3><span class="small">Built on: ${E(m)}</span><p>${E(p)}</p></div>`).join('');
+const EP=[
+["Length and pace","Your lengths: 2 weeks for a normal event or small collab, 4 weeks for one that comes with a big update. A 2-week event pass has 30 tiers and a 4-week one has 50, one tier per 200 Event Currency earned. A free player who plays daily finishes the free row with a few days to spare. (Tier counts mine.)"],
+["Rows","Free: the event's Epic cosmetics, materials and Orbs. Premium: 149 Robux or 4 Orbs, with a Legendary event set and an event pet skin. (Prices mine, on your shop rule.)"],
+["Exchange shop","Spends the same currency without losing pass progress, since the pass counts what you earned. Sells event cosmetics, materials, tickets, Forge Crystals, one Mythic Forge Crystal and a gear selector."],
+["Idle versus active","A fully idle player who claims once a day earns about 60% of what an active player does, enough for the free row and most of the shop. Active play finishes faster and reaches the last exchange items."],
+["After it ends","Leftover currency turns into Legacy Currency at 4 to 1 (my number; your docs only say it's poor). The track goes to the archive, and its cosmetics return in the Legacy Shop."],
+["No pressure","A real end time and no countdown banners, no limited stock, no paid currency refills, as your shop plan says."]];
+$('epCards').innerHTML=EP.map(([h,p])=>`<div class="card"><h3>${E(h)}</h3><p>${E(p)}</p></div>`).join('');
+const BI=[
+["Getting there","A Dungeons button on the top bar, and in the Tower Atlas, opens the Dungeon board from any screen. No walking to an entrance. Pick a dungeon, choose Solo or invite a duo partner, and press Enter. The Start on AUTO setting from fix 23 still works, and your expedition keeps running in the background (fix 1)."],
+["Each dungeon's card","Its name and floor, your PL beside the suggested PL, the 5 goals with a check on each one you've done, and your best rating (Clear, Great or Stellar). Below that, the rewards: the boss chest's rarity odds from fix 28's dungeon table, the Stellar bonus chest, the Forge Crystal chance, the first-clear reward and this week's modifier. Locked dungeons say what opens them, as fix 6 asks."],
+["Reasons to come back","The first Break In each day gives a sure Forge Crystal. Each dungeon has a mastery track: Stellar clears unlock its title, a cosmetic and a better hidden room chance. Daily and weekly pass missions point to it, and the Stellar Hunt weekend doubles its secrets."],
+["Saving time","Once a dungeon is cleared at Stellar, Sweep gives its Clear rewards in one tap and uses no exploring time. Exploring by hand still pays the secrets and the Stellar chest, so playing it stays worth more."],
+["Harder versions","Your docs plan hard dungeon variants after a normal clear. On the board, a Hard switch appears after a Stellar clear, with its own suggested PL and better chest odds."]];
+$('biCards').innerHTML=BI.map(([h,p])=>`<div class="card"><h3>${E(h)}</h3><p>${E(p)}</p></div>`).join('');
+const SAVE=[
+["What to save for a major","Systems that change how you play or what you chase: a new Prestige, classes, mounts, new pet systems, Relics, a new mode. Each major brings one of those, new Floors, a 4-week event and the new season pass."],
+["What never waits","Fixes, quality of life, balance and settings ship in the 2-week updates as soon as they're ready, so players never wait two months for a bug fix."],
+["Tease the next one","The season's last week shows what's coming, and the pass's tier 200 reward can preview the next major's theme."]];
+$('saveCards').innerHTML=SAVE.map(([h,p])=>`<div class="card"><h3>${E(h)}</h3><p>${E(p)}</p></div>`).join('');
+const ROAD=[
+["Launch, Season 1","The climb begins","Prestige I, two classes at once, companions, Break In, the ladder, raids and floor bosses","The pixel pass, the Dungeon board"],
+["Season 2","Wild bond","Mounts with their one innate skill, mount training and stars (MOUNTS.md); your one main mount and three helpers; pet evolution, which changes the form and adds move options, and generation 2 pets with a higher level cap (COMPANIONS.md)","Pet Potential and Temperament, Radiant pets, the Pet Dex"],
+["Season 3","Second Prestige","Prestige II; the first 5 hybrids, such as Samurai, Spellblade, Monk, Paladin and Arcane Archer; Relics with Dark Matter; Companion Ascension and Mythic Moves; Equipment Enhancements","The Ascendant Games open at Floor 40; a Relic dungeon on the Dungeon board"],
+["Season 4","Guild age","Guild level progression, guild boss and shop, and fishing and mining from the professions branch of your master tree","Guild Territory, tied to the Games' guild track, which takes the place of the mode map's Guild War and Arena"],
+["Season 5","Third Prestige","Prestige III evolutions, the other 5 hybrids (Trickster, Druid, Reaper, Sage, Avenger), awakened skills, mount equipment (Saddle, Harness, Emblem), the Sword Saint special class","Hollow Floors depth tiers for the new power range"],
+["Season 6","Mastery","The Summoner special class, the jack-of-all-trades class, cooking and alchemy, housing","Base decorating and visits"],
+["Held back","For later","Ultimates, aerial combat, True and Primordial element variants, reputation and factions, transformations, all marked deferred in your docs",""]];
+$('roadTab').querySelector('tbody').innerHTML=ROAD.map(r=>`<tr>${r.map((c,i)=>`<td>${i===0?'<b>'+E(c)+'</b>':E(c)}</td>`).join('')}</tr>`).join('');
+const PET=[
+["Potential","Each pet rolls a grade from F to S on each of its stats when you get it, using the same F to S grades your classes use for scaling. Each grade step adds 3% to that stat at max level, so S is +15% over F. (Numbers mine.) The grades show on the pet card from the start."],
+["Temperament","Each pet also rolls one of 12 temperaments: most raise one stat by 10% and lower another by 10%, and a few are neutral. It's a small identity choice, like a nature."],
+["Changing them","A Potential Crystal rerolls one stat's grade, and a Temperament Charm picks a new temperament. Both come from pet trips, side roads and the event shops, and Potential carries through evolution."],
+["Radiant pets","About 1 in 500 pets arrives Radiant: an alternate color with a sparkle, and no extra stats. A Huge moment when it happens, since it's pure luck to show off."],
+["Fits what's there","Your docs already roll each pet's element (one of ten, or None) and plan evolutions, generations and Ascension. Potential is one more roll on the same card, not a new system to learn."],
+["Pet Dex","Every species, form and element you've owned is logged. Filling a page gives Style XP and a title, and Radiant forms get their own row."]];
+$('petCards').innerHTML=PET.map(([h,p])=>`<div class="card"><h3>${E(h)}</h3><p>${E(p)}</p></div>`).join('');
+const LAD=[
+["Tiny","#9fb0c8","Coins and XP from kills, damage numbers. A number and a soft tick, no card."],
+["Small","#4f8df5","Ordinary drops and claims. Fix 2's toast at the top, merged within 0.6 s."],
+["Medium","#a66bff","Goals, gear, skills, pets, star-ups and normal level-ups. Fix 2's card with tiles."],
+["Big","#ffb21f","Every 10th level, first clears, Legendary drops, unlocks. Fix 2's dim and light burst."],
+["Huge","#ff6fa5","New: Prestige, Secret items, pass tier 100, class promotion. 3 to 4 seconds, music swell, always skippable."]];
+$('ladder').innerHTML=LAD.map(([a,c,b])=>`<div class="rung" style="--c:${c}"><b>${E(a)}</b><p>${E(b)}</p></div>`).join('');
+const MOM=[
+["Level up","Medium, Big every 10th","The XP bar flashes gold, a column of light rises on the hero, the new level stamps in with a number roll, and the stat gains tick up beside it. Anything new to use shows as a chip.","A rising three-note run into a bright chord, 1.2 s. Every 10th level adds a choir and lasts 2 s."],
+["Several levels at once","Medium","One moment, like Level 21 to 24, never four in a row, as your docs say.","The run steps once per level, up to 4 steps."],
+["Skill slot or skill star up","Small to Medium","The slot icon pulses, and each new star pops in with a sparkle.","A chime per star, each a step higher."],
+["Forge upgrade","Small, Medium every 5th rank","Two small hammer hits and one big one, sparks in the item's rarity color, and the new rank punches in.","Anvil clinks and a ringing final hit. Every 5th rank rings longer."],
+["Gear drop","Tiny to Big by rarity","Epic and better drop with a beam of light in their color, tall enough to see across the arena. Legendary adds a ground ring.","Epic a short bell, Legendary a swell, Secret a low hit and then sparkle, as in fix 2."],
+["Stage clear and stars","Small, Medium for 3★","The result card slides in, and stars stamp one by one 0.25 s apart. Three stars add a gold shine and your personal best change.","A thump per star, each pitched higher, then a chord for 3★."],
+["First clear","Big","A First clear ribbon, a light burst and the bonus tiles fanning out.","A short fanfare."],
+["Boss kill","Big","0.15 s hit-stop, then 0.4 s of slow motion on your screen only, a loot fountain, and the boss name plate cracking.","A heavy impact, a pause of silence, then the loot chimes."],
+["Armor Break","Small","The Armor bar shatters into pieces, and the enemy staggers.","Glass cracking over a low thump."],
+["Perfect timing","Tiny","The skill icon flashes white, a small Perfect pops, and the Focus bar jumps.","A crisp high ting. Good gets a softer tick."],
+["In the Zone","Medium","An aura flares on the hero, and the Focus bar glows for 20 s.","A rising whoosh, and the music adds a drum layer until it ends."],
+["Claim and Claim all","Small to Medium","Fix 2's squash and spring, icons flying to their counters, and one summary card.","Fix 2's tap, rising flight ticks and landing chime."],
+["Daily milestone chest","Medium","The chest shakes twice and bursts open, and the tiles fan out.","Two rattles and a bright pop."],
+["Pass tier up","Small","The pass icon on the top bar fills, bumps and shows the new tier.","A two-note ping."],["Pet or mount star up","Medium","The pet or mount spins on its stand, and the new star stamps in beside the old ones.","A chime per star, and a choir note on the last star."],
+["Pass tier 100, Secret item, Prestige","Huge","The screen dims, the item turns on a stand in its own light, and the name writes in. A raid's Secret set pack opens like a box, every piece fanning out onto the hero. Prestige shows what carries forward.","A full swell with choir and sparkle, about 3 s."],
+["Offline chest and return","Medium","The chest's ring is full, and it opens into a pour of coins with one summary line.","A coin pour that fades out."],
+["Power Level goes up","Small, Big at milestones","Fix 12b's rolling PL plate with a green gain beside it, and a new plate color at each milestone.","A soft rising tone while it rolls, and a short fanfare at a milestone."],["Stellar rating","Big","The five goal checks light up one by one, then a Stellar stamp and the bonus chest.","A tick per goal, then a bright chord."],["Hidden room found","Medium","The wall cracks open with dust, and light spills out.","A low rumble, then a discovery chime."],["Set tier up at the Blacksmith","Medium","The spare copy melts into the piece, and the tier number punches up.","A hiss and a ringing anvil hit."],["Dash dodge","Tiny","A short afterimage behind the hero.","A quick whoosh, with a ting if it dodged a hit."],["Buttons and menus","Tiny","Buttons squash slightly when pressed.","A soft wooden click, a light whoosh for tabs, and a soft low buzz for something unavailable, never a harsh one."]];
+$('momTab').querySelector('tbody').innerHTML=MOM.map(r=>`<tr>${r.map((c,i)=>`<td>${i===0?'<b>'+E(c)+'</b>':E(c)}</td>`).join('')}</tr>`).join('');
+const MIX=[
+["Sound groups and sliders","Music, Combat, Rewards (from fix 2), Interface, World (ambience and weather) and Warnings. Warnings always show by shape too, so they read with sound off, as your docs say."],
+["What plays first","Warnings, then Huge and Big moments, then combat, then Small rewards, then menus. At most 12 sounds at once; anything over is dropped, never queued."],
+["No ear fatigue","Each common sound has 3 to 4 versions and a small random pitch change, and the same sound can't repeat within 50 ms. The more common the moment, the simpler its sound."],
+["Music that follows the fight","Each Floor has a calm farming layer and a combat layer that fades in with enemies, a boss track, a Base theme and a quiet shop theme. Big and Huge moments lower the music by 4 dB, as fix 2 says."],
+["Feel on devices","Short vibration on Big and Huge moments for controllers and phones that support it, and an option to turn it off. Screen shake follows your camera shake setting."],
+["Build notes","One client module, which I'd call FeedbackDirector, takes every grant from RewardFeed and every combat event, picks the size, waits for warnings to clear, and plays through SoundGroups with PlaybackSpeed for pitch. The size and merge rules live in Shared/Presentation so Lune tests cover them. Sounds can come from Roblox's Creator Store or be made, and each stays under 2 s except the Huge swell."]];
+$('mixCards').innerHTML=MIX.map(([h,p])=>`<div class="card"><h3>${E(h)}</h3><p>${E(p)}</p></div>`).join('');
+const AR=[
+["Who can join","Opens at Floor 40, your pick, where most players will be at Prestige 3 or 4 (see Prestige pace). Every match puts everyone on Arena stats: gear, level and Power Level are pressed into one shared range, while your classes, skills, set bonuses and pet still shape how you fight. So a Prestige 3 player who just reached Floor 40 can beat a Prestige 5 veteran by playing better, and anyone can reach the top rewards."],
+["Not idle","AUTO is off inside the Games. You move, aim, dash and cast yourself, with fix 24's aim and dash; phones get aim assist and larger skill buttons. A match takes 3 to 12 minutes. Skipping a week only skips that week's rewards."],
+["Tiers each week","Everyone starts the week in their league: Bronze, Silver, Gold, Platinum or Champion. Wins and placements move you up, and the week's chest follows the highest league you reached, so a few strong matches are worth more than many average ones. Leagues drop one step at the start of each week."],
+["Both tracks at once","Every match counts for both. Your result earns Merit for your side, and if your guild picked you as a representative that week, it scores for your guild too. Each track has its own top rewards, so one player can win the best of both."]];
+$('arCards').innerHTML=AR.map(([h,p])=>`<div class="card"><h3>${E(h)}</h3><p>${E(p)}</p></div>`).join('');
+const ARW=[
+["1","Duel Festa","1 against 1. Matches all week, then the top 16 of each league play a bracket on Saturday, with the semifinals and final on a big screen in the Tower plaza.","An elite spawns mid-arena every 60 s. Killing it heals you and gives a short damage boost."],
+["2","Pair Battle","2 against 2, best of three rounds. Sign up with a friend, or the queue pairs you.","A mini boss in the middle. The pair that kills it gets a shield for the round."],
+["3","Tower Royale","Battle royale for 20 players. A fog closes in toward the Tower's heart, and the last one standing wins; placement and takedowns both score.","Monsters and chests give in-match gear levels 1 to 5 and skill scrolls. At minute 6 a guardian spawns, and its slayer gets a big boost. Empty seats fill with AI copies after 60 s, which count as monsters."],
+["4","Boss Siege","Three teams of 3 race to kill the same boss and can fight each other on the way. The final blow and damage share decide the winner.","The boss is the point: its attacks hit everyone, so timing your attack on a rival team matters."],
+["5","Relic Run","4 against 4. Carry relic shards from monster camps to your altar; carriers move slower.","Monster camps guard the shards and respawn stronger over the match."],
+["6","Royale Trios","Tower Royale in 7 squads of 3.","As in week 3, with a second guardian at minute 9."],
+["7","Banner War","5 teams of 4, one per side, hold 3 points on a large floor. This is where sides meet head on.","Each point is guarded by a floor boss that wakes when a team takes it."],
+["8","Finals","Champion league finals for Duel Festa and Tower Royale, the Guild Crown final, and the side count closes.","Every mode is open, so anyone can still climb a league for the last chest."]];
+$('arTab').querySelector('tbody').innerHTML=ARW.map(r=>`<tr>${r.map((c,i)=>`<td>${i===0?'<b>Week '+E(c)+'</b>':i===1?'<b>'+E(c)+'</b>':E(c)}</td>`).join('')}</tr>`).join('');
+const GLD=[
+["Representatives","Each week a guild's leader or officers pick up to 5 representatives from members at Floor 40 or higher. Only their results score for the guild, so a 10-member guild can compete with a 100-member one. A player can represent one guild a week, and members who aren't picked still play and earn Merit for their side."],
+["Guild score","Each representative's best 5 results of the week count. The weekly total puts the guild in a guild league, Bronze to Champion, and the 8 weeks add up to its season score. The top 8 guilds play the Guild Crown final in week 8."],
+["Guild rewards","The winner gets a Guild Crown banner over its Base, a trophy in its guild hall and a crest frame, plus a small PvE bonus for next season, like +5% Coins. Representatives get a season cape and title. Every member who played a Games match that season gets a guild chest sized by the guild's league."],
+["Keeping it fair","Guild matches are matched by guild league, a guild never meets itself, and a live board in guild chat shows the week's score."]];
+$('gldCards').innerHTML=GLD.map(([h,p])=>`<div class="card"><h3>${E(h)}</h3><p>${E(p)}</p></div>`).join('');
+const SIDES=[
+["Crimson Vanguard","#c8464f","Warpath","Each takedown or elite kill gives +2% damage for 10 s, stacking 3 times at Rank I and 5 times at +3% at Rank V.","+3% to +8% Coins from kills"],
+["Azure Covenant","#4f8df5","Tidecall","Using a skill gives a shield worth 3% of your HP at Rank I, up to 8% at Rank V, once every 8 s.","+3% to +8% pet trip rewards"],
+["Verdant Wardens","#3f9f6f","Rootbind","Your dash leaves a patch that slows enemies 15% for 2 s at Rank I, up to 30% for 3 s at Rank V.","+3% to +8% Base production"],
+["Gilded Order","#d9a521","Fortune","+2% crit chance at Rank I, up to +6% at Rank V, where crits also shave a little off your cooldowns.","+3% to +8% Forge Crystal drop chance"],
+["Umbral Host","#8a5bd6","Nightstep","A dash that dodges a hit makes you untargetable for 0.5 s at Rank I, up to 1 s at Rank V.","+3% to +8% hidden room chance in Break In"]];
+$('sideCards').innerHTML=SIDES.map(([n,c,pn,pd,pve])=>`<div class="card" style="border-top:5px solid ${c}"><h3>${E(n)}</h3><p><b>Passive: ${E(pn)}.</b> ${E(pd)}</p><p><b>Side bonus in PvE:</b> ${E(pve)}, rising with your rank.</p></div>`).join('');
+const BAN=[
+["Pledging","At Floor 40 you pledge to a side for the 8-week season. The pledge screen shows each side's live population and point rate before you pick. You can switch once a season and keep half your Merit."],
+["Side points","Every match awards side points by result, from wins and placements. The side with the most points at the end of week 8 wins the season. In Games matches every passive runs at half strength, so skill still decides."],
+["Stopping a pile-in","Your ideas, as a cap and a scale. A side stops taking new pledges once it holds 24% of pledged players, and reopens when the others catch up. Points per result scale with population, from 1.3 times for the smallest side down to 0.8 for the largest. The side in last place each week gets +20% personal rewards. I kept these off combat stats, so no one loses a fight because of where other people pledged."],
+["Passive ranks","Personal Merit raises your side's passive from Rank I to V at 500, 2,000, 5,000 and 10,000 Merit, and each rank adds a side cosmetic. Merit comes from every Games match, plus a trickle from PvE while pledged, so idle players rank up slowly too."],
+["Side rewards","The winning side gets an animated banner cape, a Victor title and a Crown gear selector. Every pledged player also gets rewards by personal Merit whatever the result, so picking a small side never costs you."]];
+$('banCards').innerHTML=BAN.map(([h,p])=>`<div class="card"><h3>${E(h)}</h3><p>${E(p)}</p></div>`).join('');
+const ARR=[
+["Crown gear","A set you can only get here, one per season, whose set bonus works in PvE too. Pieces come from the Arena Shop for Arena Marks, the Games' own currency, and from weekly league chests. It sits beside raid Secret sets, not above them: as strong, but built around dashes and takedowns."],
+["Advancements","Arena Rank builds across seasons and opens a Crest advancement for every class: a new talent row with 3 choices, one node per rank from 1 to 5. It works everywhere."],
+["Skills","Each season adds 2 Challenger skills to the Arena Shop, such as a dash strike or a counter stance. Once learned, they work in PvE as well."],
+["Cosmetics","League frames each week, event titles for the top 100, Champion auras, side capes, guild crests and a crown emote for Tower Royale winners."],
+["Weekly chests","Bronze: Arena Marks and materials. Silver adds a Forge Crystal. Gold adds a Crown gear chance and 2 Orbs. Platinum: 4 Orbs and a Mythic Forge Crystal shard. Champion: 6 Orbs, a Crown gear selector and the week's Champion title. That's at most 48 Orbs a season. (All mine.)"]];
+$('arRew').innerHTML=ARR.map(([h,p])=>`<div class="card"><h3>${E(h)}</h3><p>${E(p)}</p></div>`).join('');
+const SIX=[
+["Month 1","Launch and Season 1's pass, the pixel theme","4-week launch event: Invasion and an event dungeon, with weekend boosts","Not yet","Fixes and balance from launch data; guilds switch on in week 3"],
+["Month 2","Season 1, second half","2-week Boss Rush, then a 2-week Stellar Hunt or collab","Not yet","New Floors; Hollow Floors opens; trading at Prestige 1"],
+["Month 3","Season 2, Wild bond: mounts, pet evolution, generation 2 pets, Pet Potential and the Pet Dex","4-week Wild Hunt: an event dungeon with a mount and a Radiant pet chance as prizes","Not yet","New Floors"],
+["Month 4","Season 2, second half","2-week Raid weekend event, then a 2-week Depth Race","Preview: the five sides are revealed and early pledges earn a starter cosmetic; a Duel practice room tests Arena stats","The Tower reaches Floor 40"],
+["Month 5","Season 3, Second Prestige: Prestige II, the first 5 hybrids, Relics","4-week Relic Rush on the Dungeon board, kept light so the Games get attention","The Ascendant Games open. Weeks 1 to 4: Duel Festa, Pair Battle, Tower Royale, Boss Siege. Both tracks score from the first day","Arena stats balance patch after week 2"],
+["Month 6","Season 3, second half","Two 2-week events, one a Floor Boss Rally","Weeks 5 to 8: Relic Run, Royale Trios, Banner War, Finals. The first side and the first Guild Crown are decided","Season 4's Guild age teased"]];
+$('sixTab').querySelector('tbody').innerHTML=SIX.map(r=>`<tr>${r.map((c,i)=>`<td>${i===0?'<b>'+E(c)+'</b>':E(c)}</td>`).join('')}</tr>`).join('');
+const DEC=[
+["Settled: VIP+ price","About 1,999 Robux, your pick on January 1, up from the draft's 799, since VIP+ is paid once and opens every season's Elite row for life."],
+["Settled: VIP+ owners still buy Premium","Your answer on January 1: Premium is its own purchase, and the Elite pass is a benefit of VIP+. So VIP+ owners buy Premium for 100 Orbs each season like everyone else."],
+["Settled: VIP+ is a one-time pass","Your answer on January 1. One purchase opens the Elite row in every season from then on, and Tower Patron stays a separate monthly plan."],
+["Settled: VIP+ Elite","Part of VIP+, your answer on December 31, and the row's rewards are listed to show why VIP+ costs more."],
+["Settled: pass Orbs","A Premium owner earns 200 Orbs in all: 100 from Free and 100 from Premium. VIP+ Elite adds none."],
+["Settled: Starter Pack timing","After the first dungeon clear or the first failed floor boss, whichever comes first. On a fail, the offer waits until they're back at the Base, so it never sits on the fail screen."],
+["Settled: offline earnings","Your level 1 claim stays. Fixes 1 and 27 on the playtest fixes page say Base production only, so those two lines change when this goes to your main channel."],
+["Settled: Games at Floor 40","Your pick, with Prestige 3 to 4 expected by then and each Prestige taking longer than the last. The Prestige pace section shows how."],
+["Settled: the tournament's shape","Your words on December 31: a PvPvE mode that isn't idle, around Floor 40 or 50, weekly events with tiers, a battle royale, exclusive gear, advancements, cosmetics and skills, and both tracks at once, your guilds and five game sides, with top rewards possible in both."],
+["Settled: raid size","Four, in your own words on December 31: raids are the four-player party mode. The 8-player fights are fix 32's bosses on every 10th floor."],
+["Settled: one shared boss","The hourly World Boss stays, and the 2-hour server boss was dropped on the playtest fixes page."],
+["Settled: the pass's price and Secret rewards","Your picks on December 31: Premium at 100 Orbs, the Secret class on Free, the pet on Premium, and the set at tier 25 and a new mount at tier 50 on VIP+ Elite, with the pet and mount maxed by tier 100, and tiers up to 200."],
+["Settled: lengths and goals","Your words on December 31: a pass of about 2 months, events of 2 or 4 weeks, tier 50 for most players, 100 for active players and 200 for the dedicated, and missions with bonus tiers for a full set. Later that day: weeklies worth 2.5 tiers and monthlies worth 5, with full-set rewards."]];
+$('decSteps').innerHTML=DEC.map(([a,b])=>`<li><b>${E(a)}</b><span>${E(b)}</span></li>`).join('');
+// pass calc
+const out=()=>{const row=+$('cRow').value,d=+$('cDays').value,dd=+$('cDaily').value,wd=+$('cWeek').value,m=+$('cMin').value;
+const RD=[3,4,5][row],RW=[3,4,5][row],RM=[2,3,4][row];const done=Math.min(dd,RD),wdn=Math.min(wd,RW),md=Math.round(wdn/RW*RM);
+$('oDays').textContent=d;$('oDaily').textContent=done+' of '+RD;$('oWeek').textContent=wdn+' of '+RW;$('oMin').textContent=m;
+let t=0;const hit={};const add=g=>{if(t<100){const a=Math.min(g,100-t);t+=a;g-=a}if(g>0)t+=g/2};
+for(let i=1;i<=56;i++){const dow=(i-1)%7;if(dow<d)add(done/3+(done===RD?1:0)+m*5/1000);if(dow===6)add(wdn*2.5+(wdn===RW?2.5:0));if(i===28||i===56)add(md*5+(md===RM?5:0));t=Math.min(t,200);[50,100,200].forEach(g=>{if(!hit[g]&&t>=g)hit[g]=i})}
+$('rLvl').textContent='Tier '+Math.floor(t);
+const f=g=>hit[g]?`tier ${g} on day ${hit[g]}`:null;const got=[50,100,200].map(f).filter(Boolean);
+$('rDay').textContent=got.length?'Reaches '+got.join(', ')+'.':'Doesn\u2019t reach tier 50 this season. The archive lets them finish later.';
+$('rNote').textContent='Missions give most of the tiers, and play time adds a little. Past tier 100, each tier costs twice as much.'};
+['cRow','cDays','cDaily','cWeek','cMin'].forEach(i=>$(i).addEventListener('input',out));out();
+// audio sketches
+let ac=null;const A=()=>{if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ac=new C()}if(ac.state==='suspended')ac.resume();return ac};
+const tone=(f,t,d,type='sine',g=.18,att=.005)=>{const c=A();if(!c)return;const o=c.createOscillator(),v=c.createGain(),s=c.currentTime+t;o.type=type;o.frequency.setValueAtTime(f,s);v.gain.setValueAtTime(0,s);v.gain.linearRampToValueAtTime(g,s+att);v.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(v).connect(c.destination);o.start(s);o.stop(s+d+.05)};
+const noise=(t,d,from,to,g=.15)=>{const c=A();if(!c)return;const n=c.sampleRate*d,b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=Math.random()*2-1;const s=c.createBufferSource(),f=c.createBiquadFilter(),v=c.createGain(),st=c.currentTime+t;s.buffer=b;f.type='bandpass';f.Q.value=2;f.frequency.setValueAtTime(from,st);f.frequency.exponentialRampToValueAtTime(to,st+d);v.gain.setValueAtTime(g,st);v.gain.exponentialRampToValueAtTime(.0001,st+d);s.connect(f).connect(v).connect(c.destination);s.start(st)};
+const N=n=>440*2**((n-69)/12);
+const SND={
+"Button tap":()=>{tone(1200,0,.05,'triangle',.12);noise(0,.03,3000,2000,.06)},
+"Claim flight":()=>{for(let i=0;i<8;i++)tone(N(76+i),i*.055,.09,'triangle',.12);tone(N(88),.5,.5,'sine',.16);tone(N(95),.5,.6,'sine',.08)},
+"Rare drop":()=>{tone(N(81),0,.5);tone(N(86),.14,.7)},
+"Epic drop":()=>{tone(N(81),0,.5);tone(N(85),.12,.5);tone(N(88),.24,.9)},
+"Legendary drop":()=>{[72,76,79,84,88].forEach((n,i)=>tone(N(n),i*.06,1.6,'sine',.09,.35));tone(N(96),.5,1,'sine',.05)},
+"Secret item":()=>{tone(55,0,.7,'sine',.35,.01);noise(0,.25,400,100,.2);[96,100,103,108].forEach((n,i)=>tone(N(n),.55+i*.09,.6,'sine',.07))},
+"Level up":()=>{[72,76,79].forEach((n,i)=>tone(N(n),i*.11,.3,'square',.06));[84,88,91].forEach(n=>tone(N(n),.36,1.1,'sawtooth',.04,.02));tone(N(96),.36,1.1,'sine',.08)},
+"Stars 3":()=>{[0,1,2].forEach(i=>{tone(90,i*.25,.15,'sine',.3,.002);tone(N(79+i*4),i*.25,.4,'triangle',.1)});[84,88,91].forEach(n=>tone(N(n),.8,1,'sine',.07,.02))},
+"Perfect":()=>{tone(N(100),0,.25,'sine',.14);tone(N(107),0,.18,'sine',.05)},
+"In the Zone":()=>{noise(0,.7,300,4000,.18);tone(60,.7,.25,'sine',.4,.002);tone(N(84),.72,.6,'triangle',.06)},
+"Armor Break":()=>{noise(0,.35,6000,1500,.25);tone(70,0,.4,'sine',.35,.002)},
+"Forge hits":()=>{[0,.22].forEach(t=>{tone(N(91),t,.25,'square',.05);noise(t,.06,5000,3000,.1)});tone(N(96),.5,1.1,'triangle',.12);tone(N(103),.5,.9,'sine',.05);noise(.5,.08,5000,3000,.15)},
+"Coin pour":()=>{for(let i=0;i<18;i++)tone(N(95+Math.round(Math.random()*8)),i*.045+Math.random()*.02,.12,'triangle',.06)}};
+$('sndBtns').innerHTML=Object.keys(SND).map(k=>`<button type="button" data-k="${E(k)}">${E(k)}</button>`).join('');
+$('sndBtns').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;try{if(!A()){$('sndNote').textContent='This browser can\u2019t play the sketches.';return}SND[b.dataset.k]();$('sndNote').textContent=''}catch(_){$('sndNote').textContent='Sound was blocked here. Try turning up your volume or opening the page in a browser.'}});
+// hero pass track
+const R=[['Coins','#6b5a7a'],['Rare','var(--rare)'],['Epic','var(--epic)'],['Legendary','var(--leg)'],['Secret','var(--sec)']];
+const rowsDef={rowF:[0,0,1,0,1,0,0,1,0,2],rowP:[1,1,2,1,3,1,1,2,1,3],rowE:[2,1,2,1,3,2,1,2,2,4]};
+for(const [id,L] of Object.entries(rowsDef)){$(id).innerHTML=L.map((r,i)=>`<button type="button" class="tile${i<6?' got':''}${(i+1)%5===0?' big':''}" style="--c:${R[r][1]}" data-r="${r}" aria-label="Tier ${i+1}, ${R[r][0]} reward">${i+1}</button>`).join('')}
+const tileSnd=['Button tap','Rare drop','Epic drop','Legendary drop','Secret item'];
+document.querySelector('.pass').addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b)return;try{const r=+b.dataset.r;if(r===0)SND['Coin pour']();else SND[tileSnd[r]]();b.classList.add('got')}catch(_){}});
+// copy
+const txt=()=>{const L=[];const h=s=>L.push('\n## '+s);
+L.push('# TOAT launch and live plan (updated Jan 1 2027)\nNumbers marked mine are starting guesses.');
+h('Where it stands');STAND.forEach(([t,g,p])=>L.push(`- ${t} [${TG[g][1]}]: ${p}`));
+h('Before release');LAUNCH.forEach(([a,x])=>{L.push(a+':');x.forEach(i=>L.push('  - '+i))});
+h('Active play: Focus');L.push(document.querySelector('#active .lead').textContent.trim());document.querySelectorAll('#active .card').forEach(c=>L.push((c.innerText||c.textContent).trim().replace(/\n+/g,'\n  ')));ZONE.forEach(([,a,b])=>L.push(`- Party PL vs suggested ${a}: ${b}`));
+h('Tutorial');TUT.forEach(([a,t,b])=>L.push(`- ${a} (${t}): ${b}`));h('First session');SESS.forEach(([a,b])=>L.push(`- ${a}: ${b}`));
+h('14-day guide');GUIDE.forEach(r=>L.push(`- Day ${r[0]}: ${r[1]}. Teaches ${r[2]}. Reward: ${r[3]}`));
+h('Prestige pace');L.push(document.querySelector('#prestige .lead').textContent.trim());PRES.forEach(r=>L.push(`- Prestige ${r[0]}: cap ${r[1]}, XP per level ${r[2]}, takes ${r[3]}, reached ${r[4]}, Floors ${r[5]}`));PRC.forEach(([a,b])=>L.push(`- ${a}: ${b}`));
+h('Season pass');PASS.forEach(([a,b])=>L.push(`- ${a}: ${b}`));L.push('Pass missions (Free / Premium adds / Elite adds / full set):');XP.forEach(r=>L.push(`  - ${r[0]}: ${r[1]} / ${r[2]} / ${r[3]} / ${r[4]}`));L.push('Rows (Free / Premium / Elite):');ROWS.forEach(r=>L.push(`  - Lv ${r[0]}: ${r[1]} / ${r[2]} / ${r[3]}`));
+h('Event calendar (8-week season)');CAL.forEach(([w,x])=>L.push(`- ${w}: ${x.map(y=>y[0]).join('; ')}`));L.push('Event types:');EV.forEach(([a,m,b])=>L.push(`  - ${a} (built on ${m}): ${b}`));L.push('Event pass:');EP.forEach(([a,b])=>L.push(`  - ${a}: ${b}`));
+h('The Ascendant Games (PvPvE tournament)');L.push(document.querySelector('#arena .lead').textContent.trim());AR.forEach(([a,b])=>L.push(`- ${a}: ${b}`));L.push('Weekly events:');ARW.forEach(r=>L.push(`  - Week ${r[0]}, ${r[1]}: ${r[2]} PvE: ${r[3]}`));L.push('Guild track:');GLD.forEach(([a,b])=>L.push(`  - ${a}: ${b}`));L.push('Five sides:');SIDES.forEach(r=>L.push(`  - ${r[0]}: passive ${r[2]}, ${r[3]} PvE bonus: ${r[4]}`));BAN.forEach(([a,b])=>L.push(`  - ${a}: ${b}`));L.push('Rewards:');ARR.forEach(([a,b])=>L.push(`  - ${a}: ${b}`));
+h('Break In from a menu');BI.forEach(([a,b])=>L.push(`- ${a}: ${b}`));h('Major updates every 2 months');SAVE.forEach(([a,b])=>L.push(`- ${a}: ${b}`));ROAD.forEach(r=>L.push(`- ${r[0]} (${r[1]}): from your repo: ${r[2]}${r[3]?'. New: '+r[3]:''}`));h('Six months of content');SIX.forEach(r=>L.push(`- ${r[0]}: ${r[1]}. Events: ${r[2]}. Tournament: ${r[3]}. Small updates: ${r[4]}`));L.push('Pet Potential:');PET.forEach(([a,b])=>L.push(`  - ${a}: ${b}`));h('Sounds and feedback');LAD.forEach(([a,,b])=>L.push(`- Size ${a}: ${b}`));MOM.forEach(r=>L.push(`- ${r[0]} [${r[1]}]: See: ${r[2]} Hear: ${r[3]}`));MIX.forEach(([a,b])=>L.push(`- ${a}: ${b}`));
+h('Calls for Roddy');DEC.forEach(([a,b])=>L.push(`- ${a}: ${b}`));return L.join('\n')};
+$('copyAll').addEventListener('click',async()=>{const t=txt();try{await navigator.clipboard.writeText(t);$('copyNote').textContent='Copied. Paste it into your build session.'}catch(_){$('copyNote').textContent='Select the text below and copy it.';let a=document.querySelector('textarea.copy');if(!a){a=document.createElement('textarea');a.className='copy';a.id='copyBox';$('copyNote').after(a)}a.value=t;a.select()}});
+}</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>

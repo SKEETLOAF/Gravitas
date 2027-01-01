@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idle RPG playbook</title>
+<meta name="claude:search" content="A research playbook ranking 20 successful idle and incremental RPGs on Roblox, mobile and PC, with a review of one game's onboarding and unlock ladder. Readers sort and filter a scored comparison table, open each game's dossier with sources, and read cross-game patterns, pitfalls, onboarding and feature-unlock patterns, ethical retention notes and prioritized recommendations for a Roblox idle RPG. Bright violet game-UI look with an illustrated idle game HUD.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#110d20);--ink:light-dark(#17122b,#efeaff);--mut:light-dark(#5b5470,#b3abcc);
+--vi:#4b2bd6;--vi2:light-dark(#efeaff,#1d1638);--gold:#ffc531;--line:light-dark(#e4def5,#2c2450);
+--rb:#e5483b;--mo:#2b7de9;--pc:#0e9f8e;--card:light-dark(#f7f4ff,#191331)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,"Nunito Sans",system-ui,sans-serif;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,52px);font-weight:700}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:600}
+h3{font-size:20px;font-weight:600;line-height:1.2}
+a{color:inherit;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px}
+p{margin:0 0 .8em;max-width:70ch}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--vi);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p{color:#e6e0ff;font-size:18px}
+.kpis{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:22px}
+.kpis div{font-family:Fredoka,sans-serif;font-size:34px;font-weight:600;line-height:1}
+.kpis span{display:block;font:600 14px "Nunito Sans",sans-serif;color:#d9d1ff;margin-top:4px}
+.hero svg{width:100%;height:auto;display:block}
+nav.scroll{display:flex;gap:8px;padding:10px max(5vw,16px);background:var(--vi2);border-bottom:1px solid var(--line);white-space:nowrap}
+nav a{padding:8px 12px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--bg)}
+.scroll{overflow-x:auto}
+.finds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.find{background:var(--card);border-radius:18px;padding:20px 22px}
+.find b.n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#17122b;font-family:Fredoka;font-size:18px;margin-bottom:8px}
+.find p{font-size:16px;margin:0}
+.src{font-size:14px;color:var(--mut);margin-top:8px}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+button,select,input{font:inherit;font-size:16px;color:inherit}
+.seg button,.btn{min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--vi);border-color:var(--vi);color:#fff}
+input[type=search]{min-height:44px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);width:min(100%,260px)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-weight:800;font-size:13.5px;color:var(--mut);white-space:nowrap}
+th button{all:unset;cursor:pointer;display:inline-flex;gap:4px;align-items:center;min-height:32px}
+th button:focus-visible{outline:3px solid var(--gold)}
+tbody tr.row{cursor:pointer}
+tbody tr.row:hover{background:var(--vi2)}
+td.num{text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:13px;font-weight:800;color:#fff;white-space:nowrap}
+.bar{height:10px;border-radius:6px;background:var(--line);min-width:70px;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:6px;background:var(--vi)}
+.s1{color:#c93a2e}.s5{color:#0e8a5f}
+:root[data-theme=dark] .s1{color:#ff8b80}:root[data-theme=dark] .s5{color:#4fe0a8}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .s1{color:#ff8b80}:root:not([data-theme=light]) .s5{color:#4fe0a8}}
+td.name{font-weight:800;min-width:150px}
+td.stat{font-size:14px;color:var(--mut);min-width:180px}
+tr.det td{background:var(--card);padding:18px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px 26px}
+.dgrid h4{margin:0 0 4px;font-size:15px}
+.dgrid p,.dgrid li{font-size:15px}
+.dgrid ul{margin:0;padding-left:18px}
+details summary{cursor:pointer;font-weight:800;min-height:32px}
+.srcs li{font-size:14px;margin-bottom:4px;overflow-wrap:anywhere}
+.chart{display:grid;gap:10px}
+.crow{display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr);gap:12px;align-items:center}
+.crow .lbl{font-weight:800;font-size:15px}
+.crow .lbl small{display:block;font-weight:600;color:var(--mut);font-size:13px;line-height:1.3}
+.bars{display:grid;gap:4px}
+.bars div{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700}
+.bars div i{display:block;height:14px;border-radius:7px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;font-weight:700;margin-bottom:10px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;background:var(--c);margin-right:6px;vertical-align:-1px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:28px 48px}
+.pat{border-top:2px solid var(--line);padding-top:14px}
+.pat p{font-size:16px}
+.alt{background:var(--vi2)}
+.ethic{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:16px;overflow:hidden;border:2px solid var(--line)}
+.ethic div{padding:12px 16px;border-bottom:1px solid var(--line);font-size:15.5px}
+.ethic .h{font-family:Fredoka;font-size:18px;font-weight:600;color:#fff}
+.ethic .ok{background:#0e8a5f}.ethic .bad{background:#c93a2e}
+.ethic div:nth-child(odd){border-right:1px solid var(--line)}
+.recs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:20px}
+.recs section{background:var(--bg);border-radius:18px;padding:20px 22px;border:2px solid var(--line)}
+.recs h3 span{display:inline-block;background:var(--gold);color:#17122b;border-radius:8px;padding:2px 8px;font-size:15px;margin-right:6px}
+.recs ol{padding-left:20px;margin:0}
+.recs li{margin-bottom:10px;font-size:15.5px}
+.note{font-size:14px;color:var(--mut)}
+footer{font-size:14px;color:var(--mut)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.ethic{grid-template-columns:minmax(0,1fr)}.ethic div:nth-child(odd){border-right:0}}
+@media(max-width:600px){table{font-size:13px}.scroll .name{position:sticky;inset-inline-start:0;width:36vw;background:var(--bg);z-index:1}}
+@media(prefers-reduced-motion:no-preference){.hero .pop{animation:pop 2.4s ease-in-out infinite}.hero .pop2{animation:pop 2.4s ease-in-out 1.2s infinite}@keyframes pop{0%,100%{transform:translateY(0);opacity:1}50%{transform:translateY(-8px);opacity:.75}}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-weight:700}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band hero">
+ <div class="wrap">
+  <div>
+   <h1>Idle RPGs that last start simple, layer skills in, make status visible, and stay fair</h1>
+<p class="toat-note" style="margin:10px 0 14px;padding:10px 14px;border:1px solid currentColor;border-radius:8px;font-size:15px;line-height:1.5"><b>Suggestions only.</b> Everything here is a suggestion. Take what works and is healthy for the game while keeping TOAT successful, profitable and enjoyable, and follow your creative vision.</p>
+   <p>A ranked study of 20 successful idle and incremental RPGs on Roblox, mobile and PC: their loops, UI, look, expression and retention, with what to take for a Roblox idle RPG.</p>
+   <div class="kpis">
+    <div>20<span>games scored</span></div>
+    <div>3<span>platforms</span></div>
+    <div>50<span>design findings</span></div>
+    <div>189<span>sources linked</span></div>
+   </div>
+  </div>
+  <svg viewBox="0 0 520 380" role="img" aria-label="Illustration of an idle RPG screen: a blocky hero auto-attacking a slime, gold and gem counters, an offline chest filling toward its cap, a legendary drop card and a rebirth button">
+   <rect x="10" y="10" width="500" height="360" rx="34" fill="#2a1785"/>
+   <rect x="24" y="24" width="472" height="332" rx="24" fill="#8fd3ff"/>
+   <ellipse cx="400" cy="120" rx="70" ry="22" fill="#c9ecff"/>
+   <ellipse cx="140" cy="96" rx="54" ry="16" fill="#c9ecff"/>
+   <path d="M24 250 Q140 205 260 240 T496 228 V356 H24Z" fill="#6cc46e"/>
+   <path d="M24 280 Q180 250 300 276 T496 270 V356 H24Z" fill="#4aa456"/>
+   <rect x="24" y="300" width="472" height="56" rx="0" fill="#3b8a47"/>
+   <rect x="24" y="330" width="472" height="26" fill="#336f3d"/>
+   <!-- top bar -->
+   <rect x="40" y="38" width="150" height="34" rx="17" fill="#17122b" opacity=".85"/>
+   <circle cx="58" cy="55" r="11" fill="#ffc531"/><circle cx="58" cy="55" r="6" fill="#e8a400"/>
+   <text x="76" y="62" font-family="Fredoka,sans-serif" font-weight="700" font-size="20" fill="#fff">12.4M</text>
+   <rect x="200" y="38" width="110" height="34" rx="17" fill="#17122b" opacity=".85"/>
+   <path d="M218 44 l10 11 -10 11 -10 -11z" fill="#4fd6ff"/>
+   <text x="236" y="62" font-family="Fredoka,sans-serif" font-weight="700" font-size="20" fill="#fff">320</text>
+   <!-- hero -->
+   <ellipse cx="170" cy="292" rx="48" ry="9" fill="#2c6a35" opacity=".6"/>
+   <rect x="148" y="236" width="18" height="52" rx="5" fill="#3a3f9e"/><rect x="172" y="236" width="18" height="52" rx="5" fill="#2f337f"/>
+   <rect x="140" y="182" width="58" height="60" rx="10" fill="#e5483b"/>
+   <rect x="140" y="182" width="58" height="16" rx="8" fill="#ff6b5d"/>
+   <rect x="148" y="138" width="44" height="44" rx="10" fill="#ffd2a6"/>
+   <rect x="148" y="134" width="44" height="14" rx="6" fill="#5a2d14"/>
+   <circle cx="162" cy="160" r="4" fill="#17122b"/><circle cx="180" cy="160" r="4" fill="#17122b"/>
+   <rect x="196" y="190" width="16" height="40" rx="6" fill="#e5483b" transform="rotate(-50 204 200)"/>
+   <rect x="214" y="132" width="10" height="74" rx="4" fill="#eaf1ff" transform="rotate(40 219 190)"/>
+   <rect x="204" y="190" width="30" height="8" rx="3" fill="#ffc531" transform="rotate(40 219 194)"/>
+   <!-- aura -->
+   <ellipse cx="170" cy="292" rx="62" ry="14" fill="none" stroke="#ffc531" stroke-width="3" stroke-dasharray="8 7"/>
+   <!-- slime -->
+   <ellipse cx="320" cy="292" rx="50" ry="9" fill="#2c6a35" opacity=".6"/>
+   <path d="M276 290 Q276 226 320 222 Q364 226 364 290Z" fill="#a46bff"/>
+   <path d="M286 246 Q300 230 318 230" stroke="#d7c0ff" stroke-width="7" fill="none" stroke-linecap="round"/>
+   <circle cx="306" cy="262" r="6" fill="#17122b"/><circle cx="334" cy="262" r="6" fill="#17122b"/>
+   <rect x="282" y="206" width="76" height="9" rx="4" fill="#17122b" opacity=".5"/><rect x="282" y="206" width="30" height="9" rx="4" fill="#ff5a4f"/>
+   <g class="pop"><text x="300" y="196" font-family="Fredoka,sans-serif" font-weight="700" font-size="26" fill="#fff" stroke="#17122b" stroke-width="5" paint-order="stroke">+1.2K</text></g>
+   <g class="pop2"><text x="236" y="170" font-family="Fredoka,sans-serif" font-weight="700" font-size="20" fill="#ffc531" stroke="#17122b" stroke-width="4" paint-order="stroke">CRIT</text></g>
+   <!-- chest -->
+   <g transform="translate(400 160)">
+    <circle cx="40" cy="40" r="40" fill="#17122b" opacity=".85"/>
+    <circle cx="40" cy="40" r="33" fill="none" stroke="#3a2f66" stroke-width="7"/>
+    <circle cx="40" cy="40" r="33" fill="none" stroke="#ffc531" stroke-width="7" stroke-dasharray="142 207" transform="rotate(-90 40 40)" stroke-linecap="round"/>
+    <rect x="22" y="34" width="36" height="22" rx="4" fill="#b3642a"/><path d="M22 36 Q40 18 58 36Z" fill="#d07a33"/>
+    <rect x="37" y="36" width="6" height="9" rx="2" fill="#ffc531"/>
+    <text x="40" y="100" text-anchor="middle" font-family="Nunito Sans,sans-serif" font-weight="800" font-size="14" fill="#17122b">8h of 12h</text>
+   </g>
+   <!-- drop card -->
+   <g transform="translate(40 84)">
+    <rect width="168" height="40" rx="12" fill="#17122b" opacity=".85"/>
+    <rect x="6" y="6" width="28" height="28" rx="8" fill="#ffc531"/>
+    <path d="M20 11 l4 8 8 1 -6 5 2 8 -8 -4 -8 4 2 -8 -6 -5 8 -1z" fill="#fff"/>
+    <text x="42" y="19" font-family="Nunito Sans,sans-serif" font-weight="800" font-size="12" fill="#ffc531">Legendary drop</text>
+    <text x="42" y="33" font-family="Nunito Sans,sans-serif" font-weight="700" font-size="12" fill="#fff">1 in 5,000</text>
+   </g>
+   <!-- rebirth button -->
+   <rect x="170" y="314" width="180" height="40" rx="20" fill="#ffc531"/>
+   <rect x="170" y="314" width="180" height="20" rx="10" fill="#ffd866"/>
+   <text x="260" y="341" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="20" fill="#17122b">Rebirth ×2.5</text>
+  </svg>
+ </div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+ <a href="#findings">Top findings</a><a href="#ranking">Ranking</a><a href="#charts">Charts</a><a href="#patterns">Patterns</a><a href="#pitfalls">Pitfalls</a><a href="#onboarding">Onboarding</a><a href="#ethics">Ethical retention</a><a href="#roblox">Roblox rules</a><a href="#recs">Recommendations</a><a href="#method">Method</a>
+</nav>
+
+<section class="band" id="findings">
+ <div class="wrap">
+  <h2>Five things the hits have in common</h2>
+  <div class="finds">
+   <div class="find"><b class="n">1</b><h3>Start with one simple action, then layer skills on top</h3><p>The hits have skills too, but a new player begins with one obvious action. Tap Titans 2 starts with tapping before skills arrive; AFK Journey fights on its own and you only time each hero's ultimate; Capybara Go! is a "Next Day" button plus a 1-of-3 skill pick; Grow Castle's heroes attack on their own and you tap one to fire its skill. Legend of Mushroom unlocks 11 systems over the first 14 days. Roblox's own guidance says long tutorials make players leave.</p><p class="src"><a href="https://deconstructoroffun.com/blog/2024/4/15/the-magic-of-legend-of-mushroom">Deconstructor of Fun</a> · <a href="https://create.roblox.com/docs/production/game-design/design-for-roblox">Roblox design docs</a></p></div>
+   <div class="find"><b class="n">2</b><h3>Offline rewards are a visible object with a cap</h3><p>AFK Arena's chest stops filling at 12 hours for new players, AFK Journey's at 16, Pet Simulator 99's Daycare runs 6 hours, Grow a Garden's crops keep growing. Roblox recommendations count return days (day 1, days 2 to 7, days 8 to 28) and cap playtime credit at 60 minutes a day, so daily check-ins beat marathon AFK sessions.</p><p class="src"><a href="https://create.roblox.com/docs/discovery">Roblox discovery docs</a> · game dossiers below</p></div>
+   <div class="find"><b class="n">3</b><h3>Rebirths that unlock something beat flat multipliers</h3><p>Every Pet Simulator 99 rebirth gives +75% pet strength and opens a new system. Steal a Brainrot's rebirths ask for specific rare units and add slots and floors. Tap Titans 2 turns a reset into artifacts you choose.</p><p class="src"><a href="https://gamedeveloper.com/design/the-math-of-idle-games-part-iii">The Math of Idle Games, part III</a> · dossiers below</p></div>
+   <div class="find"><b class="n">4</b><h3>Expression is status people can see in a shared space</h3><p>Sol's RNG auras, Grow a Garden plots, Steal a Brainrot bases and Bee Swarm's Hive Hub turn collections into a public trophy shelf. This is where Roblox beats mobile idlers: the 3D social space is free "social surface area".</p><p class="src"><a href="https://ericguan.substack.com/p/status-signals-and-social-surface">Eric Guan on status signals</a></p></div>
+   <div class="find"><b class="n">5</b><h3>The greediest games peak highest, the fairest ones last</h3><p>In these scores, monetization fairness tracks against commercial success (correlation −0.64) but slightly with longevity (+0.27). Pet Simulator 99 and Raid make huge money and draw the loudest pay-to-win complaints; Bee Swarm, Melvor and Grow Castle are praised for restraint and have run 7 to 10 years.</p><p class="src">Scores are judgements from the sourced dossiers; see <a href="#method">method</a>.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="ranking">
+ <div class="wrap">
+  <h2>The ranking</h2>
+  <p>Each game is scored 1 to 5 on seven things and combined into a score out of 100. Switch the weighting, filter by platform, sort any column, and tap a row for the full dossier and its sources.</p>
+  <div class="ctrl">
+   <div class="seg" role="group" aria-label="Weighting">
+    <button id="w-bal" aria-pressed="true" data-w="bal">Balanced</button>
+    <button id="w-com" aria-pressed="false" data-w="com">Commercial</button>
+    <button id="w-ply" aria-pressed="false" data-w="ply">Player-friendly</button>
+   </div>
+   <div class="seg" role="group" aria-label="Platform">
+    <button id="p-all" aria-pressed="true" data-p="all">All</button>
+    <button id="p-rb" aria-pressed="false" data-p="Roblox">Roblox</button>
+    <button id="p-mo" aria-pressed="false" data-p="Mobile">Mobile</button>
+    <button id="p-pc" aria-pressed="false" data-p="PC / web">PC / web</button>
+   </div>
+   <label for="q" class="note">Search</label><input type="search" id="q" placeholder="Game or developer">
+  </div>
+  <p class="note" id="wnote"></p>
+  <div class="scroll">
+   <table id="tbl">
+    <thead><tr>
+     <th><button data-k="rank">#</button></th><th><button data-k="name">Game</button></th><th><button data-k="group">Platform</button></th><th><button data-k="comp">Score</button></th>
+     <th><button data-k="success">Success</button></th><th><button data-k="longevity">Longevity</button></th><th><button data-k="ui_clarity">UI</button></th><th><button data-k="visual_appeal">Visuals</button></th><th><button data-k="expression">Expression</button></th><th><button data-k="retention_design">Retention</button></th><th><button data-k="monetization_fairness">Fairness</button></th><th>Headline number</th>
+    </tr></thead>
+    <tbody id="tb"><tr><td colspan="12">Loading the 20 dossiers…</td></tr></tbody>
+   </table>
+  </div>
+  <p class="note">Figures are dated in each dossier. Roblox live player counts were read on Dec 25 to 26, 2026, during holiday events.</p>
+ </div>
+</section>
+
+<section class="band" id="charts">
+ <div class="wrap two">
+  <div>
+   <h2>Fairer games score lower on money, higher on staying power</h2>
+   <p class="note">Average success and longevity scores, grouped by each game's monetization fairness score.</p>
+   <div class="legend"><span style="--c:var(--vi)">Success</span><span style="--c:var(--gold)">Longevity</span></div>
+   <div class="chart" id="c1"></div>
+  </div>
+  <div>
+   <h2>Roblox hits lag on longevity and fairness</h2>
+   <p class="note">Average score per dimension by platform (Roblox 6 games, mobile 8, PC / web 6).</p>
+   <div class="legend"><span style="--c:var(--rb)">Roblox</span><span style="--c:var(--mo)">Mobile</span><span style="--c:var(--pc)">PC / web</span></div>
+   <div class="chart" id="c2"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="patterns">
+ <div class="wrap">
+  <h2>Patterns that work across platforms</h2>
+  <div class="two">
+   <div class="pat"><h3>A simple first action, skills added in layers, juice that scales to rarity</h3><p>One obvious action (lamp, roll, tap) keeps the first minute clear, and skills arrive one at a time, usually firing on their own with an option to time the big ones by hand. Feedback should land right as the reward does, and "the more common an action, the simpler the juice", so save the big reveal animation for rare drops.</p><p class="src">Legend of Mushroom, Sol's RNG, Tap Titans 2 · <a href="https://www.gameanalytics.com/blog/squeezing-more-juice-out-of-your-game-design">GameAnalytics on juice</a> · <a href="https://shacknews.com/article/99219/gdc-2017-epic-games-ben-lewis-evans-on-player-psychology-and-rewards">GDC 2017 talk on rewards as feedback</a></p></div>
+   <div class="pat"><h3>Offline progress as clocks of different lengths</h3><p>Caps make players come back; clocks that grow by tier (20 minutes, 5 hours, 2 days) suit both frequent and rare check-ins. Clicker Heroes simulates offline time from idle damage only and stops when that damage can't keep up, so there is no fixed timer.</p><p class="src">AFK Arena, AFK Journey, PS99 Daycare, Bee Swarm voucher · <a href="https://ericguan.substack.com/p/idle-game-design-principles">Eric Guan</a> · <a href="https://blog.clickerheroes.com/offline-progression-in-clicker-heroes/embed/">Clicker Heroes blog</a></p></div>
+   <div class="pat"><h3>Exponential costs, milestone multipliers, root-based prestige</h3><p>The classic curve is cost = base × rate^owned (AdVenture Capitalist uses 1.07). Staggered milestone doublings keep older generators useful. Prestige currency is usually a root of earnings: about a cube root in Cookie Clicker, a square root in AdVenture Capitalist.</p><p class="src"><a href="https://gamedeveloper.com/design/the-math-of-idle-games-part-i">Math of Idle Games I</a> · <a href="https://gamedeveloper.com/design/the-math-of-idle-games-part-iii">III</a></p></div>
+   <div class="pat"><h3>Rarity you can read and say out loud</h3><p>Sol's RNG shows every aura as "1 in N", so the number is the brag. Grow a Garden and Steal a Brainrot stack visible mutations on loot, starting at ×2, so a lucky item looks different from across the server.</p><p class="src">Sol's RNG, Grow a Garden, Steal a Brainrot dossiers</p></div>
+   <div class="pat"><h3>A shared level so experimenting never feels wasted</h3><p>AFK Arena's crystal and AFK Journey's Resonating Hall set every hero to the level of your top five, so a new hero is usable at once. Idle Heroes keeps every unit useful as fodder or in niche modes.</p><p class="src"><a href="https://www.pocketgamer.biz/game-analysis-the-evolution-of-idle-rpg-systems">PocketGamer.biz on idle RPG systems</a></p></div>
+   <div class="pat"><h3>Light build choices inside the idle loop</h3><p>Capybara Go!'s 1-of-3 skill picks, Idle Champions' formation grid with a live damage readout, Idle Heroes' faction bonuses, IdleOn's roster of characters each parked on a job. The idle numbers run; the player makes small, readable decisions.</p><p class="src">Capybara Go!, Idle Champions, Idle Heroes, IdleOn dossiers</p></div>
+   <div class="pat"><h3>Big shared moments, paced</h3><p>Grow a Garden's and Steal a Brainrot's live "admin" events drove record peaks, but sources tie weekly events to burnout, and Grow a Garden's lead developer floated fewer, deeper events after a reported drop. Guild or server raid bosses (Tap Titans 2, AFK) give a steadier shared goal.</p><p class="src">Grow a Garden, Steal a Brainrot, Tap Titans 2 dossiers</p></div>
+   <div class="pat"><h3>Seasons that reset one layer, not the account</h3><p>AFK Journey resets a seasonal layer every four months to curb power inflation and pull lapsed players back; its day-60 retention was 7% against a 4% market average.</p><p class="src"><a href="https://naavik.co/digest/lessons-learned-from-afk-journey/">Naavik on AFK Journey</a></p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="pitfalls">
+ <div class="wrap">
+  <h2>Pitfalls that cost players</h2>
+  <div class="two">
+   <div class="pat"><h3>Menu sprawl</h3><p>Idle Heroes (13+ systems), IdleOn and Raid are the lowest UI scores here, with "cluttered", dense menus and pop-up offers as top complaints. Grow a Garden got the same complaint as updates piled up. Overused red dots cause "red dot blindness".</p><p class="src"><a href="https://www.braze.com/resources/articles/beware-red-dot-badging">Braze on red-dot badges</a></p></div>
+   <div class="pat"><h3>Paid power at the top with no catch-up</h3><p>Legend of Mushroom's reviewers cite a large payer gap and no catch-up; PS99 and Raid draw sustained pay-to-win criticism. Clicker Heroes' developer said free-to-play "worked too well" because some players spent thousands, and moved the sequel to a one-time price.</p><p class="src"><a href="https://www.pcgamer.com/clicker-heroes-2-drops-free-to-play-model-over-developers-ethical-concerns">PC Gamer</a></p></div>
+   <div class="pat"><h3>Weak onboarding</h3><p>Melvor Idle and Grow Castle are both criticized for leaving players to work things out; NGU Idle is called guide-dependent.</p><p class="src">Melvor, Grow Castle, NGU dossiers</p></div>
+   <div class="pat"><h3>Exploits and lost saves</h3><p>Bee Swarm has recurring exploiter problems including progress resets, Steal a Brainrot has automation cheats, and Grow Castle players report save rollbacks. On Roblox this argues for server-side economy logic and careful DataStore writes.</p><p class="src"><a href="https://create.roblox.com/docs/cloud-services/data-stores/best-practices">Roblox DataStore best practices</a></p></div>
+   <div class="pat"><h3>Offline progress that disappoints</h3><p>NGU players complain many systems don't progress offline, and a Grow Castle player said idle miners earned far less than the in-game estimate. If the game shows an estimate, pay it.</p></div>
+   <div class="pat"><h3>Visuals left behind</h3><p>Melvor's weak visuals are a top complaint; AFK Journey's storybook art is its most praised feature, and Naavik ties its visual quality to organic growth (about 70% of downloads, against a 50% market average).</p><p class="src"><a href="https://naavik.co/digest/lessons-learned-from-afk-journey/">Naavik</a></p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="onboarding">
+ <div class="wrap">
+  <h2>The hits teach by doing: a tiny start, then each feature taught as it unlocks</h2>
+  <p>Across all 20 games, long up-front tutorials are rare. Most teach one action in the first minutes, open new systems at milestones, and explain each one when it appears. The deep games that skip explanation pay for it in reviews.</p>
+
+  <h3 style="margin-top:22px">Four ways the games start</h3>
+  <div class="finds">
+   <div class="find"><h3>A prompt banner, done in minutes</h3><p>Grow a Garden's banner says "Talk to Sam!", gives you 20 Sheckles and walks you through buy, plant, harvest and sell. Steal a Brainrot uses two prompts: "Go buy a Noobini Pizzanini", then "Go collect your cash!". Pet Simulator 99 hands you a Dog and a tutorial egg. Sol's RNG has a short obstacle course and a "roll 10 times" quest.</p></div>
+   <div class="find"><h3>An NPC quest chain</h3><p>Bee Swarm plays a 36-page intro, then Black Bear's 75-quest line teaches mechanics through dialogue. IdleOn's Scripticus gives seven small quests in order: fight, craft, travel to map 2, spend talent points, mine, craft gear, pick a class. AFK Journey is story-led, with skippable dialogue and a short summary.</p></div>
+   <div class="find"><h3>A scripted battle, then a missions track</h3><p>Raid opens with a scripted fight and a pick of four starters, then Progress Missions act as an optional long tutorial: finishing half earns the Arbiter champion. Capybara Go!'s 7-Day Carnival is a week-one checklist.</p></div>
+   <div class="find"><h3>No tutorial, learn by playing</h3><p>Idle Slayer and Clicker Heroes teach through the unlocks themselves. Grow Castle's tutorial is short and players "work out what to upgrade as you go". Idle Heroes covers the basics, then players are "left to fend for yourself".</p></div>
+  </div>
+
+  <h3 style="margin-top:28px">How new features open</h3>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Gate</th><th>Example</th><th>What it does well</th></tr></thead>
+   <tbody>
+    <tr><td><b>Stage cleared</b></td><td>AFK Arena: Library at 2-16, Guild 2-20, Arena 2-28, Auto Battle 35-60</td><td>Ties every system to visible progress</td></tr>
+    <tr><td><b>Player level</b></td><td>Raid: Doom Tower at 40, Clan Boss 45, Sintranos 52</td><td>Players learn the basics before the big modes</td></tr>
+    <tr><td><b>Boss beaten</b></td><td>NGU Idle: a new tab at bosses 4, 7, 17, 30, 37, 48 and 58</td><td>Each boss is a reward and a lesson</td></tr>
+    <tr><td><b>Real day</b></td><td>Legend of Mushroom: mounts on day 4, artifacts day 6 to 7, souls day 15</td><td>A reason to return each day, each with its own event</td></tr>
+    <tr><td><b>Rebirth</b></td><td>Steal a Brainrot: locked items stay in the shop labelled "YOU NEED 1 REBIRTHS"</td><td>Players see what's coming and why to rebirth</td></tr>
+    <tr><td><b>Collection</b></td><td>Bee Swarm: signs like "Hatch 5 Eggs to Pass"</td><td>The requirement is written on the gate</td></tr>
+    <tr><td><b>Chapter</b></td><td>Capybara Go!: Equip opens after Chapter 1, pets and mounts later</td><td>One system at a time in a short run</td></tr>
+   </tbody>
+  </table></div>
+  <p class="note">One warning from the research: don't hide the coolest feature too long, because about half of players in even successful free-to-play games never come back after one session.</p>
+
+  <div class="two" style="margin-top:24px">
+   <div class="pat"><h3>Teaching skills</h3><p>AFK Arena's ultimates fire on Auto. AFK Journey casts normal skills for you and lets you aim the ultimate on the grid. Capybara Go! offers 1 of 3 skills each level-up and fires a rage skill when its bar fills. Clicker Heroes adds one click skill per hero upgrade, so buying heroes teaches the order. IdleOn lets you drag skills onto a bar that fires on its own. Grow Castle labels manual "Active" skills apart from timed "Auto Summon" ones. Raid's own tips say to switch to manual to learn a new champion.</p></div>
+   <div class="pat"><h3>Guides and help inside the game</h3><p>The useful pieces: a quest list that always shows the next step, a collection screen (Sol's RNG's Aura Collections, Raid's Index of champions you don't own), locked items with the requirement written on them, in-world signs for the next rare spawn, and warnings before deleting a rare item (Sol's RNG). RuneScape puts a wiki button in its chat bar, and Melvor shows stat comparisons beside your gear.</p></div>
+   <div class="pat"><h3>What players complain about</h3><p>Raid's home screen is "menus for other menus", with three shop ads straight after the tutorial. Legend of Mushroom makes you equip or sell every drop by hand before auto-sell opens. PC Gamer learned Steal a Brainrot by trial and error. An AFK Journey reviewer had "no idea what was going on". NGU Idle, IdleOn and Melvor reviews say players feel lost without the wiki, and Melvor's mention a lack of tooltips.</p></div>
+   <div class="pat"><h3>What the research says</h3><p>In a study of 45,000+ players, tutorials raised play time by up to 29% in the most complex game and did nothing significant in two simpler ones. Roblox recommends arrows, beams and spotlights over text, teaching each system when the player first meets it, and hints shown once only to players who stall (if most press a button within 10 seconds, highlight it at 11), with the delay A/B tested. devtodev puts healthy tutorial completion at 70 to 80%.</p></div>
+  </div>
+  <p class="src"><a href="https://create.roblox.com/docs/production/game-design/onboarding-techniques">Roblox onboarding techniques</a> · <a href="https://create.roblox.com/docs/production/game-design/onboarding">Roblox onboarding</a> · <a href="https://grail.cs.washington.edu/projects/game-abtesting/chi2012/">Andersen et al., CHI 2012</a> · <a href="https://www.gamedeveloper.com/business/gone-in-60-seconds-how-to-keep-new-players-happy-in-f2p">Game Developer on the first session</a> · <a href="https://www.devtodev.com/resources/articles/how-to-optimize-your-game-tutorial">devtodev on tutorial funnels</a> · <a href="https://www.nngroup.com/articles/progressive-disclosure/">NN/g on progressive disclosure</a> · <a href="https://runescape.wiki/w/RuneScape:In-game_integration">RuneScape wiki integration</a> · <a href="https://www.deconstructoroffun.com/blog/2024/4/15/the-magic-of-legend-of-mushroom">Deconstructor of Fun on Legend of Mushroom</a> · <a href="https://theriagames.com/afk-arena/guides/feature-unlock-requirements">AFK Arena unlock table</a> · per-game sources in the dossier files</p>
+
+  <h3 style="margin-top:28px">TOAT's own onboarding, checked against the hits</h3>
+  <p class="note">Read from TOAT's design docs (<a href="https://github.com/SKEETLOAF/gravitas/blob/main/docs/design/FEATURE-UNLOCKS.md">feature unlocks</a>, <a href="https://github.com/SKEETLOAF/gravitas/blob/main/docs/design/ACTIVITY-UNLOCKS.md">activity unlocks</a>, <a href="https://github.com/SKEETLOAF/gravitas/blob/main/docs/design/PLAYER-FEEDBACK.md">player feedback</a>, <a href="https://github.com/SKEETLOAF/gravitas/blob/main/docs/design/LAUNCH-SCOPE.md">launch scope</a>, <a href="https://github.com/SKEETLOAF/gravitas/blob/main/docs/design/REVIEW-BASELINE.md">review baseline</a>). Levels are the docs' working thresholds, which they mark as tunable. The suggestions are mine.</p>
+  <div class="two">
+   <div class="pat"><h3>Already in line with the hits</h3><ul>
+    <li><b>The unlock is the tutorial.</b> Each feature unlocks by Character Level with its own task and starter resources, and the milestone screen shows the next feature and its requirement, like Steal a Brainrot's locked labels.</li>
+    <li><b>Stages are never level-gated.</b> Only features are, so core progress never stalls.</li>
+    <li><b>A searchable in-game Codex</b> built from the game's own data, which avoids the wiki tax NGU Idle, IdleOn and Melvor are criticized for.</li>
+    <li><b>A 14-day guide with no missed-day loss,</b> paced like Legend of Mushroom's 14 days but without punishing absence, which is also the line PEGI draws.</li>
+    <li><b>A skippable 3-minute dual-class practice,</b> plus skipping the familiar tutorial on new saves.</li>
+    <li><b>Focused and Quiet notification modes,</b> where combat warnings outrank reward pop-ups.</li>
+    <li><b>Auto-combat with presets and macros,</b> and optional taps on a boss's weak point, much like AFK Journey's aimed ultimate.</li>
+   </ul></div>
+   <div class="pat"><h3>Worth a second look</h3><ul>
+    <li><b>Offline rewards from level 1.</b> You confirmed the level 1 offline claim is current, which matches the hits' capped chest from the first session. The world doc still says only the level 10 Base earns while away, so it's worth updating. I suggest showing the claim as a filling chest with its cap, and teaching it before the player's first logout.</li>
+    <li><b>The signature feature opens at level 40.</b> Dual classes are what sets TOAT apart, and about half of players never return after one session. I suggest offering the dual-class practice in session one and pinning "Unlocks at level 40" where they can see it.</li>
+    <li><b>Gear handling before level 8.</b> Dismantling and filters open at level 8. Legend of Mushroom's players asked for auto-sell much sooner, so a basic sell or dismantle filter from level 1 may help.</li>
+    <li><b>Gaps between unlocks widen after level 30</b> (40, 55, then 85). The docs rule out inventing systems to fill them, so floor milestones, like the third class slot at Floor 45, can carry those stretches with a celebration each time.</li>
+    <li><b>Measure the funnel.</b> The docs already plan to track first-session exits and day 7. Logging each tutorial step and A/B testing hint delays with Roblox Experiments would show where players drop.</li>
+   </ul></div>
+  </div>
+
+  <h3 style="margin-top:24px">TOAT's unlock ladder</h3>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Level</th><th>What opens in TOAT</th><th>Like</th><th>Suggestion</th></tr></thead>
+   <tbody>
+    <tr><td><b>0 to 1</b></td><td>Character creation, class foundation, Core and starter kit; brief tutorial ends at level 1; optional 3-minute dual-class practice</td><td>Grow a Garden's quick start, AFK Journey's story start</td><td>Land the first drop in the first fight; pin the dual-class preview</td></tr>
+    <tr><td><b>1</b></td><td>Adventure, auto-combat, equipment, duo; Adventurer Journal, merchant; offline claim after an eligible clear</td><td>AFK Arena's campaign and chest</td><td>Show the claim as a filling chest with its cap</td></tr>
+    <tr><td><b>5</b></td><td>Skill collection and upgrades; practice grounds</td><td>Clicker Heroes, one skill at a time</td><td>Spotlight the first skill upgrade once</td></tr>
+    <tr><td><b>8</b></td><td>Equipment development, dismantling, filters; smithing</td><td>Legend of Mushroom's gear loop</td><td>Basic auto-dismantle earlier</td></tr>
+    <tr><td><b>10</b></td><td>Base and passive production, online and offline</td><td>Grow a Garden's crops</td><td>Make the Base a second, bigger offline earner</td></tr>
+    <tr><td><b>12 to 15</b></td><td>Commissions board; companions; guild candidate; talent preview at 15</td><td>Raid's missions, PS99's pets</td><td>Celebrate the first companion</td></tr>
+    <tr><td><b>20 to 25</b></td><td>Talents (first spend at 21), saved presets, Resource Trials; reforge and hard dungeons at 25</td><td>Idle Champions' formations</td><td>Teach presets with one ready-made build</td></tr>
+    <tr><td><b>30</b></td><td>Companion moves; Tower Atlas</td><td>Raid's Index</td><td>Link the Atlas from the Codex</td></tr>
+    <tr><td><b>40</b></td><td>Multiclassing, second weapon and loadout; Boss Hunt</td><td>A rebirth-sized moment</td><td>Make it the biggest reveal of the early game</td></tr>
+    <tr><td><b>50 to 65</b></td><td>Survival waves; companion expeditions at 55; first raid at 65</td><td>Tap Titans 2's clan raids</td><td>Floor milestones between them</td></tr>
+    <tr><td><b>Floor 45, then 85+</b></td><td>Third class slot at Floor 45; mounts around 85, relics around 200</td><td>Long-term goals</td><td>Tease them on the milestone screen</td></tr>
+   </tbody>
+  </table></div>
+ </div>
+</section>
+
+<section class="band" id="ethics">
+ <div class="wrap">
+  <h2>Sticky without being manipulative</h2>
+  <p>Two working tests from the research: would the player be upset if they saw how this works, and do they regret what they spent? European age ratings now draw the same line: since June 2026, PEGI rates rewards for returning at 7 but penalties for not returning, and time-limited offers, at 12, and paid random items default to 16.</p>
+  <div class="ethic">
+   <div class="h ok">Feels rewarding</div><div class="h bad">Feels manipulative</div>
+   <div>A chest that fills while away, then stops at a cap you can see</div><div>A streak that drops to zero after one missed day</div>
+   <div>Odds and pity counters shown on the button (Raid's "mercy", Idle Heroes' 1,000-point guarantee)</div><div>Odds hidden behind a bare info icon, which Roblox's own rules don't allow</div>
+   <div>Status from play: rare auras, mutations, a base people walk through</div><div>The best power sold at the top, with no way for free players to catch up</div>
+   <div>Optional speed-ups (Grow Castle's 3× speed for an ad)</div><div>Buy buttons placed where players tap over and over; Epic paid $245M in FTC refunds over buttons that charged players with a single press</div>
+   <div>Events that run long enough to finish casually</div><div>Exclusives that only reward never stepping away</div>
+   <div>Badges only for things the player can act on now</div><div>A red dot on every menu</div>
+  </div>
+  <p class="src"><a href="https://www.pocketgamer.biz/pegi-expands-age-ratings-to-cover-loot-boxes-and-in-game-spending">PEGI change (PocketGamer.biz)</a> · <a href="https://eprints.whiterose.ac.uk/156460/1/DiGRA_2020_paper_189.pdf">DiGRA 2020</a> · <a href="https://www.pocketgamer.biz/prevent-ui-ux-dark-patterns-f2p-mobile-games">F2P UI dark patterns</a> · <a href="https://www.npr.org/2022/12/19/1144119348/fortnite-epic-games-ftc-child-privacy-dark-patterns-deceptive-design">NPR on FTC v. Epic</a> · <a href="https://smashingmagazine.com/2026/02/designing-streak-system-ux-psychology/">Smashing on streak design</a></p>
+ </div>
+</section>
+
+<section class="band alt" id="roblox">
+ <div class="wrap">
+  <h2>Roblox rules that shape the design</h2>
+  <div class="two" id="rbl"></div>
+ </div>
+</section>
+
+<section class="band" id="recs">
+ <div class="wrap">
+  <h2>What to build, in order</h2>
+  <p>These are my recommendations from the research, not facts from a source. The animation idea leans on your Blender work, since rare-drop reveals and rebirth moments are where most of these games spend their visual budget.</p>
+  <div class="recs">
+   <section><h3><span>Now</span>First playable</h3><ol>
+    <li><b>Auto-battle with skills in layers.</b> The hero fights and skills fire on their own by default, with a toggle to time the big ones by hand. Open one new skill slot per early session. Keep skill buttons clear of the bottom-left thumbstick and bottom-right jump areas on phones.</li>
+    <li><b>A capped offline chest.</b> Start around 8 to 12 hours, worked out on the server from the time since the last save, shown as a filling ring.</li>
+    <li><b>Fast first minutes.</b> Low early level thresholds, a first upgrade within seconds, and a short goal, a mid goal and a long goal on screen.</li>
+    <li><b>Readable big numbers.</b> K, M, B, T, then aa, ab…, with two decimals.</li>
+    <li><b>Animated rarity.</b> Colour tiers and "1 in N" odds, with your best animation saved for rare drops.</li>
+   </ol></section>
+   <section><h3><span>Next</span>Reasons to stay</h3><ol>
+    <li><b>Rebirths that unlock a system each time</b> (pets, then auto-sell, then a forge, then raids), plus a multiplier.</li>
+    <li><b>A shared level for your team</b> so new heroes or pets are usable at once.</li>
+    <li><b>A showcase:</b> a plot or hub where hero, aura and best gear are visible, and an inspect panel.</li>
+    <li><b>Small build choices:</b> loadout slots with neighbour bonuses, or pick 1 of 3 boosts each rebirth.</li>
+    <li><b>Odds and fallbacks before any egg or crate goes on sale:</b> full percentages, pity shown, PolicyService checks, and no random rewards from video ads.</li>
+   </ol></section>
+   <section><h3><span>Later</span>Live game</h3><ol>
+    <li><b>A paced event rhythm</b> and a server or guild raid boss, rather than weekly spectacle.</li>
+    <li><b>Cosmetic-first monetization:</b> passes for convenience (auto-roll, 2× speed), cosmetics and auras; avoid selling top-end power.</li>
+    <li><b>Seasons that reset one layer</b> to curb power creep and bring lapsed players back.</li>
+    <li><b>Tune for return days:</b> Roblox discovery weighs day 1, days 2 to 7 and days 8 to 28, and credits at most 60 minutes of play per user per day.</li>
+   </ol></section>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="method">
+ <div class="wrap">
+  <h2>How this was made</h2>
+  <p>I picked 20 games across Roblox (6), mobile (8) and PC or web (6). Anime Fighters Simulator was swapped for Bee Swarm Simulator because it stopped regular updates in 2022. Each game has a dossier built from store pages, trackers (RoWatcher, SteamDB, AppGoblin), market estimates (AppMagic, Sensor Tower), developer posts, reviews and player discussion, read in December 2026.</p>
+  <p>The 1 to 5 scores are judgements made from that evidence, each with a one-line reason in the dossier. The balanced score weights success 20%, longevity, expression, retention and fairness 15% each, and UI and visuals 10% each.</p>
+  <p>Before publishing I re-read the main sources behind the headline numbers and rules: Grow a Garden's 21.3M peak, Steal a Brainrot's 25.4M peak, AFK Arena's $1.5B, Raid's $2B, AFK Journey's retention, the Clicker Heroes quote, the PEGI change, and Roblox's discovery, paid random items and mobile-share figures. Each matched.</p>
+  <p class="note">Caveats: revenue figures are third-party estimates unless a developer published them. RoWatcher's peaks cover only its own records. AppGoblin's revenue estimates were far too low and are not used. Several UI details (red dots, offline caps) weren't documented for some games and are marked unverified in their dossiers. Legend of Mushroom's publisher appears as both Joy Nice Games and Joy Net Games.</p>
+  <details><summary>All design research findings (50)</summary><div id="allp"></div></details>
+ </div>
+</section>
+<footer class="band"><div class="wrap">Research compiled December 26, 2026.</div></footer>
+
+<script>
+{
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const okUrl=u=>/^https:\/\//.test(u)?u:'';
+const K=['success','longevity','ui_clarity','visual_appeal','expression','retention_design','monetization_fairness'];
+const KL={success:'Success',longevity:'Longevity',ui_clarity:'UI clarity',visual_appeal:'Visuals',expression:'Expression',retention_design:'Retention',monetization_fairness:'Fairness'};
+const WS={
+ bal:{w:[.20,.15,.10,.10,.15,.15,.15],t:'Balanced: success 20%, longevity, expression, retention and fairness 15% each, UI and visuals 10% each.'},
+ com:{w:[.35,.20,.05,.10,.05,.20,.05],t:'Commercial: success 35%, longevity and retention 20% each, visuals 10%, UI, expression and fairness 5% each.'},
+ ply:{w:[.05,.15,.15,.10,.20,.10,.25],t:'Player-friendly: fairness 25%, expression 20%, UI and longevity 15% each, visuals and retention 10% each, success 5%.'}};
+const HL={"Capybara Go!":"$100M+ player spending by Feb 2025","AFK Journey":"$212M in 2024; day-60 retention 7% vs 4%","Idle Champions of the Forgotten Realms":"18.6k Steam peak (Sep 2021)","Bee Swarm Simulator":"4.86B visits; live since 2018","AFK Arena":"$1.5B+ lifetime (Apr 2026)","Legends of IdleOn":"21.5k Steam peak (Nov 2025)","Tap Titans 2":"21M+ Android installs; live since 2016","Melvor Idle":"1M+ players by Oct 2021; 92% positive","Pet Simulator 99":"2.83B visits; 400k+ launch peak","Sol's RNG":"2.39B visits; about 193k tracked peak","Steal a Brainrot":"25.4M peak players (Oct 2025)","Raid: Shadow Legends":"$2B+ lifetime, 100M downloads (Mar 2024)","Legend of Mushroom":"About $270M in-app by May 2024","Idle Slayer":"10M+ downloads (developer figure)","Clicker Heroes":"65.8k Steam peak; 88% positive","Grow a Garden":"21.3M peak players (Jun 2025)","Grow Castle":"46.6M+ Android installs","NGU Idle":"95% positive of 11k Steam reviews","Idle Heroes":"About $71M by Feb 2018; 35.9M+ installs","Arm Wrestle Simulator":"1.34B visits; about 4.9k online"};
+const PC={'Roblox':'var(--rb)','Mobile':'var(--mo)','PC / web':'var(--pc)'};
+let G=[],P=null,st={w:'bal',p:'all',q:'',k:'comp',d:-1,open:null};
+try{const s=JSON.parse(localStorage.getItem('idlepb')||'{}');Object.assign(st,{w:s.w||'bal',p:s.p||'all'})}catch(e){}
+const save=()=>{try{localStorage.setItem('idlepb',JSON.stringify({w:st.w,p:st.p}))}catch(e){}};
+const comp=g=>Math.round(K.reduce((a,k,i)=>a+g.sc[k]*WS[st.w].w[i],0)/5*100);
+const list=v=>Array.isArray(v)?'<ul>'+v.map(x=>'<li>'+E(x)+'</li>').join('')+'</ul>':'<p>'+E(v)+'</p>';
+const scaleTxt=s=>{const f=s.value??s.figure??'';const m=s.metric?s.metric+': ':'';const a=s.as_of?' ('+s.as_of+')':'';const u=okUrl(s.source??s.source_url??'');return '<li>'+E(m+f+a)+(u?' · <a href="'+E(u)+'">source</a>':'')+'</li>'};
+function detail(g){
+ const sec=[['Core loop',g.loop],['Progression and prestige',g.prestige],['Offline progress',g.offline],['UI and HUD',g.ui],['Art style',g.art],['Expression',g.expr],['Retention',g.ret],['Monetization',g.money],['Players praise',g.praise],['Players complain about',g.complaints],['Ideas to adapt',g.ideas]];
+ return '<p><b>'+E(g.dev)+'</b> · '+E(g.plat)+' · '+E(g.year)+'</p><div class="dgrid">'+sec.map(([h,v])=>'<div><h4>'+E(h)+'</h4>'+list(v)+'</div>').join('')+
+ '<div><h4>Scores and reasons</h4><ul>'+K.map(k=>'<li><b>'+KL[k]+' '+g.sc[k]+'</b>: '+E(g.why[k])+'</li>').join('')+'</ul></div>'+
+ '<div><h4>Numbers</h4><ul>'+g.scale.map(scaleTxt).join('')+'</ul></div></div>'+
+ '<details><summary>Sources ('+g.src.length+')</summary><ul class="srcs">'+g.src.map(s=>'<li><a href="'+E(okUrl(s.u))+'">'+E(s.t||s.u)+'</a>'+(s.s?' · '+E(s.s):'')+'</li>').join('')+'</ul></details>';
+}
+function render(){
+ G.forEach(g=>g.c=comp(g));
+ const byC=[...G].sort((a,b)=>b.c-a.c||b.sc.success-a.sc.success);byC.forEach((g,i)=>g.r=i+1);
+ const q=st.q.toLowerCase();
+ let rows=G.filter(g=>(st.p==='all'||g.group===st.p)&&(!q||(g.name+' '+g.dev).toLowerCase().includes(q)));
+ const val=g=>st.k==='rank'?g.r:st.k==='comp'?g.c:st.k==='name'?g.name:st.k==='group'?g.group:g.sc[st.k];
+ rows.sort((a,b)=>{const x=val(a),y=val(b);return (typeof x==='string'?x.localeCompare(y):x-y)*st.d||a.r-b.r});
+ document.getElementById('tb').innerHTML=rows.length?rows.map(g=>{
+  const id='g'+g.r;
+  return '<tr class="row" tabindex="0" data-n="'+E(g.name)+'" aria-expanded="'+(st.open===g.name)+'"><td class="num">'+g.r+'</td><td class="name">'+E(g.name)+'</td><td><span class="pill" style="background:'+PC[g.group]+'">'+E(g.group)+'</span></td>'+
+  '<td><div style="display:flex;gap:8px;align-items:center"><b style="width:28px;font-variant-numeric:tabular-nums">'+g.c+'</b><div class="bar" style="flex:1"><i style="width:'+g.c+'%"></i></div></div></td>'+
+  K.map(k=>'<td class="num s'+g.sc[k]+'">'+g.sc[k]+'</td>').join('')+'<td class="stat">'+E(HL[g.name]||'')+'</td></tr>'+
+  (st.open===g.name?'<tr class="det"><td colspan="12">'+detail(g)+'</td></tr>':'');
+ }).join(''):'<tr><td colspan="12">No games match.</td></tr>';
+ document.getElementById('wnote').textContent=WS[st.w].t;
+ document.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===st.w));
+ document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===st.p));
+ document.querySelectorAll('th button').forEach(b=>{b.textContent=b.textContent.replace(/ [▲▼]$/,'');if(b.dataset.k===st.k)b.textContent+=st.d<0?' ▼':' ▲'});
+}
+function charts(){
+ const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+ let h='';
+ for(let f=1;f<=5;f++){const gs=G.filter(g=>g.sc.monetization_fairness===f);if(!gs.length)continue;
+  const s=avg(gs.map(g=>g.sc.success)),l=avg(gs.map(g=>g.sc.longevity));
+  h+='<div class="crow"><div class="lbl">Fairness '+f+'<small>'+E(gs.map(g=>g.name.replace(' of the Forgotten Realms','').replace(': Shadow Legends','')).join(', '))+'</small></div><div class="bars"><div><i style="width:'+(s/5*80)+'%;background:var(--vi)"></i>'+s.toFixed(1)+'</div><div><i style="width:'+(l/5*80)+'%;background:var(--gold)"></i>'+l.toFixed(1)+'</div></div></div>'}
+ document.getElementById('c1').innerHTML=h;
+ const grp=['Roblox','Mobile','PC / web'];
+ document.getElementById('c2').innerHTML=K.map(k=>'<div class="crow"><div class="lbl">'+KL[k]+'</div><div class="bars">'+grp.map(p=>{const v=avg(G.filter(g=>g.group===p).map(g=>g.sc[k]));return '<div><i style="width:'+(v/5*80)+'%;background:'+PC[p]+'"></i>'+v.toFixed(1)+'</div>'}).join('')+'</div></div>').join('');
+}
+function principles(){
+ if(!P)return;
+ const rb=P.roblox.map(it=>'<div class="pat"><p><b>'+E(it.takeaway)+'</b></p><p>'+E(it.why)+'</p><p class="src">'+it.sources.map(s=>'<a href="'+E(okUrl(s.url))+'">'+E(s.title)+'</a>').join(' · ')+'</p></div>').join('');
+ document.getElementById('rbl').innerHTML=rb;
+ const names={theory:'Idle design theory',ui:'UI and feedback',ethics:'Ethics and regulation',roblox:'Roblox'};
+ document.getElementById('allp').innerHTML=Object.keys(names).map(k=>'<h3 style="margin-top:18px">'+names[k]+'</h3><ul>'+P[k].map(it=>'<li style="margin-bottom:8px">'+E(it.takeaway)+' <span class="note">'+it.sources.map(s=>'<a href="'+E(okUrl(s.url))+'">'+E(s.title)+'</a>').join(' · ')+'</span></li>').join('')+'</ul>').join('');
+}
+document.addEventListener('click',e=>{
+ const w=e.target.closest('[data-w]');if(w){st.w=w.dataset.w;save();render();return}
+ const p=e.target.closest('[data-p]');if(p){st.p=p.dataset.p;save();render();return}
+ const th=e.target.closest('th button');if(th){const k=th.dataset.k;st.d=st.k===k?-st.d:(k==='name'||k==='group'||k==='rank'?1:-1);st.k=k;render();return}
+ const r=e.target.closest('tr.row');if(r&&!e.target.closest('a')){st.open=st.open===r.dataset.n?null:r.dataset.n;render()}
+});
+document.addEventListener('keydown',e=>{const r=e.target.closest&&e.target.closest('tr.row');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();st.open=st.open===r.dataset.n?null:r.dataset.n;render();const n=[...document.querySelectorAll('tr.row')].find(x=>x.dataset.n===r.dataset.n);n&&n.focus()}});
+document.getElementById('q').addEventListener('input',e=>{st.q=e.target.value;render()});
+Promise.all([fetch('games.json').then(r=>r.json()),fetch('principles.json').then(r=>r.json()).catch(()=>null)]).then(([g,p])=>{
+ G=g.map(x=>Object.assign(x,{name:String(x.name)}));P=p;render();charts();principles();
+}).catch(()=>{document.getElementById('tb').innerHTML='<tr><td colspan="12">The game data could not load. Try reloading the page.</td></tr>'});
+}
+</script>
+</body>
+</html>

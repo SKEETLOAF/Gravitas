@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOAT shop mockup</title>
+<meta name="claude:search" content="A clickable mockup of the in-game shop for Tower of All Trades, a Roblox idle RPG. Tap through the shop tabs, try on and buy sample cosmetics with Orbs, open the cosmetic menu, the Coin Merchant and the Starter Pack offer. Looks like a game screen in landscape with a fantasy tower behind the character, like a game UI prototype or wireframe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eaf4fb,#0b1520);--ink:light-dark(#14202b,#e9f0f5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip;padding:16px}
+h1{font-family:Cinzel,Georgia,serif;font-size:clamp(26px,4vw,40px);line-height:1.08;margin:0 0 6px}
+.top{max-width:1180px;margin:0 auto 12px}
+.top p{margin:0 0 6px;max-width:70ch}
+.demo{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.demo button,.g button{font:700 1em "Nunito Sans",sans-serif;cursor:pointer}
+.demo button{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid #9fb3c4;background:transparent;color:var(--ink);font-size:15px}
+button:focus-visible{outline:3px solid #ff5a36;outline-offset:2px}
+.frame{max-width:1180px;margin:0 auto;container-type:inline-size}
+.g{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;color:#f3f6fb;font-size:clamp(11px,1.45cqw,16px);background:linear-gradient(#5fb3e6,#bfe5f7 62%,#6c9a5b 62%,#4d7a42);user-select:none}
+@container (max-width:620px){.g{aspect-ratio:3/4;font-size:13px}}
+.g button{border:0;color:inherit;font-size:1em}
+.scene{position:absolute;inset:0}
+.scene svg{position:absolute;bottom:0;height:100%;left:50%;transform:translateX(-50%)}
+.hero{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);height:52%}
+.hud{position:absolute;top:2.5%;left:2%;right:2%;display:flex;gap:.6em;align-items:center;flex-wrap:wrap}
+.pill{background:#0e1828cc;border-radius:99px;padding:.35em .9em;font-weight:800;white-space:nowrap}
+.hb{background:#0e1828e6;border-radius:12px;padding:.5em .9em;font-weight:800;min-height:2.6em;min-width:2.6em;position:relative}
+.hb.shop{background:#ff5a36}
+.dot{position:absolute;top:-.25em;right:-.25em;width:.8em;height:.8em;border-radius:50%;background:#ffd34d;border:2px solid #0e1828}
+.sp{flex:1}
+.ov{position:absolute;inset:0;background:#0007;display:none}
+.ov.on{display:block}
+.sheet{position:absolute;inset:6% 7%;background:#16233a;border-radius:16px;display:flex;flex-direction:column;padding:1em;box-shadow:0 10px 40px #0008}
+@container (max-width:620px){.sheet{inset:0;border-radius:0}}
+.sh{display:flex;gap:.45em;align-items:center;flex-wrap:wrap;margin-bottom:.8em}
+.tab{background:#24365a;border-radius:99px;padding:.4em 1em;min-height:2.4em}
+.tab.on{background:#ff5a36}
+.x{background:#24365a;border-radius:50%;width:2.4em;height:2.4em}
+.body{flex:1;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:.9em;overflow:hidden}
+@container (max-width:620px){.body{grid-template-columns:1fr;grid-template-rows:auto 1fr}}
+.stage{background:radial-gradient(circle at 50% 40%,#3d5d8f,#16233a 75%);border-radius:14px;position:relative;display:flex;align-items:flex-end;justify-content:center;padding:.6em;overflow:hidden;min-height:8em}
+.stage svg{height:88%;max-height:100%}
+.stage .cap{position:absolute;left:.6em;right:.6em;bottom:.6em;background:#0e1828dd;border-radius:10px;padding:.45em .7em;display:flex;justify-content:space-between;gap:.5em;align-items:center;flex-wrap:wrap}
+.right{overflow:auto;padding-right:.2em}
+.rail{display:flex;gap:.4em;overflow-x:auto;margin-bottom:.6em}
+.rail button{flex:none;background:#24365a;border-radius:8px;padding:.35em .8em;min-height:2.2em}
+.rail button.on{background:#f3f6fb;color:#16233a}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5em,1fr));gap:.5em}
+.card{border-radius:12px;padding:.55em;background:linear-gradient(160deg,var(--c),#16233a 92%);min-height:8.6em;display:flex;flex-direction:column;justify-content:space-between;text-align:left;cursor:pointer;position:relative}
+.card b{line-height:1.15}.card small{opacity:.85}
+.chip{display:inline-block;background:#0e1828bb;border-radius:99px;padding:.15em .6em;font-weight:800;font-size:.92em;white-space:nowrap}
+.chip.own{background:#127a4a}
+.sw{position:absolute;top:.55em;right:.55em;width:1.6em;height:1.6em;border-radius:6px;background:var(--k);border:2px solid #fff6}
+.big{grid-column:1/-1;min-height:11em;font-size:1.1em}
+.pop{position:absolute;background:#f3f6fb;color:#14202b;border-radius:14px;padding:.9em 1em;box-shadow:0 10px 30px #0009;display:none;z-index:5}
+.pop.on{display:block}
+.item{right:9%;bottom:9%;width:min(22em,86%)}
+@container (max-width:620px){.item{right:3%;left:3%;width:auto;bottom:3%}}
+.conf{left:50%;top:50%;transform:translate(-50%,-50%);width:min(20em,90%);text-align:center}
+.pop h3{margin:0 0 .2em;font-size:1.15em}
+.pop p{margin:.2em 0}
+.acts{display:flex;gap:.5em;flex-wrap:wrap;margin-top:.7em}
+.acts.c{justify-content:center}
+.b{border-radius:99px;padding:.45em 1.1em;min-height:2.6em;background:#dbe4ea;color:#14202b!important}
+.b.p{background:#ff5a36;color:#fff!important}
+.b:disabled{opacity:.45;cursor:default}
+.rows{display:grid;gap:.5em}
+.row{display:grid;grid-template-columns:2.6em minmax(0,1fr) auto;gap:.7em;align-items:center;background:#24365a;border-radius:12px;padding:.55em .7em}
+.ic{width:2.6em;height:2.6em;border-radius:10px;background:var(--c,#ff5a36);display:grid;place-items:center;font-weight:800}
+.row p{margin:0;font-size:.92em;opacity:.9}
+.row .r{display:flex;gap:.35em;flex-wrap:wrap;justify-content:flex-end}
+.pack{background:linear-gradient(160deg,#f2c14e,#16233a 95%);border-radius:12px;padding:.7em;min-height:7em;display:flex;flex-direction:column;justify-content:space-between;text-align:left;cursor:pointer;position:relative}
+.pack b{font-size:1.5em;line-height:1}
+.badge{position:absolute;top:-.4em;right:.5em;background:#ff5a36;border-radius:99px;padding:.1em .6em;font-weight:800;font-size:.85em}
+.toast{position:absolute;top:3%;left:50%;transform:translateX(-50%);background:#127a4a;border-radius:12px;padding:.5em 1em;display:none;gap:.8em;align-items:center;z-index:9;box-shadow:0 6px 20px #0007}
+.toast.on{display:flex}
+.side{position:absolute;top:0;bottom:0;right:0;width:min(25em,60%);background:#16233a;padding:1em;overflow:auto;box-shadow:-10px 0 30px #0007}
+@container (max-width:620px){.side{width:100%}}
+.side h2,.sheet h2{font-family:Cinzel,Georgia,serif;margin:0 0 .4em;font-size:1.3em}
+.slot{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:.5em;padding:.35em 0;border-bottom:1px solid #24365a}
+.bon{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4em;margin:.6em 0}
+.bon div{background:#24365a;border-radius:10px;padding:.4em .5em;text-align:center}
+.bon b{display:block;font-size:1.25em}
+.merch{left:50%;top:50%;transform:translate(-50%,-50%);width:min(24em,92%)}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5em;align-items:center;padding:.4em 0;border-bottom:1px solid #dbe4ea}
+.step{display:flex;gap:.3em;align-items:center}
+.step button{width:2.4em;height:2.4em;border-radius:50%;background:#dbe4ea;color:#14202b!important}
+.offer{left:50%;top:50%;transform:translate(-50%,-50%);width:min(21em,90%)}
+.offer ul{margin:.3em 0;padding-left:1.1em}
+.note{font-size:14px;opacity:.8}
+.patron{background:linear-gradient(160deg,#8a4fd6 0%,#24365a 70%);border-radius:14px;padding:1em}
+.patron ul{margin:.4em 0;padding-left:1.1em}
+@media (prefers-reduced-motion:no-preference){.card,.pack{transition:transform .12s}.card:active,.pack:active{transform:scale(.97)}}
+</style>
+</head>
+<body>
+<div class="top">
+<h1>Tower of All Trades shop mockup</h1>
+<p class="toat-note" style="margin:10px 0 14px;padding:10px 14px;border:1px solid currentColor;border-radius:8px;font-size:15px;line-height:1.5"><b>Suggestions only.</b> Everything here is a suggestion. Take what works and is healthy for the game while keeping TOAT successful, profitable and enjoyable, and follow your creative vision.</p>
+<p>Tap Shop to open the store, tap a card to try it on, and buy with the sample Orbs. Tapping outside any menu closes it. The buttons below open the other menus.</p>
+<div class="demo"><button type="button" id="dShop">Open the shop</button><button type="button" id="dChar">Open the cosmetic menu</button><button type="button" id="dMerch">Open the Coin Merchant</button><button type="button" id="dOffer">Show the Starter Pack offer</button><button type="button" id="dReset">Reset</button></div>
+</div>
+
+<div class="frame">
+<div class="g" id="g">
+<div class="scene">
+<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<path d="M0 560 Q300 470 620 540 T1600 520 V900 H0z" fill="#7fae6a" opacity=".7"/>
+<g fill="#3b4d63"><path d="M1150 560 V170 l60-50 60 50 V560z"/><rect x="1170" y="230" width="80" height="30" fill="#ffd34d" opacity=".75"/><rect x="1170" y="320" width="80" height="30" fill="#ffd34d" opacity=".55"/><rect x="1170" y="410" width="80" height="30" fill="#ffd34d" opacity=".4"/><path d="M1140 170 l70-110 70 110z" fill="#ff5a36"/></g>
+<g><rect x="160" y="470" width="180" height="110" rx="8" fill="#8a5a3a"/><path d="M140 480 l110-70 110 70z" fill="#c2361a"/><text x="250" y="545" text-anchor="middle" font-size="30" font-weight="800" fill="#fff">Merchant</text></g>
+</svg>
+<svg class="hero" id="heroSvg" viewBox="0 0 200 260" aria-label="Your character"></svg>
+</div>
+<div class="hud">
+<span class="pill" id="hCoins"></span><span class="pill" id="hOrbs"></span><span class="pill">Floor 3 · Stage 24</span>
+<span class="sp"></span>
+<button class="hb" type="button" id="bChar">Character</button>
+<button class="hb" type="button" id="bMerch">Merchant</button>
+<button class="hb shop" type="button" id="bShop">Shop<span class="dot" id="hDot"></span></button>
+</div>
+
+<div class="ov" id="ovShop" data-close="shop">
+<div class="sheet" id="sheet">
+<div class="sh" id="tabs"></div>
+<div class="body" id="sbody"></div>
+</div>
+<div class="pop item" id="pItem"></div>
+<div class="pop conf" id="pConf"></div>
+</div>
+
+<div class="ov" id="ovChar" data-close="char"><div class="side" id="side"></div></div>
+<div class="ov" id="ovMerch" data-close="merch"><div class="pop merch on" id="pMerch"></div></div>
+<div class="ov" id="ovOffer" data-close="offer"><div class="pop offer on" id="pOffer"></div></div>
+<div class="toast" id="toast"></div>
+</div>
+<p class="note">Prototype with sample items, sample Coin and Orb balances and made-up stock. Nothing is sold here; real Robux purchases would open Roblox's own prompt.</p>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const R={Rare:{c:'#2f7fd8',o:1,r:49,eq:.25},Epic:{c:'#8a4fd6',o:5,r:249,eq:.5},Legendary:{c:'#d99a12',o:10,r:499,eq:.75},Mythic:{c:'#d6402a',o:15,r:749,eq:1},Secret:{c:'#4a1f6e',o:20,r:999,eq:1.25}};
+const SLOTS=['Clothing','Head','Face','Misc','Trail','Weapon','Pet','Mount'];
+const ITEMS=[
+{id:'tabard',n:'Ember Tabard',s:'Clothing',r:'Rare',k:'#b8452c',cls:'Warrior'},
+{id:'plate',n:'Ember Plate',s:'Clothing',r:'Epic',k:'#7a2a1a',cls:'Warrior'},
+{id:'mantle',n:'Sunforged Mantle',s:'Clothing',r:'Legendary',k:'#f2c14e',cls:'Any class'},
+{id:'robe',n:'Starfall Robe',s:'Clothing',r:'Mythic',k:'#3b2b8f',cls:'Any class'},
+{id:'veil',n:'Night Veil',s:'Clothing',r:'Secret',k:'#1b0f2e',cls:'Season 1 pass',secret:1},
+{id:'coat',n:'Wayfarer Coat',s:'Clothing',r:'Rare',k:'#4f7a5a',cls:'Ranger'},
+{id:'helm',n:'Ember Helm',s:'Head',r:'Rare',k:'#b8452c',cls:'Warrior'},
+{id:'crown',n:'Halo Crown',s:'Head',r:'Legendary',k:'#ffd34d',cls:'Any class'},
+{id:'hood',n:'Cleric Hood',s:'Head',r:'Epic',k:'#e9e4d8',cls:'Cleric'},
+{id:'mask',n:'Fox Mask',s:'Face',r:'Epic',k:'#f3f6fb',cls:'Assassin'},
+{id:'visor',n:'Ember Visor',s:'Face',r:'Rare',k:'#ff8a6c',cls:'Warrior'},
+{id:'cape',n:'Comet Cape',s:'Misc',r:'Legendary',k:'#2f7fd8',cls:'Any class'},
+{id:'scarf',n:'Long Scarf',s:'Misc',r:'Rare',k:'#d6402a',cls:'Any class'},
+{id:'trail1',n:'Ember Sparks',s:'Trail',r:'Rare',k:'#ff8a3a',cls:'Any class'},
+{id:'trail2',n:'Starlight Wake',s:'Trail',r:'Mythic',k:'#9fd8ff',cls:'Any class'},
+{id:'blade',n:'Dawn Blade',s:'Weapon',r:'Legendary',k:'#ffe08a',cls:'Sword'},
+{id:'staff',n:'Ember Staff',s:'Weapon',r:'Epic',k:'#ff5a36',cls:'Staff'},
+{id:'fox',n:'Ember Fox',s:'Pet',r:'Epic',k:'#ff8a3a',cls:'Companion skin'},
+{id:'owl',n:'Moon Owl',s:'Pet',r:'Legendary',k:'#c9d6ff',cls:'Companion skin'},
+{id:'wolf',n:'Frost Wolf',s:'Mount',r:'Epic',k:'#bfe3ff',cls:'Mount skin'},
+{id:'drake',n:'Sun Drake',s:'Mount',r:'Mythic',k:'#ff7a1a',cls:'Mount skin'}];
+const byId=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
+const PASSES=[
+{id:'bag',n:'Bigger Bag',d:'Holds more gear before you need to dismantle.',r:49,o:2},
+{id:'save',n:'Extra save slot',d:'A third character save.',r:49,o:2},
+{id:'load',n:'Extra loadouts',d:'More saved builds to swap between.',r:99,o:3},
+{id:'expr',n:'Expression Studio',d:'Layer, scale, move and recolor every cosmetic piece.',r:249,o:7},
+{id:'rest',n:'Extended Rest',d:'Your Base stores production for longer while you are away.',r:199,o:5}];
+const PACKS=[[79,2],[149,4],[399,11],[799,23],[1699,50],[4499,135]];
+const MERCH=[{n:'Ore',q:10,c:400},{n:'Refinement Ore',q:5,c:900},{n:'Skill XP tome',q:1,c:1200},{n:'Timber',q:50,c:300},{n:'Stone',q:50,c:300}];
+const init=()=>({orbs:42,coins:18450,owned:{tabard:1,helm:1,trail1:1,fox:1},eq:{Clothing:'tabard',Head:'helm',Trail:'trail1',Pet:'fox'},passes:{},patronClaim:true,firstBuy:true,starter:false,style:3});
+let S=init(),try_=null,tab='Featured',slot='Clothing',sel=null,payWith='orbs',mq={};
+
+const look=()=>{const e={...S.eq};if(try_)e[byId[try_].s]=try_;return e};
+const col=(e,s,d)=>e[s]?byId[e[s]].k:d;
+const hero=e=>{const cl=col(e,'Clothing','#5a6f8f'),hd=e.Head?byId[e.Head].k:null,fc=e.Face?byId[e.Face].k:null,ms=e.Misc?byId[e.Misc].k:null,tr=e.Trail?byId[e.Trail].k:null,wp=col(e,'Weapon','#d7e2ea'),pt=e.Pet?byId[e.Pet].k:null,lg=e.Weapon&&['Legendary','Mythic','Secret'].includes(byId[e.Weapon].r);
+return `<ellipse cx="100" cy="250" rx="60" ry="8" fill="#000" opacity=".25"/>
+${tr?`<path d="M30 240 q-25 -30 -8 -70 M44 246 q-30 -20 -26 -60" stroke="${tr}" stroke-width="6" fill="none" stroke-linecap="round" opacity=".8"/>`:''}
+${ms?`<path d="M64 100 L44 230 H156 L136 100z" fill="${ms}" opacity=".9"/>`:''}
+<path d="M66 246 l6-70 h56 l6 70z" fill="#2b3a4a"/>
+<rect x="60" y="96" width="80" height="88" rx="14" fill="${cl}"/><path d="M60 128 h80 v10 h-80z" fill="#0004"/>
+<circle cx="100" cy="66" r="29" fill="#f1d2b6"/><path d="M71 60 q29 -44 58 0 q-8 -20 -29 -22 q-21 2 -29 22z" fill="#14202b"/>
+${fc?`<path d="M80 60 h40 v14 q-20 10 -40 0z" fill="${fc}" opacity=".95"/>`:'<circle cx="90" cy="68" r="3" fill="#14202b"/><circle cx="110" cy="68" r="3" fill="#14202b"/>'}
+${hd?`<path d="M68 52 q32 -40 64 0 v6 h-64z" fill="${hd}"/>`:''}
+${lg?`<circle cx="172" cy="40" r="16" fill="${wp}" opacity=".35"/>`:''}
+<path d="M140 116 l34 -78" stroke="${wp}" stroke-width="8" stroke-linecap="round"/><path d="M134 124 l14 -6" stroke="#6b4a2a" stroke-width="7" stroke-linecap="round"/>
+${pt?`<g transform="translate(150 200)"><ellipse cx="20" cy="40" rx="18" ry="4" fill="#000" opacity=".2"/><circle cx="20" cy="22" r="15" fill="${pt}"/><path d="M8 12 l4-12 6 8 M32 12 l-4-12 -6 8" fill="${pt}"/><circle cx="15" cy="20" r="2" fill="#14202b"/><circle cx="25" cy="20" r="2" fill="#14202b"/></g>`:''}`};
+
+const bonus=()=>{let own=0,eq=0;for(const id in S.owned)own+=R[byId[id].r].o*.05;for(const s in S.eq)eq+=R[byId[S.eq[s]].r].eq;return{own,eq,style:S.style*.5}};
+const f=x=>(Math.round(x*100)/100).toString();
+const hud=()=>{$('hCoins').textContent=S.coins.toLocaleString('en-US')+' Coins';$('hOrbs').textContent=S.orbs+' Orbs';$('hDot').style.display=S.patronClaim&&S.passes.patron?'block':'none';$('heroSvg').innerHTML=hero(S.eq)};
+const priceChip=i=>i.secret?'<span class="chip">Season pass</span>':S.owned[i.id]?'<span class="chip own">Owned</span>':`<span class="chip">${R[i.r].o} Orb${R[i.r].o>1?'s':''}</span>`;
+const card=(i,big)=>`<button type="button" class="card${big?' big':''}" style="--c:${R[i.r].c}" data-item="${i.id}"><span class="sw" style="--k:${i.k}"></span><div><b>${esc(i.n)}</b><br><small>${esc(i.r)} · ${esc(i.s)}</small><br><small>${esc(i.cls)}</small></div><div>${priceChip(i)}</div></button>`;
+const stage=cap=>`<div class="stage"><svg viewBox="0 0 200 260">${hero(look())}</svg>${cap?`<div class="cap">${cap}</div>`:''}</div>`;
+const tryCap=()=>try_?`<span>Trying on: <b>${esc(byId[try_].n)}</b></span><button type="button" class="b" data-act="untry">Take off</button>`:'<span>Tap a card to try it on</span>';
+
+const TABS=['Featured','Wardrobe','Upgrades','Patron','Orbs'];
+const views={
+Featured:()=>stage(tryCap())+`<div class="right"><div class="cards">${card(byId.mantle,1)}${['robe','owl','trail2'].map(x=>card(byId[x])).join('')}
+${S.starter?'':`<button type="button" class="card big" style="--c:#ff5a36" data-act="offer"><div><b>Starter Pack</b><br><small>Legendary weapon, resources and three days of rewards</small></div><div><span class="chip">29 Robux</span></div></button>`}</div></div>`,
+Wardrobe:()=>stage(tryCap())+`<div class="right"><div class="rail">${SLOTS.map(s=>`<button type="button" class="${s===slot?'on':''}" data-slot="${s}">${s}</button>`).join('')}</div><div class="cards">${ITEMS.filter(i=>i.s===slot).map(i=>card(i)).join('')}</div></div>`,
+Upgrades:()=>`<div class="right" style="grid-column:1/-1"><h2>Upgrades</h2><div class="rows">${[...PASSES].sort((a,b)=>!!S.passes[a.id]-!!S.passes[b.id]).map(p=>`<div class="row"><span class="ic">${esc(p.n[0])}</span><div><b>${esc(p.n)}</b><p>${esc(p.d)}</p></div><div class="r">${S.passes[p.id]?'<span class="chip own">Owned</span>':`<button type="button" class="b" data-try="${p.id}">Try</button><button type="button" class="b p" data-pass="${p.id}">${p.r} Robux</button><button type="button" class="b" data-passo="${p.id}">${p.o} Orbs</button>`}</div></div>`).join('')}</div></div>`,
+Patron:()=>`<div class="right" style="grid-column:1/-1"><div class="patron"><h2>Tower Patron</h2><p><b>US$4.99 or 499 Robux a month</b></p><ul><li>Daily Orb claim, and missed days bank for up to a week</li><li>One extra Quick Earnings charge each day</li><li>A pick from the monthly cosmetic, including some Secret pieces</li><li>Patron nameplate color</li></ul>
+${S.passes.patron?`<div class="acts"><button type="button" class="b p" data-act="claim" ${S.patronClaim?'':'disabled'}>${S.patronClaim?'Claim 3 Orbs today':'Claimed today'}</button></div><p class="note">You can cancel any time in Roblox's subscription settings.</p>`:`<div class="acts"><button type="button" class="b p" data-act="sub">Subscribe</button></div>`}</div></div>`,
+Orbs:()=>`<div class="right" style="grid-column:1/-1"><h2>Orbs</h2><div class="cards">${PACKS.map(([r,o],n)=>`<button type="button" class="pack" data-pack="${n}">${S.firstBuy&&n===0?'<span class="badge">First buy: double</span>':''}<div><b>${o}</b> Orbs<br><small>${Math.round((o*49/r-1)*100)>0?'+'+Math.round((o*49/r-1)*100)+'% bonus':''}</small></div><span class="chip">${r.toLocaleString('en-US')} Robux</span></button>`).join('')}</div><p class="note">The first pack an account ever buys gives double Orbs, once.</p></div>`};
+
+const drawShop=()=>{$('tabs').innerHTML=TABS.map(t=>`<button type="button" class="tab${t===tab?' on':''}" data-tab="${t}">${t}</button>`).join('')+`<span class="sp"></span><span class="pill">${S.orbs} Orbs</span><button type="button" class="x" data-act="close" aria-label="Close">✕</button>`;$('sbody').innerHTML=views[tab]()};
+
+const itemPop=()=>{const p=$('pItem');if(!sel){p.classList.remove('on');return}const i=byId[sel],r=R[i.r],own=S.owned[i.id],on=S.eq[i.s]===i.id;
+p.innerHTML=`<h3>${esc(i.n)}</h3><p><b style="color:${r.c}">${i.r}</b> · ${esc(i.s)} · ${esc(i.cls)}</p><p>Owned bonus: +${f(r.o*.05)}% PvE damage and health</p><p>Worn bonus: +${f(r.eq)}% PvE, set by slot</p>
+<p>${i.secret?'From the Season 1 pass top rank':own?'In your Wardrobe':`${r.o} Orb${r.o>1?'s':''} or ${r.r} Robux`}</p>
+<div class="acts"><button type="button" class="b" data-act="try">Try</button>${i.secret?'':own?(on?'<button type="button" class="b" disabled>Equipped</button>':'<button type="button" class="b p" data-act="equip">Equip</button>'):`<button type="button" class="b p" data-act="buyo">Buy with Orbs</button><button type="button" class="b" data-act="buyr">Robux</button>`}</div>`;p.classList.add('on')};
+
+let pend=null;
+const conf=(title,lines,ok,okLabel)=>{pend=ok;const p=$('pConf');p.innerHTML=`<h3>${esc(title)}</h3>${lines.map(l=>`<p>${esc(l)}</p>`).join('')}<div class="acts c"><button type="button" class="b" data-act="cancel">Cancel</button><button type="button" class="b p" data-act="ok">${esc(okLabel)}</button></div>`;p.classList.add('on')};
+const toast=(msg,eqId)=>{const t=$('toast');t.innerHTML=`<span>${esc(msg)}</span>${eqId?`<button type="button" class="b" data-eq="${eqId}">Equip now</button>`:''}`;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),3500)};
+const robuxNote='A real game would open Roblox\u2019s purchase prompt here.';
+
+const open=id=>{$(id).classList.add('on')};
+const closeAll=()=>{['ovShop','ovChar','ovMerch','ovOffer'].forEach(x=>$(x).classList.remove('on'));$('pItem').classList.remove('on');$('pConf').classList.remove('on');sel=null;try_=null;hud()};
+const openShop=t=>{closeAll();if(t)tab=t;open('ovShop');drawShop()};
+
+const drawSide=()=>{const b=bonus();$('side').innerHTML=`<div class="sh"><h2 style="margin:0">Appearance</h2><span class="sp"></span><button type="button" class="x" data-act="close" aria-label="Close">✕</button></div>
+<div class="bon"><div><b>+${f(b.own)}%</b>Owned</div><div><b>+${f(b.eq)}%</b>Worn</div><div><b>+${f(b.style)}%</b>Style rank ${S.style}</div></div><p class="note">PvE only. Switched off in PvP.</p>
+${SLOTS.map(s=>{const ids=ITEMS.filter(i=>i.s===s&&S.owned[i.id]);return `<div class="slot"><b>${s}</b><div>${ids.length?ids.map(i=>`<button type="button" class="b${S.eq[s]===i.id?' p':''}" data-sideq="${i.id}" style="margin:.15em">${esc(i.n)}</button>`).join(''):'<span class="note">Nothing owned yet</span>'}</div></div>`}).join('')}
+<div class="acts"><button type="button" class="b" data-act="towardrobe">Get more in the Wardrobe</button></div>
+<p style="margin-top:.8em"><b>Saved looks</b></p><div class="acts"><button type="button" class="b">Farming</button><button type="button" class="b">Boss fights</button><button type="button" class="b">Photo</button></div>
+<p style="margin-top:.8em"><b>Colors and Materials</b></p><div class="acts">${['#b8452c','#2f7fd8','#127a4a','#f2c14e','#14202b'].map(c=>`<span class="sw" style="position:static;display:inline-block;--k:${c}"></span>`).join('')}<span class="chip" style="background:#24365a">Chrome · 4 Orbs</span><span class="chip" style="background:#24365a">Holographic · 6 Orbs</span></div>`};
+
+const drawMerch=()=>{$('pMerch').innerHTML=`<h3>Coin Merchant</h3><p>${S.coins.toLocaleString('en-US')} Coins</p>${MERCH.map((m,i)=>{const q=mq[i]||1;return `<div class="mrow"><div><b>${esc(m.n)} ×${m.q*q}</b><br><span class="note">${(m.c*q).toLocaleString('en-US')} Coins</span></div><div class="step"><button type="button" data-mq="${i}" data-d="-1" aria-label="Less">−</button><span>${q}</span><button type="button" data-mq="${i}" data-d="1" aria-label="More">+</button><button type="button" class="b p" data-mbuy="${i}" ${m.c*q>S.coins?'disabled':''}>Buy</button></div></div>`}).join('')}<p class="note">Fixed stock with daily limits, Coins only.</p>`};
+
+const drawOffer=()=>{$('pOffer').innerHTML=S.starter?`<h3>Starter Pack</h3><p>Already yours.</p><div class="acts"><button type="button" class="b" data-act="close">Close</button></div>`:`<h3>Starter Pack</h3><p>For your first steps up the Tower:</p><ul><li>A Legendary weapon around level 40 strength</li><li>A bundle of Ore, Skill XP and Coins</li><li>Extra rewards on each of the next three days</li></ul><p><b>29 Robux</b>, once per account. It waits in Featured if you skip it now.</p><div class="acts"><button type="button" class="b" data-act="close">Not now</button><button type="button" class="b p" data-act="buystarter">Buy for 29 Robux</button></div>`};
+
+const g=$('g');
+g.addEventListener('click',e=>{const t=e.target.closest('button,[data-close]');if(!t)return;const d=t.dataset;
+if(t.classList.contains('ov')){if(e.target!==t)return;if($('pConf').classList.contains('on')){$('pConf').classList.remove('on');return}if($('pItem').classList.contains('on')){sel=null;$('pItem').classList.remove('on');return}closeAll();return}
+if(t.id==='bShop')return openShop();
+if(t.id==='bChar'){closeAll();open('ovChar');drawSide();return}
+if(t.id==='bMerch'){closeAll();open('ovMerch');drawMerch();return}
+if(d.tab){tab=d.tab;sel=null;$('pItem').classList.remove('on');drawShop();return}
+if(d.slot){slot=d.slot;drawShop();return}
+if(d.item){sel=d.item;try_=sel;drawShop();itemPop();return}
+if(d.eq){S.eq[byId[d.eq].s]=d.eq;$('toast').classList.remove('on');hud();if($('ovShop').classList.contains('on'))drawShop();return}
+if(d.sideq){const i=byId[d.sideq];S.eq[i.s]===i.id?delete S.eq[i.s]:S.eq[i.s]=i.id;hud();drawSide();return}
+if(d.mq){const i=+d.mq;mq[i]=Math.max(1,Math.min(9,(mq[i]||1)+ +d.d));drawMerch();return}
+if(d.mbuy){const m=MERCH[+d.mbuy],q=mq[+d.mbuy]||1;S.coins-=m.c*q;hud();drawMerch();toast(`Bought ${m.n} ×${m.q*q}`);return}
+if(d.try){toast('Trying '+PASSES.find(p=>p.id===d.try).n+' for this session');return}
+if(d.pass||d.passo){const p=PASSES.find(x=>x.id===(d.pass||d.passo));if(d.passo){if(S.orbs<p.o)return toast('Not enough Orbs');conf('Buy '+p.n+'?',[p.o+' Orbs','Orbs after: '+(S.orbs-p.o)],()=>{S.orbs-=p.o;S.passes[p.id]=1;toast(p.n+' unlocked')},'Buy')}else conf('Buy '+p.n+'?',[p.r+' Robux',robuxNote],()=>{S.passes[p.id]=1;toast(p.n+' unlocked')},'Buy');return}
+if(d.pack){const [r,o]=PACKS[+d.pack],got=S.firstBuy?o*2:o;conf(`Buy ${o} Orbs?`,[r.toLocaleString('en-US')+' Robux',S.firstBuy?`First buy: you get ${got} Orbs`:'',robuxNote].filter(Boolean),()=>{S.orbs+=got;S.firstBuy=false;toast(`Added ${got} Orbs`)},'Buy');return}
+switch(d.act){
+case 'close':return closeAll();
+case 'untry':try_=null;sel=null;$('pItem').classList.remove('on');return drawShop();
+case 'try':try_=sel;return drawShop();
+case 'equip':S.eq[byId[sel].s]=sel;hud();drawShop();return itemPop();
+case 'buyo':{const i=byId[sel],c=R[i.r].o;if(S.orbs<c){conf('Not enough Orbs',[`${i.n} costs ${c} Orbs and you have ${S.orbs}.`],()=>{tab='Orbs';sel=null;try_=null;$('pItem').classList.remove('on');drawShop()},'See Orb packs');return}
+conf('Buy '+i.n+'?',[c+' Orb'+(c>1?'s':''),'Orbs after: '+(S.orbs-c)],()=>{S.orbs-=c;S.owned[i.id]=1;toast(i.n+' added to your Wardrobe',i.id)},'Buy');return}
+case 'buyr':{const i=byId[sel];conf('Buy '+i.n+'?',[R[i.r].r+' Robux',robuxNote],()=>{S.owned[i.id]=1;toast(i.n+' added to your Wardrobe',i.id)},'Buy');return}
+case 'cancel':$('pConf').classList.remove('on');return;
+case 'ok':{$('pConf').classList.remove('on');const fn=pend;pend=null;if(fn)fn();hud();if($('ovShop').classList.contains('on')){drawShop();if(sel)itemPop()}return}
+case 'offer':closeAll();open('ovOffer');return drawOffer();
+case 'buystarter':S.starter=true;S.orbs+=5;closeAll();return toast('Starter Pack added: weapon, resources and day 1 rewards');
+case 'claim':S.orbs+=3;S.patronClaim=false;hud();return drawShop();
+case 'sub':conf('Subscribe to Tower Patron?',['US$4.99 or 499 Robux a month','A real game would open Roblox\u2019s subscription prompt here.'],()=>{S.passes.patron=1;toast('Welcome, Patron')},'Subscribe');return;
+case 'towardrobe':return openShop('Wardrobe');
+}});
+$('dShop').onclick=()=>openShop('Featured');
+$('dChar').onclick=()=>{closeAll();open('ovChar');drawSide()};
+$('dMerch').onclick=()=>{closeAll();open('ovMerch');drawMerch()};
+$('dOffer').onclick=()=>{closeAll();open('ovOffer');drawOffer()};
+$('dReset').onclick=()=>{S=init();mq={};tab='Featured';slot='Clothing';closeAll()};
+addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+hud();
+}
+</script>
+</body>
+</html>

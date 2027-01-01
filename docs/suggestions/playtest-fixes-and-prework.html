@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TOAT playtest fixes and pre-work</title>
+<meta name="claude:search" content="Build-ready design specs for Tower of All Trades, a Roblox semi-idle RPG: fixes from a December playtest (reward and purchase feel, notifications, a vanity eye toggle, clothing attachment, the run continuing on every screen, pets, side road attempts, tutorials, perfect timing from queued skills, animated colors, VIP and VIP+ color tools, Power Level, idle balance, the borrowed partner, class swap cooldowns, bulk upgrades, gear sorting, settings, performance and an admin gift tool) and concepts for open to-do items, plus a reference on how NetEase games handle cosmetics. Opens with a live custom gradient maker painted on a hero cloak. Also known as a design handoff, spec sheet or patch plan.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:dark;--sky:#2b1238;--ink:#fff3e2;--soft:#e3cfe0;--stone:#4a2857;--stone2:#3a1d48;--edge:#7b4a86;--gold:#ffc531;--pink:#ff6fa5;--mint:#5fe0b0;--dark:#1b0a25}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--sky);color:var(--ink);font:500 16px/1.55 Montserrat,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:900}
+h1{font-size:clamp(32px,7vw,50px)}
+h2{font-size:clamp(25px,5vw,34px)}
+h3{font-size:19px;line-height:1.2}
+p{margin:0}
+.band{padding:clamp(26px,5vw,56px) max(5vw,16px)}
+.in{max-width:1120px;margin:auto}
+.top{background:linear-gradient(#ff8f6b,#d9527f 46%,#6d2a72 100%)}
+.top .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.say{display:grid;gap:14px}
+.say p{max-width:34em;color:#fff}
+.btn{min-height:44px;padding:0 18px;border:0;border-radius:12px;background:var(--dark);color:#fff;font:700 15px Montserrat,sans-serif;cursor:pointer;justify-self:start}
+.btn.gold{background:var(--gold);color:#2a1200}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.maker{background:var(--dark);border-radius:18px;padding:16px;display:grid;gap:12px}
+.maker .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.maker canvas{width:100%;height:auto;aspect-ratio:4/3;display:block;border-radius:12px;background:#140720}
+.maker label{font-size:14px;color:var(--soft);display:flex;gap:8px;align-items:center}
+.seg button{min-height:40px;padding:0 12px;border:2px solid var(--edge);border-radius:10px;background:none;color:var(--ink);font:700 14px Montserrat,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#2a1200}
+.stops input{width:44px;height:44px;border:2px solid var(--edge);border-radius:10px;background:none;padding:2px;cursor:pointer}
+.small{font-size:14px;color:var(--soft)}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);background:var(--dark);white-space:nowrap}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:99px;background:var(--stone);font-weight:700;font-size:15px}
+section{border-top:6px solid var(--dark)}
+section:nth-of-type(odd){background:var(--stone2)}
+section:nth-of-type(even){background:var(--stone)}
+.lead{margin:8px 0 20px;color:var(--soft);max-width:48em}
+ol.order{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:10px;counter-reset:n}
+ol.order li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:2px 12px;background:var(--dark);border-radius:14px;padding:12px 14px;counter-increment:n}
+ol.order li::before{content:counter(n);grid-row:span 2;font:900 28px/1 Montserrat,sans-serif;color:var(--gold)}
+ol.order span{color:var(--soft);font-size:15px}
+.cards{display:grid;gap:14px}
+.card{background:var(--dark);border-radius:16px;padding:18px clamp(14px,3vw,24px);display:grid;gap:10px}
+.card header{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:baseline}
+.tag{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;color:#2a1200}
+.ref{background:var(--soft)}.ask{background:var(--mint)}.mine{background:var(--pink)}.mix{background:var(--gold)}
+.card q{color:var(--soft);font-size:15px;font-style:italic}
+dl{margin:0;display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 16px}
+dt{font-weight:700;color:var(--gold);font-size:15px}
+dd{margin:0;font-size:15.5px}
+dd ul{margin:0;padding-left:1.1em}
+dd li{margin-bottom:4px}
+code{font-size:14px;background:#2f1a3b;padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+.need{columns:2 320px;column-gap:28px;padding:0;margin:0;list-style:none}
+.need li{break-inside:avoid;padding:8px 0;border-bottom:1px solid var(--edge)}
+.need b{color:var(--gold)}
+textarea.copy{width:100%;height:120px;margin-top:10px;font:14px monospace;background:var(--dark);color:var(--ink);border:2px solid var(--edge);border-radius:10px}
+@media(max-width:760px){.top .in{grid-template-columns:minmax(0,1fr)}dl{grid-template-columns:minmax(0,1fr)}dt{margin-top:6px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style></head><body>
+<header class="band top"><div class="in">
+<div class="say">
+<h1>Playtest fixes and pre-work for the tower</h1>
+<p class="toat-note" style="margin:10px 0 14px;padding:10px 14px;border:1px solid currentColor;border-radius:8px;font-size:15px;line-height:1.5"><b>Suggestions only.</b> Everything here is a suggestion. Take what works and is healthy for the game while keeping TOAT successful, profitable and enjoyable, and follow your creative vision.</p>
+<p>Your playtest notes from December 28 to 31, turned into specs your build session can pick up on Saturday, plus concepts for the open items on your Tower to-do list.</p>
+<p>Green tags are your asks, pink tags are my suggestions, and gold tags mix both. Numbers I chose are marked as mine, and the build session can change them.</p>
+<button class="btn" id="copyAll">Copy every spec as text</button>
+<p class="small" id="copyNote"></p>
+</div>
+<div class="maker" aria-label="Custom gradient maker preview">
+<canvas id="cv" width="640" height="480" role="img" aria-label="A hero cloak painted with the gradient you build below"></canvas>
+<div class="row seg" id="styles"></div>
+<div class="row stops" id="stops"></div>
+<div class="row">
+<button class="seg-add btn" id="addStop">Add a stop</button>
+<button class="btn" id="delStop">Remove a stop</button>
+<label for="speed">Speed <input id="speed" type="range" min="0" max="3" step="0.25" value="1"></label>
+</div>
+<p class="small">VIP+ gradient maker, as specced in fix 11. Two to six colors.</p>
+</div>
+</div></header>
+<nav id="nav"><a href="#order">Build order</a><a href="#fixes">Playtest fixes</a><a href="#todo">To-do pre-work</a><a href="#netease">NetEase cosmetics</a><a href="#needs">Needs the code first</a></nav>
+<main>
+<section class="band" id="order"><div class="in">
+<h2>Build these in this order</h2>
+<p class="lead">The run that keeps going comes first, because idle play is the game's main promise. After that, the order goes by how often a player feels it.</p>
+<ol class="order" id="orderList"></ol>
+</div></section>
+<section class="band" id="fixes"><div class="in">
+<h2>Playtest fixes</h2>
+<p class="lead">Each card says what the player sees, the numbers, the sounds and effects, notes for the Luau side, and one check that proves it works.</p>
+<div class="cards" id="fixCards"></div>
+</div></section>
+<section class="band" id="todo"><div class="in">
+<h2>To-do items that can be designed now</h2>
+<p class="lead">Every open item on your Tower to-do list, lit or not, as your build session left it on December 28. These are concepts and first numbers, so the build goes faster later.</p>
+<div class="cards" id="todoCards"></div>
+</div></section>
+<section class="band" id="netease"><div class="in">
+<h2>NetEase cosmetics reference</h2>
+<p class="lead">How NetEase's own games and the ones it makes with partners handle looks, read on December 30, and what fits TOAT's cosmetics plan. All of these games keep cosmetics free of stats. TOAT keeps its PvE-only bonuses, since that's your design.</p>
+<div class="cards" id="refCards"></div>
+</div></section>
+<section class="band" id="needs"><div class="in">
+<h2>These need the code first</h2>
+<p class="lead">I can't see the game's code from here, so these wait for your build session or for you.</p>
+<ul class="need" id="needList"></ul>
+</div></section>
+</main>
+<script>{
+const ORDER=[
+["The run keeps going on every screen","Fix 1. Your main promise for idle play."],
+["Idle play can't beat the game","Fix 13. A starter build on AUTO should stall on Floor 1."],
+["Borrowed partner can't carry you","Fix 14. Part of the same problem."],
+["Class swap cooldown and the ×2 class fix","Fixes 15 and 16."],
+["Rewards you can see and hear","Fix 2. Every claim, drop and goal feeds it."],
+["Perfect timing from a queued press","Fix 9. Felt in every fight."],
+["Equip, then show or hide","Fix 4. The vanity eye."],
+["Clothes stay on the body","Fix 5. Likely a weld change."],
+["Gear sorting, quick equip and bulk upgrades","Fixes 19 and 17."],
+["Admin panel and gift tool","Fix 22. Speeds up all testing."],
+["Drop rates, blacksmith sets, raid sets and clearing out","Fixes 28, 29, 31 and 30."],
+["Big floor bosses with 4 and 8 seats","Fix 32."],
+["Break In by hand: AUTO switch, aim, dash, exploring, and the Dungeon board","Fixes 23, 24, 25 and 33."],
+["The ladder and Hollow Floors","Fixes 27 and 26."],
+["Pets open early, locks say why","Fix 6."],
+["Side roads: 10 a day each, plus refreshes","Fix 7."],
+["Buying feels good","Fix 3. Reuses fix 2."],
+["First-time guides","Fix 8."],
+["Fewer caps, more polish, settings and performance","Fixes 18, 20 and 21."],
+["Animated colors, VIP swaps, VIP+ wheel and gradients","Fixes 10 and 11."],
+["Power Level from real stats, at a bigger scale","Fixes 12, 12b and 12c."],
+["Pacing that pushes without hurting","Fix 12d, set together with fix 13."]];
+const FIX=[
+{t:"1. The run keeps going on every screen",g:"ask",q:"The game also doesn't continue to play while I'm off of the tower expedition screen, which was one of our main things.",r:[
+["What the player sees","The fight goes on whatever screen is open: the Base, Character, Shop, Wardrobe, the tower map, the Dressing tent and every menu. Screens only change the camera and HUD. The run stops only when the player presses Stop or leaves the game."],
+["Other modes","When the hero goes into Break In, a side road, a raid, the camp or any other mode with its own fight, the expedition doesn't pause. It keeps going as a background run on the server, on the saved stage, with the same stats and AUTO rules but no visuals. Both runs count at the same time: the mode's rewards go to that mode, and the expedition's rewards go to a Background line in the rewards log. When the mode ends, the expedition screen picks up where the background run is."],
+["Wins and losses","The background run clears, pushes and farms just as the shown run would. After a loss it retries the same stage at once. After 2 losses in a row on one stage, it falls back to farming the best cleared stage, as fix 13 says, and keeps going."],
+["Leaving the game","Leaving is the only stop. Offline time then gives the level 1 offline claim, your call on December 31: the offline chest fills while you're away, up to its cap, beside the Base production in your design docs. The run itself doesn't keep fighting offline."],
+["Live run pill","On every screen except the expedition screen, a small pill at the top shows the floor and stage, a wave bar, and a boss icon while a boss is up. Tapping it goes back to the fight. The v806 corner window on the Character screen stays as it is."],
+["While you were away","If more than 60 seconds passed off the fight screen, coming back shows one line for 4 seconds: waves cleared, Coins, XP and the best drop. The numbers come from the server's run log. (60 and 4 seconds are mine.)"],
+["Boss moments","If a boss with player input (weak points, zone picks) starts while a menu is open, the pill pulses and AUTO handles it. The game never switches screens by itself."],
+["Luau notes","<ul><li>Check whether the AUTO loop sits on the client and is tied to <code>ExpeditionScreen.Visible</code>, a RenderStepped binding or a task that is cancelled when the screen closes. Look in <code>ExpeditionScreen.luau</code> and <code>CharacterLayout.luau</code>.</li><li>Your design docs put AUTO in the same server action executor as player presses. If AUTO lives on the client, keep it sending intents while the screen is hidden, or move the decision to the server.</li><li>When the fight is off screen, the client can stop drawing far effects to save phones, but it keeps receiving events.</li><li>The background run is the same server executor without physics or animation. My guess is it can tick 4 to 5 times a second. If a full server gets heavy, background runs on stages already cleared can switch to estimated clears based on the last 3 real clear times of that stage. A stage not yet cleared always needs the real background fight.</li></ul>"],
+["Check","Open the Shop for 3 minutes on a wave stage, then go back: the wave count has moved about as far as if you had stayed. Then do a full Break In: the expedition has cleared stages meanwhile, and the log shows them under Background."]]},
+{t:"2. Rewards you can see and hear",g:"mix",q:"The claiming and sounds for rewards, claims, etc are not satisfying or nice. When claiming goals and whatnot, it's hard to know what I got since there are no like notifications with the info.",r:[
+["Three sizes","<ul><li><b>Small</b> (Coins, XP, ordinary materials): a toast at the top center with the icon and amount, like +1,250 Coins. Grants within 0.6 s merge. It stays 2.5 s, at most 3 stacked. The top bar counter ticks up over 0.4 s and bumps.</li><li><b>Medium</b> (goals, achievements, dailies, gear, skills, pets, cosmetics): a card slides up from the bottom center with the name of what you claimed. Tiles pop in 80 ms apart, each with icon, rarity frame, amount and name. Gear and cosmetic tiles get an Equip button. It stays until tapped, or 4 s.</li><li><b>Big</b> (level up, promotion, Prestige, Legendary or better, Starter Pack, first clear of a floor): a soft dim, a light burst behind the item, and the item rises and settles over 1.2 s. Tap skips it at any moment.</li></ul>"],
+["Claim button","Pressing squashes it to 92%; releasing springs it to 105%, then 100%. When the server confirms, 6 to 12 small icons fly from the button to their counter along a curve over 0.45 s, and the counter bumps as they land. Claim all plays one flight per kind of reward, then one summary card with everything."],
+["Rewards log","An inbox icon on the top bar keeps the last 50 grants with time and source, so nothing gets missed. Your design docs already ask for a lasting receipt."],
+["Sounds","All under 1 second, in one Rewards sound group with its own volume slider:<ul><li>Tap: a soft wooden click.</li><li>Fly: each landing ticks one semitone higher, up to 8.</li><li>Land: a bright chime.</li><li>Rarity: Rare a two-note bell, Epic three notes, Legendary a choir swell, Mythic a swell with shimmer, Secret a low hit, then sparkle.</li><li>Level up: a 1.5 s fanfare.</li></ul>Music drops 4 dB for 0.6 s under Big moments only. (The sound picks are mine; your Dec 22 sound page may already set a style.)"],
+["Rules","<ul><li>Play a reward only after the server confirms the grant, never a guess.</li><li>Fight warnings come first: during a boss telegraph, rewards wait and play after.</li><li>The Quiet setting keeps toasts, and drops the flights and rarity sounds.</li></ul>"],
+["Luau notes","Claim remotes return a grant list: <code>{kind, id, amount, rarity, source}</code>. One client module (I'd call it <code>Client/RewardFeed</code>) takes grant lists from every source (goals, achievements, dailies, shop, summons, run end) and decides size, merging and queueing. <code>RunEndCard</code> and the shop receipt feed it instead of drawing their own. Put the pure merge and size logic in <code>Shared/Presentation</code>, so Lune tests can cover it."],
+["Check","Claim all on 5 goals. You get one flight per currency, one summary card with all 5, and 5 entries in the log."]]},
+{t:"3. Buying feels good",g:"mix",q:"Purchasing items also doesn't feel satisfying.",r:[
+["Orbs or Coins","When the server confirms, the price chip flips into Owned with a light sweep across the card. The item flies to the Wardrobe or bag icon, which keeps a dot until opened. Then a Medium or Big moment by rarity, with Equip now. The balance ticks down quickly with a soft pour sound, never a harsh one."],
+["Robux","After Roblox's prompt closes, the card shows Getting your item with a spinner, never a fake success. When ProcessReceipt grants it, the same reveal plays. After 10 s the card says it will arrive shortly, and the rewards log records it when it lands."],
+["Bundles","The Starter Pack and other bundles open like a box: the lid pops, tiles fan out one at a time, and the biggest tile comes last."],
+["Sounds","A bright two-note confirm, the pour, then the rarity sound from fix 2."],
+["Luau notes","Hook into the existing <code>Server/Purchases</code> flow and the <code>ShopModel</code>/<code>ShopScreen</code> receipt, and reuse RewardFeed's sizes."],
+["Check","Buy an Epic with Orbs: chip flips, item flies to the Wardrobe icon, Medium card with Equip now, log entry."]]},
+{t:"4. Equip, then show or hide",g:"ask",q:"You shouldn't be forced to wear cosmetics rather than equip and hide or show via vanity. A small eye button or something could be used to toggle it.",r:[
+["What the player sees","Each slot is either equipped (its bonus counts) or not, and either shown or hidden. An eye button on every slot row and on the item sheet switches shown and hidden. A hidden slot keeps its equipped PvE bonus and shows the layer under it: hiding a hat shows the hair, hiding an outfit shows the class starter attire, hiding a weapon skin shows the base weapon, and hiding a trail shows none."],
+["Eye button","44 px target. An open eye means shown, a crossed-out eye means hidden, and the slot picture greys to 40% when hidden. Show all and Hide all sit at the top of the slot list. Saved looks remember shown and hidden for each slot."],
+["Others' cosmetics","My suggestion: a setting called Show other players' cosmetics, with All, Friends or Simple, for slow phones."],
+["Luau notes","Save as <code>save.cosmetics.hidden = { head = true, trail = true }</code>, where a missing slot means shown. The server applies it in <code>HeroDress</code>, so other players see only what's shown. Bonus math in <code>CosmeticStats</code> reads equipped, never shown."],
+["Check","Equip a Legendary hat and hide it. The stat sheet still has the equipped bonus, the hair shows, and a second client sees no hat."]]},
+{t:"5. Clothes stay on the body",g:"ask",q:"When in game the clothes were lagging behind my character's body.",r:[
+["Likely cause","This is my guess, since I couldn't see the code. Pieces are probably moved each frame by a script (CFrame set in Heartbeat or RenderStepped, or Align constraints) instead of being welded, so they trail a frame behind, more when moving fast or on a slow connection. Another possibility is that they're welded on the server while the hero moves on the client."],
+["Fix","<ul><li>Weld every rigid piece to its limb in the same assembly with WeldConstraint or RigidConstraint, or a Motor6D if it needs to animate. Set Anchored false, Massless true, and CanCollide, CanTouch and CanQuery false.</li><li>Never set a piece's CFrame each frame.</li><li>Layered clothing uses WrapLayer on a body with WrapTargets.</li><li>For capes, scarves and hair sway, only the loose part moves by bones. The root stays welded.</li><li>If outfits are built on each client for speed, the client that owns the hero welds them locally and doesn't wait for server welds.</li></ul>"],
+["Check","Dash and run at full speed with 200 ms of simulated lag. No frame shows a gap between a piece and its limb. Test on a phone too."]]},
+{t:"6. Pets open early, and locks say why",g:"mix",q:"The pet stuff was closed off for some reason.",r:[
+["When pets open","Your design docs put companions at level 15. I suggest opening Pets after Floor 1's boss, with a free starter pet picked from three and one Pet trip slot."],
+["Every lock explains itself","A locked button or tab shows a lock, the reason and the progress, like Opens after Floor 1's boss. You're on Stage 7 of 10, and a Take me there button. Never a blank tab or a grey button with no reason."],
+["When it opens","A Big moment, a ring on the button until it's opened, then the three-step guide from fix 8."],
+["Luau notes","You said the features shown as off on your to-do page were never started or were forgotten, not turned off on purpose. Pets may be the same, so check whether the Pets tab was ever finished and opened up. Everything in that state has its own card in the to-do section."],
+["Check","A new save that beats Floor 1's boss gets the Pets tab, the starter pick and one working trip slot."]]},
+{t:"7. Side roads: at least 10 runs a day each, with refreshes",g:"mix",q:"If you're gonna do that, make it at least 10 per day each, and allow for purchases of refreshes.",r:[
+["Free runs","10 free runs a day on each of the four roads, counted separately, so 40 a day. They reset at the game's daily reset, with a countdown on the road card. My suggestion: unused free runs carry over, up to 20 per road, so once-a-day players don't lose them."],
+["Refreshes","My suggested prices: +10 runs on one road for 29 Robux or 1 Orb, and +10 on all roads for 79 Robux or 2 Orbs. Up to 5 refreshes per road a day, so nobody spends by accident. The Refresh button shows on the road card at 0 runs, and the end card's Run again becomes Refresh +10."],
+["Sweep","My suggestion: a road cleared with 3 stars can be swept. It gives an instant result with the rewards of your best clear and uses a run. There's a Sweep ×5 button too."],
+["Tower Patron","My suggestion: +5 free runs per road a day."],
+["Luau notes","Per save: <code>save.sideRoads[id] = {used, banked, refreshes, day}</code>, checked by the server when a run starts. One developer product per refresh kind, with ProcessReceipt safe to run twice. The Orb route uses your existing Orb spend."],
+["Check","Run a road 10 times and the card shows 0. A refresh adds 10, the 11th run works, and the next day resets."]]},
+{t:"8. First-time guides that help and then get out of the way",g:"mix",q:"The onboarding when trying new things or tutorials needs polish and adjustments.",r:[
+["One pattern for every feature","<ul><li>Unlock: the feature's icon flies to its button, which keeps a soft ring until first opened.</li><li>First open: at most 3 steps. Each is a spotlight on one control with one sentence of 12 words or fewer, plus Next and Skip.</li><li>Later: a ? button in the menu's corner replays it, and the Guide book gets the page.</li></ul>"],
+["Rules","<ul><li>Never cover a fight warning or stop the run.</li><li>One guide at a time; the rest wait in line.</li><li>Tapping outside the spotlight does nothing. Only Skip closes it.</li><li>The player does the first real claim or equip themselves.</li><li>Whole words, like Magic Defense.</li></ul>"],
+["Guides to write","My list: Gear and the Forge, Talents, Skills and timing, Pets and Pet trips, Side roads, Break In, the Wardrobe and the vanity eye, the Shop, the Base and the Dressing tent, Style rank, Goals."],
+["Luau notes","Guide flags per save, <code>save.guides[id] = true</code>. One <code>Client/GuideCoach</code> draws the dim with a cut-out from four frames, and the steps live in a data table in <code>Shared/Data</code>."],
+["Check","Unlock Pets while a boss warning is up. The guide waits until the warning ends."],
+["Still open","I couldn't see which moments felt rough. When you're back in the build session on Saturday, naming the screens that felt off will help it most."]]},
+{t:"9. Perfect timing works from a queued press",g:"ask",q:"The perfect timing for skills and core skills needs to work off of when you queue them too since you can't always use them or you won't always be in range.",r:[
+["New rule","If a skill can't fire yet (cooldown in its last 1 s, the hero busy with another action, or the target out of range), a press queues it. The skill fires as soon as it can, and the hero moves into range if needed. It's graded on how close the press was to the moment the skill became ready, not on when it fired."],
+["Ready moment","The latest of the cooldown's end, the end of the current action and having enough Energy. Range doesn't count: pressing on time and then walking into range keeps the Perfect."],
+["Windows","Keep your current values if they differ. Otherwise, my suggestion: Perfect from 0.25 s before ready to 0.15 s after; Good up to 0.6 s either side. A press earlier than 1 s before ready doesn't queue and gets a short buzz, so mashing doesn't work."],
+["What the player sees","A ring on the skill button closes toward the ready moment in the last second. A queued press lights the button's edge. A Perfect flashes on the cast with its own sound."],
+["Core and AUTO","Core skills follow the same rule. AUTO casts keep whatever grading they have now."],
+["Luau notes","<ul><li>The server stamps the press when it arrives and allows up to 0.1 s extra for half the ping.</li><li>One queued press per skill; a newer press replaces it.</li><li>In the action executor, the intent carries <code>pressedAt</code>. On dispatch, <code>grade = Timing.grade(pressedAt, readyAt)</code>, with <code>readyAt = max(cooldownEnd, actionEnd, energyAt)</code>.</li></ul>"],
+["Check","Stand 10 studs out of range and press 0.1 s before the cooldown ends. The hero walks in, casts and gets Perfect."]]},
+{t:"10. Animated colors for every style",g:"mix",q:"There are no animated neutral colors or animated colors for each style.",r:[
+["What gets added","Every color set gets animated versions beside its flat colors: Shimmer (a light sweep), Breathe (brightness rises and falls) and Flow (neighboring colors in the set slide across). Neutral sets get them too, such as Pearl shimmer, Silver flow, Onyx glint and Smoke drift."],
+["Who gets them","My suggestion: basic free colors stay flat. Animated versions come with Epic and better sets and from the shop. Mythic and Secret multicolor sets keep their own made animation. Once a set is owned, its animated versions are free to pick. VIP and VIP+ add customizing on top (fix 11)."]]},
+{t:"11. VIP material swaps, VIP+ color wheel and custom gradients",g:"mix",q:"Settled with you: VIP gets simple material color swaps, and VIP+ gets the color wheel and custom gradients.",r:[
+["Free","Basic colors, plus the colors that come with any set you own."],
+["VIP","Preset color swaps for materials you own. Each material, like chrome or holographic, gets 8 to 12 preset tints to switch between. (The count is mine.)"],
+["VIP+","Everything in VIP, plus a color wheel (hue ring, saturation and brightness square, a hex field, 8 recent colors and a color pick from any set you own) and the custom gradient maker. VIP+ counts as VIP everywhere."],
+["Gradient maker","<ul><li>2 to 6 color stops, dragged along a bar. The cap of 6 is mine, for phones.</li><li>Styles: Linear (with an angle), Radial (from the center out), Swirl (spins around the body), Random (patches drift and swap), Wave (stripes scroll) and Pulse (the whole piece cycles through the stops).</li><li>Speed from 0.25× to 3×, or Still, with direction for Linear and Wave and reverse for Swirl.</li><li>Apply it to one channel (primary, secondary, trim, accent, glow) or the whole piece.</li><li>Save up to 10 gradients. They show in the color list like any set.</li></ul>"],
+["Where it works","Outfits, weapons, pets, later mounts, trails, auras and the name on the profile."],
+["What VIP+ is","Your calls on January 1: VIP+ is a one-time pass at about 1,999 Robux. Besides these color tools, it opens the season pass's VIP+ Elite row in every season. Premium is still bought separately for 100 Orbs each season, and Tower Patron stays a separate monthly plan."],
+["Luau notes","<ul><li>Roblox parts can't show a gradient, so the painter picks a color for each part on every update. Linear and Wave use the part's position along the chosen axis plus time. Radial uses distance from the hero's center. Swirl uses the angle around the hero's up axis plus time. Random uses a fixed random phase for each part, from a seed. Pulse uses one phase for all parts.</li><li>Trails, beams and particles take a ColorSequence (up to 20 keypoints), rebuilt 15 times a second. Profile names use UIGradient with a tweened Rotation and Offset.</li><li>One client Heartbeat loop runs all animated paint: 30 updates a second for your hero, 15 for others, and none past 80 studs or when hidden.</li><li>Save shape: a color stays a preset id string, or becomes <code>{kind=\"gradient\", stops={{\"#7b4bff\",0},{\"#ffc531\",1}}, style=\"swirl\", speed=1, angle=45, seed=1}</code>. The server checks the stop count, hex values and ranges. Gradients count toward the cap of 48 painted things.</li></ul>"],
+["Shop clash","Your launch shop spec sells Colors and Materials as developer products. I suggest materials stay bought or earned, and VIP only recolors the materials a player already owns."]]},
+{t:"12. Power Level from real stats",g:"ask",q:"Undo that inflation and instead tune PL so it reflects real stat totals, while the normal progression to first prestige naturally lands around 100k.",r:[
+["Rule","PL comes only from final stats. A bonus raises PL only by raising the stat it raises. Remove the extra PL per bonus that the last change added."],
+["Formula","No hidden weights. Both halves are real amounts of damage, so adding them means something:<ul><li><b>Offense</b> = the damage your build deals in 10 seconds against a training dummy with no Defense: DPS × 10. DPS comes from the real rotation: hit damage from Attack or Magic Attack and each skill's own multiplier, hits per second from attack speed and cooldowns, then crit (1 + crit chance × (crit damage − 1)) and every damage % bonus, exactly as combat applies them.</li><li><b>Survival</b> = the damage you can take before falling: Health ÷ (1 − damage reduction from Defense and Magic Defense, averaged), plus shields.</li><li><b>PL</b> = Offense + Survival, rounded. Nothing else.</li></ul>"],
+["Where the size comes from","There's no multiplier on PL. How big it reads comes only from how big the game's stats are, which is the scale in fix 12b. The 10 seconds is the one fixed number, and it's written in the tooltip: Damage in 10 s plus damage you can take."],
+["Why it works","+10% Attack raises Offense by exactly 10%, and a +5% damage bonus raises it by exactly 5%. No bonus can add more PL than the damage or toughness it really adds. The PL tooltip shows DPS, Offense and Survival so players can check it."],
+["Luau notes","A pure <code>Shared/Progression/PowerLevel.compute(stats)</code>, computed by the server when stats change, with a short delay to batch changes. Tests: doubling Attack doubles the offense half; the PL tooltip's DPS matches the training dummy's measured DPS within 2%; an owned cosmetic's +0.5% raises PL by no more than that."],
+["Check","Print PL for test heroes at levels 1, 20, 40, 60 and 80, and check the curve rises smoothly to the target."]]},
+{t:"12b. Power Level that feels big and stays honest",g:"mix",q:"Like all the stats adding up and the percentages and whatnot should genuinely calculate your score, not some bogus super weight on everything. 1m can come during first prestige, but I feel players should pass 100k before prestige 1.",r:[
+["Your curve","Players pass 100K PL before Prestige 1. 1M comes during the first Prestige run, between Prestige 1 and 2, and million+ PL or DPS is normal by Prestige 2, where the first hybrid class opens."],
+["Targets","My guesses, for a normal player: a new hero near 5K; the Floor 1 boss near 9K; Prestige 1 near 150K; 1M about halfway through the Prestige 1 run; Prestige 2 near 2M. That's 30× from the start to Prestige 1, and about 13× more by Prestige 2."],
+["What the hits do","Capybara Go's chapter skip power runs from 5.76K at chapter 1 to 971K at chapter 10, 6.90B at chapter 100 and 2.00T at chapter 250. NIKKE builds its power from real stats. Writers on idle games say starting with big numbers kills the climb, and that numbers excite because of what they stand for. Idle games show big values as K, M, B and T with at most two decimals."],
+["Scale and spread","<ul><li><b>Scale</b> is how many digits every number has from the start. Base stats, damage and enemy health go up 10× together, so a new hero's PL starts in the thousands without any weight on PL. Balance doesn't change.</li><li><b>Spread</b> is how much stronger you really get, the 30× and 13× above. It comes only from gear tiers, upgrades, talents, skills, pets and the ×1.5 Prestige base in your design docs.</li></ul>"],
+["How the curve lines up","Give every floor before Prestige 1 the same growth ratio: (150K ÷ 5K) ^ (1 ÷ number of floors before Prestige 1). Set fix 13's enemy curve from that same ratio, so a boss's suggested PL and its health climb as fast as heroes do."],
+["Everything uses one scale","Damage numbers, enemy health bars, stats, Coins and PL share the same formatting. A boss shows its own PL from the same formula, so the card reads You 1.20M vs Boss 1.05M. A basic hit should land at roughly 1 to 3% of a stage boss's health at its suggested PL. (That share is my guess.)"],
+["Number format","Under 10,000: full digits with commas, like 9,450. From 10K up: four significant digits, like 12.45K, 1.235M and 3.40B. Damage pop-ups use three, like 12.4K. Then K, M, B and T."],
+["PL going up","The PL plate rolls its number up over 0.6 to 1.2 s, with a green +8,120 beside it and a soft rising sound. Equip and upgrade previews show the change first, like +3.2% (+8,120). Milestones at 10K, 50K, 100K, 250K, 500K and 1M each get a Big moment, a title and a new plate color: bronze, silver, gold, prism, then your rarity colors. (Milestones and colors are mine.)"],
+["Damage numbers","Size each number by how big the hit is compared with the target's health, not by its digits, so it reads the same at any scale. Crits are 1.4× bigger with a pop, Perfects are gold, and repeating ticks merge, as your design docs already say."],
+["Luau notes","One shared <code>Shared/Presentation/NumberFormat</code> used by every label, with rounding tests. The scale is one constant in <code>Shared/Data/Tuning</code>, applied to base stats and enemy stats only."],
+["Sources","<a href=\"https://meowdb.com/db/capybara-go/combat-power-needed-to-skip-story-and-hard-mode\">NiaDB Capybara Go power table</a>, <a href=\"https://nikke.gg/combat-power-cp\">nikke.gg CP formula</a>, <a href=\"https://kotaku.com/the-power-and-danger-of-big-numbers-in-rpgs-5931700\">Kotaku on big numbers</a>, <a href=\"https://blog.innogames.com/dealing-with-huge-numbers-in-idle-games/\">InnoGames on idle number notation</a>, <a href=\"https://gamedeveloper.com/design/the-math-of-idle-games-part-i\">Game Developer on idle math</a>"]]},
+{t:"12c. A week of play before Prestige 1",g:"mix",q:"We need to ensure the game itself is playable for a week time before even hitting prestige 1, and that getting stronger is only part of the game.",r:[
+["Pace","Your design docs put Prestige 1 at Character Level 80, with levels needing 100 + 10 × R XP. That's about 39,600 XP in total, which, by my math from the docs' XP per kill, takes roughly 7 to 10 hours online. My suggestion: tune it to about 14 hours online, like 2 hours a day for a week, through the XP curve and floor length, not through caps."],
+["More than power","Each day of that week opens something that isn't a bigger number: Day 1 pets and the first dungeon; Day 2 side roads and the Wardrobe; Day 3 Break In and the Dressing tent; Day 4 talents in depth and Style rank; Day 5 Pet trips and the Base stores; Day 6 the second class; Day 7 the Prestige preview. (The day plan is mine. Fit it to your real unlocks.)"],
+["Goals that aren't power","Collections (cosmetics, pets, titles), Style rank, achievements for odd feats, photo poses and emotes, friends and duo, and events. Each gives its own reward moment from fix 2."],
+["Check","Three testers on a fresh save for a week, 2 hours a day: all reach Prestige 1 on day 6 to 8, and each names at least two things they did that weren't upgrades."]]},
+{t:"12d. Push hard, never too hard",g:"mix",q:"We want to make sure we push people and give that sense of accomplishment and achievement or competence and capability, but we don't want to stretch that too much to where it becomes uncomfortable.",r:[
+["The rhythm","Each floor climbs toward its boss, the boss is the push, and the stages after a clear are a short easy stretch where new upgrades feel strong at once. Those stages drop extra upgrade materials, so the next climb starts with something to spend."],
+["How long a wall lasts","My guesses, for a normal player before Prestige 1: a floor boss holds you for about 20 to 30 minutes of farming and upgrading, and a dungeon guardian for up to about an hour. No wall should last longer than one play session. In testing, the median time stuck at any wall should be 20 minutes or less, with nine players in ten through within an hour."],
+["Win rates","My guesses: at the suggested PL, ordinary stages win about 90% of the time on the first try, floor bosses about 50 to 60%, and dungeon guardians about 40%. At 15% above the suggested PL, a boss wins about 90% of the time."],
+["Skill counts","Good play should beat a boss at about 10 to 15% under its suggested PL (my guess): perfect timing (fix 9), weak points and zone picks. Players who play well feel capable, and players who idle still get there with a little more power."],
+["Almost there","After a loss, the end card shows how much health the boss had left, your best try, and the gap, like You're 6% under the suggested PL. Under 15% boss health left, it says So close and offers Retry right away. A thin line on the boss's health bar marks your best try."],
+["A clear way forward","Once you've lost to the same boss twice, the end card lists the 3 cheapest upgrades that close the most gap, each with a button, like Gloves +5 for 1,200 Coins: +4% PL. After 5 losses in one session, it adds Come back after some idle time, and you'll be about this much stronger, using the real farm rate."],
+["Never uncomfortable","No wall without a visible way forward, no wall only money can solve, and losing never costs resources, only time. A boss you've been stuck on gets a Big moment when you beat it, with You won at 92% of the suggested PL when that's true."],
+["Spikes in the week","My suggestion for fix 12c's week: one bigger spike per day (the first dungeon on day 1, a hard floor boss on days 3 and 5, the first two-class boss on day 6), each followed by an easy stretch and a new non-power unlock."],
+["Check","Track time stuck and losses before each clear in playtests, plus where players stop playing. Raise or lower a wall whenever its median time stuck lands outside 10 to 30 minutes."]]},
+{t:"13. Idle play can't beat the game",g:"mix",q:"Ensure that players can't just afk and beat the game, because I been doing that with lvl 1 equipment in 4 slots and I'm on floor 3 with no upgrades. I shouldn't even make it out of floor 1, hell not even past the first dungeon.",r:[
+["Goal","AUTO keeps farming stages you've cleared, but pushing forward takes upgrades. A hero on level 1 gear with no upgrades, on full AUTO, stalls on Floor 1 and never clears the first dungeon. A player who spends what Floor 1 drops clears the Floor 1 boss within a few tries."],
+["Likely causes","My guesses, to check in the code, biggest first:<ul><li>The borrowed partner fights at the stage's full recommended strength whatever your gear, so it carries you (fix 14).</li><li>Two-class rotations get double skill uptime with fresh cooldowns, and Energy refills after every wave (fixes 15 and 16).</li><li>Enemy health and damage don't climb fast enough from stage to stage, so level-ups alone keep up.</li><li>The 90 s boss fail timer from your design docs isn't enforced, so a slow fight still wins.</li></ul>"],
+["Enemy curve","My guesses: enemy health and damage +12% per stage inside a floor, peaking at the floor boss. The next floor's first stage starts a little below that boss, about 0.8× its suggested PL, so a cleared wall is followed by a few easier stages (see fix 12d). Natural growth from levels (+2.5% of base a level in your docs) can't keep up on its own, so gear upgrades, talents and skill levels have to close the gap. Fix 12b's per-floor ratio sets the overall climb."],
+["Readiness targets","My guesses, measured with your PL from fix 12:<ul><li>Floor 1 boss: suggested PL about 1.8× a fresh starter hero.</li><li>First dungeon: about 2.5×.</li><li>Each later floor boss: about 1.6× the previous one.</li></ul>Bosses keep the 1★ ≤ 90 s rule and fail at 90 s. At 75 s they enrage and deal double damage, so a fight that drags is lost instead of slowly won."],
+["When AUTO stalls","After 2 failed tries on the same stage, Auto Adventure drops back to farming the best cleared stage. If the last loss was close (the boss had under 15% health left), it tries up to 3 more times first. (Those numbers are mine.) It then shows one line, like Upgrade to push: you're at 4,200 PL and this boss suggests 6,500, with a Show upgrades button. No paid rescue prompt, as your docs say."],
+["Luau notes","Keep the enemy curve in one table in <code>Shared/Data/Tuning</code>, with the per-stage and per-floor multipliers as constants. Check the fail timer in the boss scheduler. Add a test that runs three test heroes through Floor 1 with AUTO only: Starter (level-ups only), Normal (spends Coins and ore on upgrades as they come) and Strong."],
+["Check","Starter fails the Floor 1 boss and the first dungeon 10 times out of 10. Normal clears the Floor 1 boss at 1★ or better within 3 tries. Run this check after every balance change."]]},
+{t:"14. The borrowed partner can't carry you",g:"mix",q:"We need to nerf the partner.",r:[
+["Strength","My suggestion: the borrowed partner matches your own PL, up to the stage's recommended strength, and never goes above it. A starter hero gets a starter-level partner. This replaces the December 2 rule in your design docs that kept partners at the full stage strength whatever your build."],
+["Damage","My guess: partner damage ×0.8, so a partner at your strength makes up about 40% of the party's damage, not half."],
+["If your hero falls","The run fails even if the partner is still standing. The partner doesn't revive you and can't finish a boss alone. Live friends in duo keep the current rule, since they're real players. The same strength and damage rule covers the AI copies that fill raid and floor boss seats."],
+["What the player sees","The partner card shows its PL next to yours, and the line Matches your power, up to this stage's suggestion."],
+["Luau notes","Partner presets scale their resolved stats by <code>min(1, yourPL ÷ stagePL) × 0.8</code> on damage, done once when the run starts, not every frame."],
+["Check","A starter hero with a partner fails the Floor 1 boss. The same hero with Normal upgrades clears it, and the partner's damage share on the end card is about 40%."]]},
+{t:"15. Class swap gets a 3 second cooldown",g:"ask",q:"The class swap will get a 3 second cooldown.",r:[
+["Rule","Swapping classes has a 3 s cooldown, up from the 0.5 s in your design docs, measured from the moment the swap goes through. It's the same for AUTO and for your own presses."],
+["What the player sees","The swap button shows a filling ring for the 3 s and a soft click when it's ready again. Pressing it early queues the swap, using the same queue rule as fix 9."],
+["AUTO","AUTO swaps only when the other set has a ready skill, so it doesn't waste the 3 s."],
+["Luau notes","Change the swap cooldown constant (for example <code>SWAP_COOLDOWN = 3</code>) in the action executor's tuning. Combo extensions that swap mid-string respect it too."],
+["Check","Swap, then press swap again at once: nothing happens until 3 s, then the queued swap goes through."]]},
+{t:"16. ×2 classes share cooldowns between their two sets",g:"mix",q:"We need to nerf x2 classes because they don't get cool down when class swapping to the other set.",r:[
+["Rule","When a hero runs the same class twice, the two skill sets share cooldowns slot by slot. Casting slot 1 in set A starts the same cooldown on slot 1 in set B. The same skill in both sets always has one cooldown. The Core skill shares too. (Slot sharing is my pick for how to give them cooldowns.)"],
+["Two different classes","They keep separate cooldowns, with the 3 s swap from fix 15. If they still come out too strong in testing, my fallback: casting a skill puts 30% of its cooldown on the same slot in the other set."],
+["What stays","Same-class heroes keep their 150% growth and talent bonus from your design docs, since that's what the double class gives up its variety for."],
+["What the player sees","After a swap, the incoming set's buttons show the shared cooldown that's left, so nothing looks ready when it isn't."],
+["Luau notes","Key cooldowns by skill ID and by <code>class..slot</code> for ×2 heroes, so both sets read the same entry. Your design docs already key cooldowns by skill ID, so check whether the build keys them by set instead."],
+["Check","A ×2 hero casts slot 1, swaps after 3 s, and slot 1 in the other set shows the same cooldown left."]]},
+{t:"17. Upgrades in bulk, talents especially",g:"mix",q:"Upgrades needs more qol and ways to speed the process up, especially talents. I shouldn't have to go one by one.",r:[
+["Every upgrade","Buttons ×1, ×10 and Max on gear, skills, pets and Base stores. Holding a button repeats it and speeds up after 0.5 s. Max shows the cost and the result before it runs, like +12 levels for 48,300 Coins."],
+["Upgrade all","One Upgrade all button on the Character screen spends on equipped gear in the order that adds the most PL per Coin, until the money or a stop limit you set runs out. A result card lists what went up."],
+["Talents","<ul><li>Pick a path once (preset or your own), and points spend themselves along it as you earn them. A switch turns that off.</li><li>Spend all puts every free point along the path at once.</li><li>Tapping a node and holding fills it to its max.</li><li>Three saved talent builds per class, swapped with one tap outside fights.</li></ul>"],
+["Confirm only for paid","Bulk spends of Coins and ore need no confirm. Anything that spends Orbs or Robux keeps its confirm."],
+["Luau notes","One server remote per bulk action, taking a target and a limit, never one remote call per level. The server works out the whole batch and returns one grant list for fix 2's result card."],
+["Check","Max a skill from level 1 with enough Coins: one press, one result card, the right Coins gone."]]},
+{t:"18. Let players grind fast",g:"mix",q:"We shouldn't cap players from grinding so quickly on every little thing.",r:[
+["Rule","Farming earned things (stages, side roads past their free runs, Coins, ore, XP, gear) has no daily cap. Caps stay only on free Orbs, anything that hands out paid value, and real exploits. (Your 10 free side road runs a day stay, since you set them.)"],
+["Audit","List every daily, weekly and per-day stock limit in the game and mark each keep or remove. The Coin Merchant's fixed daily stock in your shop spec: suggest it refreshes every hour, with basic ore and XP items never running out."],
+["Where a limit is needed","Use a slow fade instead of a wall, so the first hour of a reward is full and later hours drop to no less than half. Show it on the reward with a small bar, never as a surprise. (Fade numbers are mine.)"],
+["Needs the code","The full list of caps lives in the game's data, so the build session makes the audit."]]},
+{t:"19. Gear that's easy to sort and equip",g:"ask",q:"Gear is still very cluttered, and when I click say a glove slot, it shouldn't show me every damn gear I possess. They also aren't ordered in strength and the game incorrectly suggests better items. We need quick equip or quick upgrade buttons.",r:[
+["Slot filter","Tapping a slot opens only that slot's gear. Filters on top: class fit, rarity, set, and Locked. The bag's full view stays one tap away."],
+["Sort","Sorted by PL change for your current build by default, the best first. Other sorts: rarity, level and newest."],
+["Better arrow","A green arrow and +PL only when equipping the item would raise your PL with fix 12's formula on the whole build, counting set bonuses, the weapon fit bonus and both classes. The likely cause of the wrong suggestions is a comparison of one stat or a raw item score. (That's my guess, to check in the code.)"],
+["Quick buttons","On the slot sheet: Equip best for this slot, and Upgrade. On the Character screen: Equip best for all slots, with a preview of each swap and Undo for 10 s. Upgrade all is in fix 17."],
+["Less clutter","Lock favorites so they're never sold. Auto-salvage gear below a rarity you choose. A Salvage all weaker button keeps the best 2 of each slot. Compare two items side by side by holding one."],
+["Check","Tap the glove slot with 60 items in the bag: only gloves show, best first, and the item with the arrow raises PL when equipped."]]},
+{t:"20. Polish, smoothness and atmosphere",g:"mix",q:"Quality of life, smoothness, polish of animations, UI/UX, and atmosphere are things we also need.",r:[
+["Motion rules","My suggested timings: buttons 0.1 s, small sheets 0.18 s, big panels 0.25 s, all easing out (Quad or Back for pops). Every button gets a hover, press and disabled look, and a soft UI sound."],
+["Menus","Each menu remembers its last tab and scroll. Back and Esc close the top sheet, tapping outside closes small sheets, and the same button always sits in the same place."],
+["Atmosphere","A music track per floor and per boss, ambient sounds per floor, rain and wind sounds (from your to-do list), a lighting preset per floor, and a slow drifting camera when idle on the fight screen."],
+["Check","Ask two people to play 10 minutes and name anything that felt stiff or confusing. Fix those first."]]},
+{t:"21. Settings and performance",g:"mix",q:"As well as optimization and settings.",r:[
+["Settings tabs","<ul><li>Graphics: quality preset, shadows, the effects switches from the to-do concepts, other players' cosmetics.</li><li>Audio: master, music, sound effects, rewards, UI, weather.</li><li>Gameplay: damage numbers, screen shake, camera, auto skills.</li><li>Notifications: Focused or Quiet.</li><li>Controls: key binds, touch layout.</li><li>Accessibility: reduced motion, text size, rarity shapes for color-blind players.</li></ul>"],
+["Targets","My guesses: 60 fps on PC, 30 fps or better on a mid-range phone, and client memory under about 800 MB on phones."],
+["How","<ul><li>Batch combat events to the client about 10 times a second, not one remote per hit.</li><li>Pool damage numbers and effects instead of making new ones.</li><li>Cap particles per effect, with lower caps on Low.</li><li>Run animated paint and UI tweens from one Heartbeat loop.</li><li>Stream far parts of the map out, and use simple versions of far models.</li><li>Check with the MicroProfiler on a phone after each big change.</li></ul>"],
+["Needs the code","Real numbers need a profile of the current build."]]},
+{t:"22. A real admin panel and data editor, with a gift tool",g:"mix",q:"An overhaul on the confusing and terribly barebones admin panel and data editing. I feel the admin thing also needs something that can gift whatever I please.",r:[
+["Tabs","<ul><li><b>Players:</b> search players in the server, or any player by user id.</li><li><b>Gift:</b> one search box over every item id in the game's data (currencies, Orbs, gear with level and stars, cosmetics, pets, titles, materials), with icons. Pick the amount and who gets it (one player, everyone in the server, or a list), add an optional note, see a preview, and send. The player gets it with fix 2's reward moment and a From the team label.</li><li><b>Save editor:</b> the save as a tree with typed fields, search, validation, a diff before applying, undo and a history.</li><li><b>Stats and statuses:</b> today's Test tab.</li><li><b>World:</b> jump to any stage, spawn a boss, skip timers, set weather and time of day.</li><li><b>Logs:</b> every admin action, purchase and gift.</li></ul>"],
+["Safety","Only user ids on a server-side admin list can open it, checked by the server on every call. Every action is logged with who, when and what. Editing someone else's save needs a second confirm. Gifts are marked as gifts in the save, so they can be told apart later."],
+["Luau notes","Build the Gift list from the same data tables the game uses, so new items show up by themselves. One admin remote per action kind, all checked by one <code>Server/AdminGate</code>."],
+["Check","Gift a Mythic hat and 50 Orbs to a second test account: it arrives with the reward moment, and the log shows the gift."]]},
+{t:"23. Break In is played by hand, with AUTO as a switch",g:"ask",q:"We just need to fix the auto play to be something you toggle on. As it's a manual gameplay mode. But you can turn on auto play.",r:[
+["Rule","Break In starts with you in control: move, attack, aim and dash. An AUTO switch in the corner turns auto play on and off at any time during the run. A setting, Start Break In on AUTO, is there for players who always want it. (The setting is mine.)"],
+["What AUTO does","It fights the enemies and heads for the exit and the boss. It doesn't search rooms, open hidden rooms or do puzzles and challenges. Those stay for players who explore (fix 25)."],
+["Your expedition","It keeps running in the background while you're in Break In, as in fix 1."],
+["Check","Enter Break In: the hero waits for your input. Turn AUTO on: it clears to the boss. Turn it off mid-room: control comes straight back."]]},
+{t:"24. Aimed skills and a dash",g:"mix",q:"I also want players to be able to aim skills and have a dash button too.",r:[
+["Dash","A Dash button: Shift on PC, a button by the skills on touch, B on a controller. It moves you about 6 studs in 0.25 s, dodges hits for the first 0.15 s, and has a 3 s cooldown, with no Energy cost. Talents can add a second charge later. (All numbers mine.)"],
+["Aiming","Tap a skill to cast it at your target, as now. Hold and drag on touch, or hold the key on PC, to aim: an arrow for lines, a cone, or a circle you place within the skill's range. Release to cast, or drag back onto the button to cancel. Controllers aim with the right stick. A light aim assist pulls the aim up to 10° toward the nearest enemy. (The assist is mine.)"],
+["With perfect timing","Aimed casts queue and grade the same way as fix 9."],
+["Where it works","In Break In, Hollow Floors, raids and any time you take control in the expedition. AUTO keeps aiming for you."],
+["Luau notes","The intent carries an aim direction or a ground point. The server checks it against the skill's range and shape, as your combat contract already has the client send intent and the server decide the hit. Each skill's data gets a shape (line, cone, circle, self) and a range."],
+["Check","On a phone, drag a line skill sideways at an enemy that isn't targeted: it fires that way and hits. Dash through an attack in the first 0.15 s: no damage."]]},
+{t:"25. Break In runs worth exploring",g:"mix",q:"It should be something like random generations with possible bonuses and events and small discoveries and loot that makes it worth the time. A player could search every room, find hidden rooms through a passage or unlock mechanism or puzzle, complete puzzles, mini-games, challenges, etc for chests or loot and try to clear all the goals to get a stellar rating.",r:[
+["Each run is new","A run is built from a seed: 6 to 10 rooms from your room kits, then the boss. Room kinds: fight, elite, treasure, puzzle, challenge, rest and secret. One run modifier at the start, like more elites but better chests. (Counts are mine.)"],
+["Events","A chance each room of something happening: a wandering trader, an altar that offers a risk for a reward, a golden enemy that runs away and drops a chest if you catch it, a trapped chest. (Event list mine.)"],
+["Hidden rooms","A good chance of 1 or 2 per run (I'd start at 60%). Each has a fair hint: a cracked wall you can break, a lever or pressure plate, a missing torch, a sound behind a wall. Behind it: a chest, a lore note or a rare material."],
+["Puzzles and mini-games","Rune order (remember and repeat), push the blocks onto plates, turn mirrors to guide a light beam, step on plates before a timer runs out, match symbols. Each has a wide margin, not split-second timing, in line with your docs' rule against precision tests. (My list.)"],
+["Challenges","Short goals in a room, like clear it without being hit, clear it in 20 s, or use no skills. Each pays its own small chest."],
+["Goals and rating","Each run shows 5 goals: beat the boss, explore every room, find every secret, finish the challenges, beat the par time. Clear is the boss alone, Great is 3 goals and Stellar is all 5. Stellar gives a bonus chest, and its boss chest rolls with better odds, like double the Legendary and Mythic chance from fix 28. (Thresholds and odds mine.)"],
+["Small discoveries","Lore notes go into the Journal, plus cosmetic fragments, pet treats and a Break In finds page that tracks what you've found."],
+["Fair to AUTO","AUTO still gets the boss's loot and a Clear rating, so idle players aren't punished. Exploring is the extra reward for playing by hand."],
+["Luau notes","The server builds the layout from the seed and room templates, and owns every puzzle's state and solution, so the client can't skip a puzzle. Secrets and events are rows in a data table, so new ones need no code."],
+["Needs the code","It builds on the current Break In modules (BreakInModel, BreakInScene, BreakInHud and the server's BreakInWire), which I can't see."],
+["Check","Play the same Break In twice: the layout differs. A careful run finds a hidden room, solves a puzzle and gets Stellar. An AUTO run gets Clear and the boss loot."]]},
+{t:"26. Hollow Floors is the endless mode",g:"mix",q:"I think making an infinite/that one roguelite mode we discussed would maybe be cool too.",r:[
+["Which mode","I took this to be Hollow Floors, the endless party run we designed on December 29 on its own page: 1 to 4 players, floors until everyone falls, Hollow Sigils for permanent upgrades, start tiers by PL, open at Character Level 40."],
+["What changes","It plays by hand first with an AUTO switch (fix 23), uses aiming and the dash (fix 24), and borrows fix 25's events, hidden rooms and puzzles for its rooms. Its start tiers should follow the new PL scale in fix 12b."],
+["Page","<a href=\"https://claude.ai/artifact/9QKFZm1GKEknVBnWs2PHrH\">TOAT Hollow Floors mode</a>"]]},
+{t:"27. The ladder that keeps climbing",g:"mix",q:"I think the sword x staff ladder thing that climbs a ladder even while away from it and each floor gives better and better/rarer rewards on the first clear.",r:[
+["From your docs","The Tower activity: fixed fights that get harder floor by floor, each clear permanent, one-time milestone rewards and titles, auto-push until it can't win, resume at your best floor, and no daily reset."],
+["Climbing while away","Your choice: the ladder climbs only while you're in the game. It moves in the background like the expedition (fix 1), even while you play something else, and stops when you leave. Offline time gives the level 1 offline claim and Base production, your call on December 31, but no ladder floors."],
+["First-clear rewards","Each floor's first clear pays more than the last. My ladder: every floor gives Coins and ore, every 5th a better chest, every 10th a sure Epic or better, every 25th a sure Legendary, and every 50th a Mythic piece or a title. Nothing repeats, so it's a climb, not a farm."],
+["What the player sees","A tall ladder screen with your best floor, the next big reward, and a Climbing pill when it runs in the background. A Big moment when you pass a milestone."],
+["Check","Start the ladder, then go to the Base for 10 minutes: it has climbed, and the log shows the floors under Background."]]},
+{t:"28. Better drop rates for Legendary and Mythic",g:"mix",q:"I feel like we may need to buff the rates for legendary gear to at least 5% and 10% on dungeons. Mythic gear can be 1 and 2%.",r:[
+["Your numbers","Of all gear drops: Legendary 5% in normal content and 10% in dungeons, Mythic 1% and 2%. Your docs had Legendary at 1.8% and Mythic at 0.19%."],
+["Full tables","The rest are mine, to sum to 100%:<ul><li><b>Normal:</b> Common 41.99, Uncommon 28, Rare 16, Epic 8, Legendary 5, Mythic 1, Secret 0.01.</li><li><b>Dungeons:</b> Common 29.98, Uncommon 26, Rare 20, Epic 12, Legendary 10, Mythic 2, Secret 0.02.</li></ul>"],
+["What it means","Your docs estimate about 10.8 gear drops per 10 minutes at level 20. At your rates that's roughly 3 Legendary and 0.6 Mythic an hour from stages alone, so by Prestige 1 (about 14 hours online, fix 12c) a player has around 45 Legendary and 9 Mythic before counting dungeons. That's my math on your docs' numbers."],
+["The risk","Every slot can be Legendary in the first day or two, so Legendary stops feeling special, and the bag fills fast."],
+["How to keep it exciting","<ul><li>Drops roll at the content's item level, so a new Floor 6 Epic can beat an old Floor 2 Legendary. Rarity adds lines and level adds base stats, as your docs already plan to test.</li><li>Sets only come from the blacksmith (fix 29), so a set piece stays the real goal.</li><li>Spare Legendary and Mythic copies feed set tiers at the blacksmith (fix 29), so extra copies still help.</li><li>Secret stays very rare.</li><li>Show every rate in the Journal, as your docs ask for clear odds.</li></ul>"],
+["Check","Over a test hour on one stage, the Legendary share lands near 5% and the bag never overflows with auto-salvage on (fix 30)."]]},
+{t:"29. A blacksmith at camp that forges sets, the Go Go Muffin way",g:"mix",q:"We also don't have a like blacksmith thing in camp that allows you to craft set armor pieces. All sets are legendary+. You shouldn't need set ore, rather follow gogo muffins way of doing it.",r:[
+["How Go Go Muffin does it","From Boarhat's beginner guide: Legendary gear is forged at base camp from an Epic or better piece plus a crystal earned by clearing Rifts, its gear farming mode. Spare pieces of the same type merge to raise a piece's tier, up to T5 for Epic and T10 for Legendary, with later tiers also taking crystals. Upgrades sit on the slot, not the item, so a new piece keeps them. Secondary stats can be rerolled. Each season brings an equipment set and accessory sets, and newer sets have higher base levels. Its Rift shop also sells crystals and gear selectors."],
+["Forging in TOAT","No Set Ore. Bring an Epic or better piece for the slot you want, plus one Forge Crystal for that set, and the Blacksmith turns it into a Legendary piece of the set at your current item level. Every set is Legendary or better, as you said."],
+["Forge Crystals","From TOAT's own gear farming: side roads, dungeon bosses and Stellar Break In chests. A side road token shop also sells them and a gear selector. (Sources and the shop are mine.)"],
+["Tiers","Merge spare copies of the same slot to raise a piece's tier: Epic up to T5, Legendary set pieces up to T10, with T6 and above also taking a Forge Crystal each. This is where your higher Legendary drop rates go (fix 28), so extra copies never feel wasted. Moving a tier from one piece to another works like Go Go Muffin's transfer."],
+["Mythic sets","Your call: Mythic sets are made here too. Following the same Go Go Muffin model, bring a Mythic piece for the slot, which can drop anywhere (fix 28), plus one Mythic Forge Crystal, and the Blacksmith turns it into a Mythic piece of the set. Mythic Forge Crystals come from hard dungeons, ladder milestones (fix 27) and the big floor bosses (fix 32). (Sources are mine.) Mythic set pieces merge for tiers like Legendary ones."],
+["Secret sets","Only from raids (fix 31). The Blacksmith still raises their tiers when you merge spare copies."],
+["Upgrades and rerolls","Slot upgrades stay on the slot, as TOAT already does, so swapping in a set piece loses nothing. Secondary lines reroll one at a time with ore and Coins."],
+["Set families","My suggestion: each 10 floors bring one armor set and two accessory sets, and newer sets start at a higher base level. Each set has a 2-piece and a 4-piece bonus."],
+["Needs the code","Your gear slots, slot upgrades and any existing set data are in the game, so the build session fits the sets to them."],
+["Check","Forge two pieces of one set from Epic pieces and crystals: the 2-piece bonus turns on, and PL rises by what the bonus really adds. Merge a spare copy into one piece: its tier goes up by 1."],
+["Source","<a href=\"https://boarhat.gg/games/go-go-muffin/guide/beginner-guide\">Boarhat Go Go Muffin beginner guide</a>"]]},
+{t:"30. Selling, salvaging and clearing out, everywhere",g:"mix",q:"The disassemble/sell/trash mechanics across each aspect needs polish and quality of life improvements as well.",r:[
+["One system","The same tools for gear, duplicate cosmetics, pets, relics and materials, with the same buttons in the same places."],
+["Tools","<ul><li>Lock and Favorite: locked items can't be sold or salvaged.</li><li>Select mode: tap many items, or use filters for rarity, slot, set, item level below a number, not equipped and not in a saved build.</li><li>One tap: Salvage all below Rare, or Salvage all weaker, which keeps the best 2 per slot.</li><li>Auto-salvage on pickup, by rarity and set or not, with keep the best few per slot.</li><li>A preview before confirming, like You get 1,240 ore and 3,500 Coins.</li></ul>"],
+["Safety","A confirm only appears for Epic or better. Equipped items and items in a saved build are always protected, as your docs say. My addition: the last 20 sold or salvaged items can be bought back for 10 minutes."],
+["Sell or salvage","Sell gives Coins, salvage gives materials. Trash is the same as salvage, so nothing is deleted for nothing."],
+["Check","Select 40 items by filter and salvage them in one press: the preview matches what you get, locked items are skipped, and a bought-back item returns intact."]]},
+{t:"31. Secret sets come only from raids, with a level cap",g:"mix",q:"Secrets only come from the raids. Mythic gear can be anywhere, like legendary. Mythic Sets should be creatable too. The difficulty will basically raise the prestige and scaling of the gear to a maximum based on the PL gauge and suggested level, but it doesn't overtake legendary and mythic gear with levels a jump beyond the raid level.",r:[
+["Where gear comes from","Legendary and Mythic gear can drop anywhere, at the rates in fix 28. Legendary and Mythic sets are made at the Blacksmith (fix 29). Secret sets come only from raids."],
+["Raid drops","Each clear rolls the dungeon table from fix 28 with at least one Legendary or better piece, plus a chance at a Secret set pack. Each player rolls their own."],
+["Whole-set pack","Your call: a Secret drop is the whole set at once, one piece for every slot the set covers, not single pieces. Every piece in the pack has the same item level, set by the cap below."],
+["Item level of raid gear","Each raid has a suggested level L and a suggested PL for each difficulty. Raid gear drops at item level L plus a bonus for the difficulty, up to a cap:<ul><li>Normal: up to L.</li><li>Hard: up to L + 3.</li><li>Extreme: up to L + 6.</li></ul>Inside that range, your PL compared with the difficulty's suggested PL moves the roll toward the cap: at or above the suggested PL you get the cap. (The +3 and +6 are my guesses.)"],
+["The rule that keeps it fair","A Secret piece at its cap must never beat a Legendary or Mythic from content one level band above the raid. Written out: rarity bonus × growth ^ difficulty bonus ≤ growth ^ band, where growth is how much gear stats rise per item level."],
+["Worked example","My guesses: gear stats grow 3% per item level, Mythic is 15% stronger than Legendary at the same level and Secret 30%. A Secret piece at Extreme (+6) then needs the next band to start at least 15 levels above the raid's level, since 1.30 × 1.03^6 ≈ 1.55 and 1.03^15 ≈ 1.56. If your bands are shorter, lower the Extreme bonus to match."],
+["Secret chances","Your numbers: 1% per clear on Normal and 5% on Extreme. I picked 2.5% for Hard, about halfway between."],
+["Pity","A counter for each raid adds 1 point per Normal clear, 2.5 per Hard and 5 per Extreme. The clear that brings it to 200 points always gives a pack, which is the 40th Extreme clear. At 5%, about one player in seven would get that far without a pack. The counter resets when a pack drops. (200 points is my guess.)"],
+["Repeat packs","My suggestion: a pack of a set you already own drops at the new clear's item level, so you can replace a lower-level copy, or you can merge it to raise every piece of your copy by one tier (fix 29)."],
+["The risk","Your docs make raids unlimited at 3 to 6 minutes, so a fast team clears 10 to 15 an hour. At 5% on Extreme that's a whole Secret set about every 1.5 to 2 hours, so a dedicated raider could own a raid's set on day one. The level cap keeps it from beating the next band's gear, and one Secret set per raid keeps a goal ahead. If it still comes too fast, I'd lower the chances rather than add a limit."],
+["Prestige","A raid piece shows the Prestige band it was made for, like Made for Prestige 2."],
+["Luau notes","The drop function takes the raid, the difficulty and the player's PL, and returns the item level and rarity. The caps and the band rule are constants in <code>Shared/Data/Tuning</code>, with a test that checks the fairness rule for every raid and difficulty."],
+["Check","Clear one raid on Extreme at the suggested PL: drops land at L + 6, a Secret pack holds one piece for each of the set's slots, and a Legendary from the next band's content beats them. Force 40 Extreme clears with no pack: the 40th gives one."]]},
+{t:"32. Big floor bosses every 5 and 10 floors",g:"mix",q:"Big boss battles/special floors every 5 or 10 floors should be something major too, I think that can be the big party thingy, 8 for the 10th and maybe just 4 for 5th floors or it can be 8 too idk, and an active game mode, but not necessary.",r:[
+["Party sizes","My recommendation: 4 seats on every 5th floor and 8 seats on every 10th. The trade-off: 8 on every 5th floor doubles the 8-player fights you have to design and makes them feel less special. 4 on the 5th matches the raid party and fills fast even in a 10-player server, and 8 on the 10th makes every tenth floor an event. This is the 8-seat Grand raid idea from the mode map."],
+["Filling seats","Same as raids: real players first (your server, then party and friends, then other servers), and AI copies only after 45 s for 4 seats or 60 s for 8, or when the team presses Start now with bots. Copies follow fix 14's partner rule, so they can't carry an undergeared player. A server move uses the same smooth move as raids."],
+["Solo still works","These are on the main climb, so a player alone can clear them with AI copies and enough power, as your docs say content must clear on AUTO."],
+["The 8-seat fight","Two teams of 4 in one arena with split jobs, like one team holding back adds while the other breaks the boss, then swapping. With fewer live players, AI copies take whichever job needs them."],
+["Active play","Optional, as you said: zone picks, weak points, team mechanics, aiming and the dash (fix 24). Playing well clears them under the suggested PL (fix 12d), and AUTO clears them with more power."],
+["Rewards","My suggestion: a big first-clear chest, a chance at Mythic Forge Crystals on every clear, and the 10th floor boss as a farmable source of Mythic gear at the dungeon rates in fix 28. The first clear of each also gets a Big moment and a title."],
+["Pacing","These are the walls in fix 12d: the 5th floor boss is a short push and the 10th floor boss is the big one. Fix 13's enemy curve peaks at them."],
+["Needs the code","Arena space for 8 heroes plus a boss, and server cost with several 8-seat fights at once, need a test on the real build."],
+["Check","Alone, reach Floor 10 with nobody queued: after 60 s, 7 AI copies fill the seats. With players queued on other servers, they fill seats first and copies take only what's left."]]},
+{t:"33. The Dungeon board: Break In from a menu",g:"mix",q:"From the TOAT launch and live plan, passed on January 1: you said Break In feels weak and is a hassle to get into, and asked for a dungeon menu with previews.",r:[
+["Getting there","A Dungeons button on the top bar, and in the Tower Atlas, opens the Dungeon board from any screen. No walking to an entrance. Pick a dungeon, choose Solo or invite a duo partner, and press Enter. The Start Break In on AUTO setting from fix 23 still works, and your expedition keeps running in the background (fix 1)."],
+["Each dungeon's card","Its name and floor, your PL beside the suggested PL, the 5 goals from fix 25 with a check on each one you've done, and your best rating (Clear, Great or Stellar). Below that, the rewards: the boss chest's rarity odds from fix 28's dungeon table, the Stellar bonus chest, the Forge Crystal chance, the first-clear reward and this week's modifier. Locked dungeons say what opens them, as fix 6 asks."],
+["Reasons to come back","The first Break In each day gives a sure Forge Crystal. Each dungeon has a mastery track: Stellar clears unlock its title, a cosmetic and a better hidden room chance. Daily and weekly pass missions point to it, and the Stellar Hunt weekend doubles its secrets."],
+["Saving time","Once a dungeon is cleared at Stellar, Sweep gives its Clear rewards in one tap and uses no exploring time. Exploring by hand still pays the secrets and the Stellar chest, so playing it stays worth more."],
+["Harder versions","Your docs plan hard dungeon variants after a normal clear. On the board, a Hard switch appears after a Stellar clear, with its own suggested PL and better chest odds."],
+["Whose numbers","Everything past your ask (the layout, the daily crystal, mastery, Sweep and the Hard switch) is my suggestion from the launch plan."],
+["Luau notes","One <code>Client/DungeonBoard</code> screen reads each dungeon's best rating and goal checks from the save, and the odds from the same fix 28 table the drops use, so the preview can never disagree with real drops. Enter calls the existing Break In start on the server (BreakInWire), which still checks the entry rules."],
+["Check","Open the Dungeon board from the Shop screen: it opens on top, shows your PL against the suggested PL and the boss chest odds, and Enter starts the run while the expedition keeps going in the background."]]}];
+const TODO=[
+{t:"Passed on from the launch and live plan",g:"mix",q:"Pass it on. (January 1, about the TOAT launch and live plan.)",r:[
+["Offline","Your level 1 offline claim stays. Fixes 1 and 27 now say so, in place of Base production only."],
+["VIP+","A one-time pass at about 1,999 Robux. It opens the season pass's VIP+ Elite row every season for life, with the Secret set at tier 25, the Secret mount at tier 50, and the pet and mount maxed by tier 100, plus the color tools in fix 11."],
+["Premium and Tower Patron","Premium is still bought separately for 100 Orbs each season, VIP+ owners included. Tower Patron stays a separate monthly plan with its daily Orb claim, extra Quick Earnings charge and monthly cosmetic."],
+["Starter Pack","Offered after the first dungeon clear or the first failed floor boss, whichever comes first. After a failed boss, the offer waits until the player is back at the Base, since the shop plan bans purchase prompts after a lost fight."],
+["Dungeon board","Break In opens from a menu with every reward shown first. It's now fix 33."],
+["Pages","The shop plan now has these changes too. The rest of the launch plan (season pass, events, tutorial, Prestige pace, the Ascendant Games, sounds) stays on its own page: <a href=\"https://claude.ai/artifact/1SAevTaqth4z9CS9omYkuH\">TOAT launch and live plan</a> and <a href=\"https://claude.ai/artifact/3iqeRP1s63RjZuiakNUpDw\">Tower of All Trades shop plan</a>."]]},
+{t:"Colors for pets, and mounts later",g:"mix",q:"I want pets and mounts to be customizable too with colors.",r:[
+["Design","Each pet gets 3 to 5 named color channels: body, markings, belly, eyes and glow. Free: the pet's own 3 preset palettes. VIP: material swaps. VIP+: the wheel and gradients from fix 11. The pet card gets a Colors tab with a spinning live preview. My suggestion: the element glow can be recolored, but the element icon keeps its color, so it stays readable."],
+["Art note","Make pets with neutral grey textures and channel masks, as your asset rules already ask."],
+["Save","<code>save.pets[uid].paint</code>, in the same shape as outfits. Mounts reuse it when they arrive."]]},
+{t:"Line-ups and MVP intros",g:"mix",q:"Borrow from splatoon with the victory line up things.",r:[
+["After a win","After a boss clear, a Break In win or a raid, a 4 s line-up: the party stands on the arena's mark, and the MVP stands front and center in a spotlight playing their equipped win emote. Under each hero, a card shows damage, healing, Break and Perfects."],
+["MVP score","My suggestion: 0.5 × damage share + 0.25 × healing and shield share + 0.15 × Break share + 0.10 × Perfect share. Solo, the line-up shows you and your pet, and the card compares your best stat with last time."],
+["Before a boss","A 2 s intro: the boss's name plate slides in, facing your hero's pose and title."],
+["Settings","Skippable with a tap. My suggestion: full on first clears and bosses, a 1 s version on repeat farms, and a setting to turn it off."]]},
+{t:"Pick where your hero fights",g:"mix",q:"Players will be able to pick a spot to fight in.",r:[
+["Design","A Front, Middle or Back picker on the loadout, starting from the class's default. It changes where AUTO stands and which enemies notice the hero first, with no stat change. In duo, if both pick Front, the hero with more Health stands closest. (The no-stat rule and the duo rule are mine.)"]]},
+{t:"Switch single effects on and off",g:"mix",q:"Disabling some extra stuff or enabling them.",r:[
+["Design","Settings, then Effects, in groups: my skill effects, other players' skill effects, kill effects, auras, trails, weather, screen shake, damage numbers (All, Mine or Off) and hit flashes. Each has a switch, and Low or Full where it makes sense. Presets: Full, Balanced and Low. Fight warnings and boss telegraphs can never be turned off."]]},
+{t:"Animated idles by rarity",g:"mix",q:"Some can be cool poses or aura farm stuff or like animated idles of diff rarities.",r:[
+["Design","An idle slot with rarities. Rare: a pose with breathing. Epic: a 4 to 6 s loop. Legendary: a loop with effects, the aura-farm kind. Mythic: an entrance plus a loop. The existing class idles become free Rare idles you can pick. Idles show on the profile, the Character screen, the Base and the line-up. Prices follow your cosmetic ladder."]]},
+{t:"Hair that moves a little",g:"mix",q:"I'll prolly want it for hairs too.",r:[
+["Design","Bones in the lower third of long hair, ponytails and bangs, driven by a light spring on the client, stiffer for short hair. Off for other players past 40 studs and on Low effects. The root stays welded, as in fix 5."]]},
+{t:"Stamp card",g:"mix",q:"A solid bang for buck option.",r:[
+["Design","Your build session suggested four stamps a month at 99 Robux each. My addition: each stamp gives a bundle at once and a small daily gift for 7 days, and filling all four in a month gives a bonus cosmetic."]]},
+{t:"Pixel battle pass",g:"mix",q:"I want a 50 level battle pass themed on something trending or popular.",r:[
+["Design","Now set in the TOAT launch and live plan with your calls: a season of about 2 months (8 weeks), tiers up to 200 with goals at 50, 100 and 200, and three rows: Free, Premium at 100 Orbs, and the VIP+ Elite row that comes with VIP+. The Secret class is on Free, the Secret pet on Premium, and the Secret set at tier 25 and a Secret mount at tier 50 on Elite. Missions give most of the tiers, and pass XP comes from playing, never from spending."],
+["Page","<a href=\"https://claude.ai/artifact/1SAevTaqth4z9CS9omYkuH\">TOAT launch and live plan</a>, season pass section"]]},
+{t:"Trading at Prestige 1",g:"mine",q:"I feel trading can come at prestige 1.",r:[
+["Design","All of this is my suggestion. Trade cosmetics marked tradable and spare materials, never gear or power. Both players confirm, and any change restarts a 5 s countdown. Legendary and better need a second confirm. Players need Prestige 1 and an account older than 3 days. Every trade goes into a log. No Robux in trades."]]},
+{t:"Raids and the world boss, without leaving your server",g:"mix",q:"Work on the raid with the gogo muffin inspired. Like without having to go into a different instance. The raids and different sized parties should be in the repo and concept I believe.",r:[
+["What your docs already say","<ul><li><b>Party sizes:</b> ordinary adventure and dungeons are solo or duo, two at most. Raids are separate, with a fixed four-player balance, and you can go solo with AI filling the other seats. Larger group fights can come later as their own mode.</li><li><b>Raid rules:</b> Normal, Hard and Extreme with a suggested PL that never blocks you; no tickets, cooldowns or daily caps; each player gets their own loot; runs of about 3 to 6 minutes; first raid at level 65.</li><li><b>Where:</b> your delivery research says to test local four-seat raids with AI fill first, so the docs already put raids inside your own server.</li><li><b>World Boss:</b> hourly, one shared health pool across servers, a 15-minute window and 10 free 60-second tries, saved for after the core raid works.</li><li><b>Guild boss:</b> listed with the guild features.</li></ul>"],
+["Raid loot","Secret set gear comes only from raids, capped by difficulty, as fix 31 sets out."],
+["Raid size","Your docs settle it: 4 is the working size. The 6 to 8 person raid in the older DIRECTION note is marked there to be reconciled, so I'd treat 6 to 8 as a later, separate big-group mode."],
+["What the others do","I took GGM to mean Go Go Muffin, the raid inspiration in your docs. Its guild expeditions let you bring online guildmates and Clones, which are AI copies of members, and strong enough Clones can win alone. AFK Journey's Dream Realm is a daily boss that a whole server fights for damage, with 8 rotating bosses, six difficulties and rewards by damage and rank. Eversoul's guild raid adds each member's best damage into one guild score. I couldn't find how Go Go Muffin matches players."],
+["Joining","The raid arena lives in every server, set apart from the Base and loaded as you enter. Tap Join on the raid pill from any screen. Real players come first, and bots only fill seats when the wait runs long. The order: live players in your server who tap Join within 15 s, then party and friends, then real players from other servers. If seats are still empty after 45 s for a 4-seat fight or 60 s for an 8-seat one, AI copies fill them. The team can also press Start now with bots at any time. A real player who joins before the fight starts takes a bot's seat. (The 45 s and 60 s are my suggestion.)"],
+["AI copies","Your docs already allow AI partners built from real players' public build snapshots, like Go Go Muffin's Clones. They follow fix 14's partner rule: they match your PL up to the suggested PL and deal 20% less damage, so they help but can't carry you. They fight on AUTO and don't use weak points, zone picks or perfect timing. My addition: when your copy helps someone, you get a small helper reward, like Your copy helped 3 raids today."],
+["World Boss","As in your docs: once an hour, a 15-minute window, 10 free 60-second tries, and one health pool shared by every server. You fight it in your own server's arena. Rewards come from your own damage and from the shared kill, with no paid retries, as your docs say."],
+["Your idle run","Your hero leaves the expedition for the raid, and the expedition keeps going as a background run in the same server, as in fix 1."],
+["Cross-server queue","You're fine with a server change, so searching other servers is a normal step, part of the order above. If the team comes from other servers, everyone moves together to a private raid server and back afterwards. A setting, Search other servers, lets players skip that step and stay put."],
+["Making the move smooth","<ul><li>A custom TOAT loading screen shows on both sides of the move: set it with <code>TeleportService:SetTeleportGui</code> before leaving, and show the same screen from ReplicatedFirst on arrival with <code>GetArrivingTeleportGui</code>, so it reads as one screen.</li><li>The party moves in one <code>TeleportAsync</code> call with every player in it, so nobody gets split up.</li><li>The save is written and its session lock released before the move, then loaded on arrival. Your expedition keeps going there as a background run (fix 1).</li><li>The raid server loads the arena before players arrive, so the fight starts as the loading screen fades.</li><li>Afterwards, Return sends the party back to the server it came from if it's still up with room, then to one with friends, then to a fresh one.</li></ul>"],
+["Luau notes","<ul><li>Each server has a raid arena model far from the Base, in its own streaming area. Several four-seat groups can run at once, one arena each.</li><li>AI copies are built from saved build snapshots with the same stat resolver as live heroes, on server-side AUTO.</li><li>For the World Boss, follow your delivery research: each server sends its tries' damage in batches, with try ids so nothing counts twice, and one finalizer settles the totals. MemoryStore entries expire and MessagingService can drop messages, so the finalizer must recover from both.</li></ul>"],
+["Check","Alone in a server with nobody queued anywhere, tap Join: after 45 s AI copies fill the seats and the raid starts, or sooner if you press Start now with bots. The expedition keeps earning. With a friend in the same server, both tap Join and fight together with no teleport."]]},
+{t:"Mode map: every way to play",g:"mix",q:"I had world bosses be planned too and I think there's something I had in mine for an 8 player party but idk. I also wanted some PVP modes, especially with guilds and such too, but I want enough for those loner players or even chill players who aren't into PVP.",r:[
+["The 8-player idea","The only 8-player mention in your docs is the line 6/8-person raids in DIRECTION.md. The newer raid docs replaced it with the four-player raid and say bigger group fights can come later as their own mode. So the 8 you remember is that older raid size."],
+["Solo","From your docs: Adventure push and farm, dungeons and hard dungeons, Resource Trials (your side roads), the Tower climb, Boss Hunt score runs, Survival waves, Practice grounds, Commissions, the Journal, the Base and Pet trips. Built: Break In (now played by hand, fixes 23 to 25), plus the ladder (fix 27) and Hollow Floors (fix 26). All of it works alone, and duo where it says so."],
+["Duo","From your docs: adventure and dungeons with a live friend or a borrowed partner, two at most."],
+["4 players","From your docs: raids in Normal, Hard and Extreme, with AI filling empty seats (see the raids card). Also the boss on every 5th floor (fix 32)."],
+["8 players","The boss on every 10th floor (fix 32): two teams of 4 in one arena with split jobs, like one team holding back adds while the other breaks the boss. AI fills empty seats, as in raids. This is the later big-group mode your docs leave room for."],
+["Guild","From your docs: guild boss, guild missions, donations, the guild HQ and shop. Your master tree also lists guild rankings, tournaments, wars and territory. You've said you want guild PvP, so I treat those as planned."],
+["Whole game","From your docs: the hourly World Boss with one shared health pool."],
+["PvP in your docs","Your master tree lists duels, an arena (automatic, assisted or manual) and team or guild PvP, marked PvP not confirmed. Your launch scope doesn't plan direct PvP for launch. Your to-do list keeps arena, fight reports and builds to copy as a later idea. You've since said you want PvP modes, so I treat them as planned, not optional."],
+["PvP I'd add","All my suggestions:<ul><li><b>Arena (async):</b> you fight AI copies of other players' saved defense builds, and climb ranks over a season. Two brackets: Open, with real stats, and Even, where everyone's stats are set to the same level so build choices decide.</li><li><b>Duels:</b> challenge a friend from their profile in your own server. Just for fun, with a title or two.</li><li><b>Guild War:</b> once a week, two guilds of similar strength are matched. Everyone sets a defense copy, and over 2 days members attack the other guild's copies, 3 attacks a day each. Stars from wins add up, and the guild with more stars wins banners, titles and guild currency. It's async, so it fits idle play.</li><li><b>Guild Territory:</b> later, guilds claim Tower floors each week by the best Boss Hunt times there. It's competition without fighting players, so chill members help too.</li></ul>"],
+["Fair to non-PvP players","PvP is always optional and never needed to progress. PvP rewards are cosmetics, titles and currency that PvE can also earn, so nobody falls behind for skipping it. Cosmetic bonuses stay off in PvP, as you set."],
+["Chill and solo extras","My suggestions: fishing and gathering at the Base (your master tree has professions as an open idea), a photo mode with poses, Base decorating (your to-do list's a base that is really yours), color and material challenges (also on your to-do list's later ideas), and Journal collection rewards."],
+["Needs the code","Copies for Arena and Guild War can reuse the raid's AI copies from saved build snapshots, so the raid comes first."]]},
+{t:"Everything still open on your to-do list",g:"mix",q:"I'm asking if when I asked you to get the conceptualized and start on the to-do list, did you work on everything undone or just the things that had a yellow or red light.",r:[
+["What changed","The first pass covered your 18 in order, the red Fell through the cracks windows and some of the dark ones. These cards now cover every open window, lit or not, plus your ideas kept for later. Features shown as off weren't left out on purpose, so they're build work too."],
+["Already on this page","Colors for pets, line-ups, picking where you fight, effect switches, animated idles, hair sway, the AFK note (fix 8), stamp card, pixel battle pass, trading, raids and the world boss, cross-server finding (raid card), weather sounds."],
+["Added now","Walks, emotes and stickers. The four Unique classes. Hybrid classes. Mounts. Promotion hairs. The older hairs. The invisible man. Limited outfit box. First event and collab. Floors 7 to 10 bosses. Floor looks 5 to 10. Hiring characters. Second menu theme. Guilds. Boss Hunt. Guide book search. Shared bank. Ideas kept for later."],
+["Yours alone","Server size, content rating, game page, the Tower Patron subscription, the VIP+ pass and the refund web address are Creator Hub steps only you can do, so they have no design here."]]},
+{t:"Walks, emotes and stickers",g:"mix",q:"An assortment of walk and idle / emote / stickers animations to choose from.",r:[
+["Already built, not live","On Dec 29 your build session made the catalog: 6 walks, 11 class idles (one per class, Vindicator included), 10 emotes (2 free) and 16 pet stickers (4 free). It also added a Moves section in the shop where your own hero shows each move, Say, Stickers and Emotes tabs in quick chat, and walk, idle and emote slots on the Character screen. It stopped partway, so none of it went out after version 806."],
+["To finish it","Write each move's one short line, finish the profile card that shows the equipped idle, check the sticker sheet uploaded, then publish."],
+["Where moves show","Walks at camp and the Base. Idles on the Character screen and profile. The worn emote plays at dungeon wins and in the line-up card above. Your Dec 24 ask holds: a class's idle unlocks for the profile when that class unlocks."],
+["My suggestions","Emotes playable at camp any time with a 3 s wait between them. A sticker shows over the head for 4 s, one per 5 s, and a setting hides other players' stickers."]]},
+{t:"The four Unique classes",g:"mix",q:"Come to unlock a Unique class fitting of the class lineage.",r:[
+["Pattern","Build each one the way Vindicator is built: one per lineage, its own weapon look, its own trait module, a Legendary class idle, and the same unlock rule Vindicator uses. I couldn't see that rule in the notes, so the build session should copy it from Vindicator's code."],
+["Kit size","Your class doc asks for 2 Core skills, 4 Normal, 4 Rare and 2 Legendary actives, 5 passives and 1 trait. My suggestion for the first pass: the trait, both Cores and 4 signature actives each, with the rest taken from the lineage's shared pools until later."],
+["Starshot (Ranger)","My concept. Trait Constellation: every 3rd hit on one target leaves a star, and 3 stars link into a burst. Skills: Falling Star (aimed area shot), Comet Step (dash that fires behind you), Star Net (slows a group), Supernova (Legendary)."],
+["Archmage (Mage)","My concept. Trait Spell Weave: casting 3 different spells within 6 s repeats the last one at 50%. Skills: Arcane Orb, Blink, Time Lock (holds enemies still for 1.5 s), Meteor (Legendary)."],
+["Kingslayer (Assassin)","My concept. Trait Regicide: marks the strongest enemy in range, and your hits on the mark deal extra Break. Skills: Crown Break (big Armor Break), Shadow Step, Bleeding Edge, Final Verdict (Legendary, hits harder the lower the mark's Health)."],
+["Seraph (Cleric)","My concept. Trait Halo: healing past full Health turns into a shield of up to 20% of max Health. Skills: Wings of Light (a dash that heals allies it passes), Judgment (a beam), Sanctuary (a healing circle), Ascension (Legendary, a short flight with a healing aura)."],
+["Numbers","All damage and timings get tuned against your combat budgets, the same way Vindicator's were."]]},
+{t:"Hybrid classes",g:"mix",q:"Hybrid Class normally.",r:[
+["Roster from your docs","Ten hybrids, one for each pair of core classes: Samurai (Warrior and Ranger), Spellblade (Warrior and Mage), Monk (Warrior and Assassin), Paladin (Warrior and Cleric), Arcane Archer (Ranger and Mage), Trickster (Ranger and Assassin), Druid (Ranger and Cleric), Reaper (Mage and Assassin), Sage (Mage and Cleric), Avenger (Assassin and Cleric). The build shows names and lore with no skills yet."],
+["When they open","Your docs place hybrids in the Prestige III content window, with 21 growth points each."],
+["How to unlock","Your docs leave the trial open. My suggestion: both parent classes at a set mastery level, then a trial fight that asks you to land one skill from each parent in the same combo."],
+["Build order","My suggestion: Paladin first (your own example), then Spellblade and Samurai, so a tank, a mixed damage class and a sword class come first."],
+["Kits","Same skill shape as every class. Each trait mixes its parents the way its doc line says, for example Paladin's blocks power up its healing strikes."]]},
+{t:"Mounts",g:"ref",q:"From your mounts doc of Dec 5 and your launch scope.",r:[
+["Core rules","One main mount shared by both class loadouts, with no class lock. It gives a small passive stat package and exactly one Mount Skill, which shares one cooldown across both classes and doesn't reset on a class swap. You ride at camp, in hubs and between fights, never in combat. Travel speed +25% outside fights."],
+["Growth","One shared mount training level that stays when you change mounts, plus 5 stars per mount at +5% each to its passive and skill numbers. Mount gear (saddle, harness, emblem) comes at Prestige III."],
+["First two","Your doc says to prototype one movement mount and one protective mount first. From its examples: Stormstrider (movement and attack speed, opening speed buff, 25 s) and Ironhorn (defense, a shield when low on Health, 30 s)."],
+["Already in the build","A camp spot called mountSummon, and mount tickets and mount XP in the currency list. Colors come from the pet colors card."],
+["Helpers (your pick, Dec 31)","One main mount and three helper slots. You chose this over the Dec 5 doc's no-helper rule, so the doc needs that line changed. Helpers add stats only: no skill, no ride, no look. Each helper gives 25% of its own passive stats (my number). A Mount Licence raises the cap: 1 helper slot at first, 2 and 3 as the licence levels up (my numbers). Helpers count toward stars the same way, and at 5 stars a mount gains something new, as your Dec 25 note says. My suggestion: a second passive line."],
+["Keep it fair","Helper stats come from mounts you own, not a separate gear set, so swapping the main mount never needs a rebuild. Power Level counts helper stats like any other stats (fix 12)."]]},
+{t:"Two hairs for each promotion class",g:"mix",q:"About 8 more, 2 for each new class unlock.",r:[
+["Count","Your to-do page counts ten: two each for the five promotion classes your docs have, Berserker, Hunter, Elementalist, Shinobi and Oracle."],
+["Rules","Made in the soft style 1 you picked. Each pair unlocks with its class, like class idles."],
+["Ideas (mine)","Berserker: a wild mane and a braided war tail. Hunter: windswept with a feather tie, and a short undercut. Elementalist: tips that drift as if lifted by magic, and a crown braid. Shinobi: a high tail with a long fringe, and a messy wrapped bun. Oracle: long veil-like waves, and a neat bob with beads."]]},
+{t:"The older hairs in the soft style",g:"ask",q:"Def 1.",r:[
+["What's left","You picked style 1 for every hair, and eight older hairs still have the old look. The wolf cut and hime cut already use it."],
+["How","Redo each one with the same ID, so every saved look still points to the right hair. Start with the most worn ones. Also close the open back collar on Magpie_Male."]]},
+{t:"The invisible man",g:"mix",q:"We can do an invisible man for now.",r:[
+["Already in","His luck: 1 in a million, never better than 1 in 500,000. Your build calls him Pockets."],
+["How he looks (mine)","Only a floating coat, hat and gloves, with footprints and dust where he steps. He doesn't attack. He runs, and vanishes after 8 s if nobody hits him."],
+["What he drops (mine)","A pile of Coins, a Secret cosmetic of his coat, and the title Saw Nobody. The server gets a short note when someone catches him."]]},
+{t:"Limited outfit box",g:"mix",q:"The cosmetic summon loot box will only be on like limited cosmetics.",r:[
+["Rule from your page","One box per limited set, and the whole set within 50 summons."],
+["How the 50 works (mine)","Each summon favors pieces you don't own. If you're behind the pace to finish by summon 50, the next one gives a missing piece. Summon 50 always completes the set. Repeats turn into box tokens for that set's exchange."],
+["Odds","Roblox requires the odds to be shown for paid random items, so the box shows each piece's odds and your count toward 50."],
+["Timing","The box lasts as long as its season. Later the set can come back in the Legacy Shop your docs describe."]]},
+{t:"First event and first collab",g:"mix",q:"I'll probably set up a vote when I get a server running.",r:[
+["Vote","An in-game poll at camp with up to 3 themes you choose. One vote per player, and the result shows when it closes."],
+["Event frame to build now","From your economy doc: event currency from every mode, an event pass that fills from currency earned, an exchange shop, and leftover currency that turns into Legacy currency when the event ends. My suggestion for the first: 2 weeks, one event boss and one event set."],
+["Collab","Using another brand needs a licence, and that part is yours. The frame above works for either."]]},
+{t:"Bosses for Floors 7 to 10",g:"mix",q:"I noticed not all the enemies were in.",r:[
+["What's left","Twelve bosses, three per floor, still borrow another boss's body. Floors 5 and 6 got their own in version 754."],
+["How","Same as Floors 5 and 6: each one gets its own body and two signature moves that match its floor's theme from the Floor looks card. The 10th floor's last boss is the Region 1 finale and the first big floor boss in fix 32."],
+["Build order","My suggestion: Floor 10 first, since it ends the region, then 7, 8 and 9."]]},
+{t:"Floor looks for 5 to 10",g:"mix",q:"3 B up to floor 10.",r:[
+["What's left","These floors play, but still use the forest's pieces."],
+["How","Your docs say each floor of a region has its own feel inside the region's theme. So each floor gets its own kit: ground, two props, one landmark, sky color and fog, plus its own music layer. My suggested feel for 7 to 10 (rename to fit your story): 7 a misty ruin, 8 a crystal cave, 9 an ember forge, 10 the region's peak at dusk."],
+["Cost","Build each kit in neutral grey with color masks, as your asset rules ask, so later floors reuse the shapes with new colors."]]},
+{t:"Hiring characters and a social rank",g:"mix",q:"Hiring people's characters.",r:[
+["Hiring (mine)","Pick another player's hero from friends or a hiring board to be your borrowed partner. It keeps their look, class and skills, but fights at the stage's recommended strength (fix 14), so it can't carry you. Your docs say to show clearly whether a partner is a real player or a borrowed copy."],
+["Pay","The owner earns Coins each time they're hired, up to a daily cap. Hiring costs the hirer nothing."],
+["Social rank","Renown, from being hired and from helping in real parties. Tiers give titles and profile frames only, no power. Your docs say no ranking based only on damage."]]},
+{t:"A second menu theme",g:"mix",q:"I'd like custom themes in the future for the UI.",r:[
+["What's left","The templates are ready and there's one theme."],
+["Second theme (mine)","An illustrated adventurer's journal look: paper, ink and stamped icons, which your HUD notes already mention."],
+["Picker","Settings, then Look, with a live preview. Free for everyone. Later themes can be cosmetics."]]},
+{t:"Guilds and guild jobs",g:"ref",q:"Maybe add guilds.",r:[
+["Where it stands","The guild code (GuildV1) is in but switched off, and its screens sit on a branch from Dec 23 (claude/w17-gd2, 14 commits) that was never merged."],
+["To finish","Merge that branch, update it to today's save shape, then test it live with real players."],
+["Core from your docs","Guild levels 1 to 10 with 25 seats per level, personal guild currency, shared guild XP, and a guild base and shop. Guild level and management unlock its features, not character level."],
+["Guild jobs","Your docs put guild tasks in the guild system, next to the commission board: a choice of tasks from modes you already play, with weekly goals instead of a pile of daily ones."],
+["Later","Guild War and Territory from the mode map."]]},
+{t:"Boss Hunt",g:"ref",q:"Use the repo to the fullest.",r:[
+["From your docs","Opens at level 40 with multiclassing. A timed score fight against a set boss, with 90 s as the first benchmark. Rewards come from personal milestones, Break, interrupts and keeping the team alive, never from topping a damage board alone. Damage and support are tracked apart, and leaderboards are optional."],
+["My additions","One boss each week, rotating. Milestone chests at 3 score tiers, each claimed once a week."]]},
+{t:"Searchable guide book",g:"ref",q:"Use the repo to the fullest.",r:[
+["Where it stands","The Codex is partly there, with no skills, elements or search."],
+["To finish","Add skills and elements, then a search box over everything in it. Your docs have the Journal gather quests, achievements, discoveries and goals in one place. Every ? button from fix 8 opens its page."]]},
+{t:"Shared bank",g:"ref",q:"Use the repo to the fullest.",r:[
+["From your docs","An account bank both character saves can reach, with no save switching. It marks each item as account-bound, character-bound or tradeable, and stops starter rewards from being doubled by deleting a save or moving items through the bank."],
+["My additions","50 slots to start, with search and multi-select from the gear card in fix 19."]]},
+{t:"Ideas kept for later, first sketches",g:"mine",q:"Not forgotten, just not now.",r:[
+["Impulse effects","Each class's aura gains one effect per Prestige, for example Warrior's aura slows enemies close by."],
+["Elements that build up","Hits fill an element meter on the enemy, and a full meter sets it off."],
+["Deeper customizing","Per-part color and material on every outfit piece, building on the 48-part paint cap."],
+["Color challenges","Weekly asks like clear a floor wearing all blue, for a small cosmetic reward."],
+["Guide character and collab companion","One friendly character who explains things in fix 8's guides, and a collab version during a collab."],
+["Merging gear","Merge 3 of the same piece for a star, as a later sink for extra gear."],
+["Your own base","Place and color your camp's pieces."],
+["Arena","Fight reports and builds to copy, from your Dec 25 pictures. This is the PvP row on the mode map."]]},
+{t:"Weather sounds",g:"mine",q:"Rain and wind are silent, and your build session asked about it.",r:[
+["Design","Rain: a soft loop with thunder every 20 to 60 s. Wind: gust layers that rise and fall. Both get quieter during fights and sit in their own Weather volume group."]]}];
+const REF=[
+{t:"Where Winds Meet",g:"ref",q:"",r:[
+["Dyes","Only outfits with a rainbow icon take dye. The top slot recolors the whole outfit, and sub-slots change single panels, trims and embroidery. There's a color slider plus quick preset swatches."],
+["Basic and advanced","Basic dye covers a muted part of the color grid. Advanced dye opens the whole grid, including bright whites and neon shades. Moving a color into the advanced part switches the cost live, next to the confirm button."],
+["Hair","Three color layers: base, gradient and highlights. Bright hair dyes come mostly from paid draws."],
+["Looks","Outfit Plans save whole looks (clothes, weapon looks, accessories) and can switch by region, activity or at random. Looks can be shared by QR or text code."],
+["Hiding","A body outfit hides the armor under it, and the armor keeps its stats."],
+["Source","<a href=\"https://allthings.how/how-dyes-work-in-where-winds-meet-and-how-not-to-overpay/\">allthings.how dye guide</a> and <a href=\"https://allthings.how/cosmetics-and-outfits-in-where-winds-meet\">its cosmetics guide</a>"]]},
+{t:"Marvel Rivals, made with Marvel",g:"ref",q:"",r:[
+["Colors","Buying a skin with color options includes its default palette. Extra palettes are bought separately, and you can switch between owned ones any time. A color wheel icon marks skins that have them, and some skins also have their own ultimate effect options."],
+["Colors carry over","A chosen palette also shows in that hero's MVP animation and emotes."],
+["Bundles","Epic and Legendary qualities. A bundle holds a costume, MVP animation, emote, spray and nameplate, about 25 to 28% under the parts' total. The free pass has one Epic costume, and paid pass rewards don't expire."],
+["Source","<a href=\"https://www.pcgamer.com/games/third-person-shooter/marvel-rivals-costume-customisation-colours\">PC Gamer on costume colors</a> and <a href=\"https://www.marvelrivals.com/m/devdiaries/20241205/40954_1198123.html\">Marvel Rivals dev diary</a>"]]},
+{t:"Once Human",g:"ref",q:"",r:[
+["Skins","A skin goes on each gear slot and stays when the gear underneath changes."],
+["Hiding","A gear piece can be hidden with one key and stays equipped, unseen by you and other players."],
+["Dye prices","A news headline says outfit dye costs dropped 60% in August, with refunds for dye already spent. I couldn't open that article, so treat it as unconfirmed."],
+["Source","<a href=\"https://sportskeeda.com/mmo/how-change-gear-appearance-once-human\">Sportskeeda on gear looks</a>"]]},
+{t:"Identity V",g:"ref",q:"",r:[
+["Tiers","Costumes and accessories come in S, A and B tiers. In one Halloween event, A and B costumes were free event rewards and came back later for 500 and 100 of the event currency. S costumes were sold for 2,888 of the paid currency, with a cheaper bundle."],
+["Reruns","Older costumes come back in event shops, so a missed costume can be had later."],
+["Source","<a href=\"https://lootbar.gg/blog/en/all-identity-v-halloween-costumes-in-2025.html\">LootBar Halloween costume list</a>"]]},
+{t:"Naraka: Bladepoint",g:"ref",q:"",r:[
+["Sets","Legendary outfits launch in themed collections together with matching weapon skins."],
+["Source","<a href=\"https://idcgames.com/en/naraka-bladepoint/news/naraka-bladepoint-introduces-reversal-flows-collections-with-legendary-outfits-2025-09-02-13-00-11298\">IDC Games news post</a>"]]},
+{t:"What TOAT takes from them",g:"mine",q:"",r:[
+["Icons on cards","A small rainbow icon on any card that takes colors, a material icon for materials, and a swirl icon for pieces that take gradients. Players know what they can recolor before they buy."],
+["Channels","Keep fix 11's channel list, with Whole piece on top and single channels (primary, secondary, trim, accent, glow) under it, like Where Winds Meet's top slot and sub-slots."],
+["Color ranges","Free colors are a muted range, VIP adds the preset material swaps, and VIP+ opens the full wheel with neon and very bright shades. As in Where Winds Meet, the picker shows live which tier a color needs. Unlike it, a color you can use costs nothing to apply again. Recoloring is never a per-use charge."],
+["Hair","Three hair layers: base, gradient and highlights. VIP+ gradients can drive the gradient layer."],
+["Colors everywhere","A chosen palette also shows in emotes, idles and the MVP line-up, like Marvel Rivals."],
+["Looks","Saved looks can switch on their own for the Base and for fights, and be shared with a short text code."],
+["Bundles","Legendary and Mythic sets come as bundles (outfit, weapon skin, win pose, emote, sticker and name frame) about 25% under the parts. The free row of the pixel pass gives one Epic set, and bought pass rewards never expire."],
+["Hiding","Once Human and Where Winds Meet both let you hide a piece and keep it working. That backs up the vanity eye in fix 4."],
+["Reruns","Like Identity V, past limited sets return in the Legacy Shop that your shop plan already has, and Rare and Epic pieces can also come from event currency."]]}];
+const NEED=[
+["Power Level constant S","needs the Level 80 reference hero's real stats from the game."],
+["Why clothes lag","needs a look at how pieces are attached."],
+["Why the run stops off screen","needs a look at where AUTO runs."],
+["Why Pets were locked","needs a look at the feature switches."],
+["The full list of caps","needs the game's data, for fix 18."],
+["Why gear suggests the wrong item","needs a look at how the arrow compares items, for fix 19."],
+["Performance numbers","need a profile of the current build, for fix 21."],
+["Why idle play gets so far","needs a look at the partner strength, enemy curve, boss fail timer and how cooldowns are keyed."],
+["Four Unique classes","Starshot, Archmage, Kingslayer and Seraph: their names and lore live in the game, not the public repo, so their skills wait for the build session."],
+["Hybrid classes","same reason."],
+["Twelve bosses for Floors 7 to 10, and floor looks for 5 to 10","these need models and art."],
+["Guilds, cross-server finding and the AFK note","never finished, so each has a card in the to-do section, with a live test once built."],
+["Mounts","Your design repo already has MOUNTS.md. Models come first."],
+["Second menu theme","the templates are ready, and it needs art."],
+["Walks, emotes and stickers","being built now."],
+["Only you","server size 10, the content rating and game page, a phone test with a friend, creating Tower Patron and the VIP+ pass in Creator Hub, and a web address for refunds."]];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const TAG={ref:["ref","Reference"],ask:["ask","Your ask"],mine:["mine","My suggestion"],mix:["mix","Your ask, my numbers"]};
+const card=c=>`<article class="card"><header><h3>${E(c.t)}</h3><span class="tag ${TAG[c.g][0]}">${TAG[c.g][1]}</span></header>${c.q?`<q>${E(c.q)}</q>`:''}<dl>${c.r.map(([a,b])=>`<dt>${E(a)}</dt><dd>${b}</dd>`).join('')}</dl></article>`;
+const $=i=>document.getElementById(i);
+$('orderList').innerHTML=ORDER.map(([a,b])=>`<li><b>${E(a)}</b><span>${E(b)}</span></li>`).join('');
+$('fixCards').innerHTML=FIX.map(card).join('');
+$('todoCards').innerHTML=TODO.map(card).join('');
+$('refCards').innerHTML=REF.map(card).join('');
+$('needList').innerHTML=NEED.map(([a,b])=>`<li><b>${E(a)}:</b> ${E(b)}</li>`).join('');
+const plain=h=>{const d=document.createElement('div');d.innerHTML=h.replace(/<li>/g,'\n  - ').replace(/<a href="([^"]+)">([^<]+)<\/a>/g,'$2 ($1)');return d.textContent.trim()};
+const asText=()=>{let t='TOAT playtest fixes and pre-work (design specs, updated Jan 1 2027)\nTags: [your ask] [my suggestion] [mixed: your ask, my numbers]\n\nBUILD ORDER\n'+ORDER.map(([a,b],i)=>`${i+1}. ${a}: ${b}`).join('\n');
+const sec=(h,L)=>'\n\n'+h+'\n'+L.map(c=>`\n## ${c.t} [${TAG[c.g][1]}]\n`+(c.q?`Ask: ${c.q}\n`:'')+c.r.map(([a,b])=>`- ${a}: ${plain(b)}`).join('\n')).join('\n');
+t+=sec('PLAYTEST FIXES',FIX)+sec('TO-DO PRE-WORK',TODO)+sec('NETEASE COSMETICS REFERENCE (read Dec 30 2026)',REF)+'\n\nNEEDS THE CODE FIRST\n'+NEED.map(([a,b])=>`- ${a}: ${b}`).join('\n');return t};
+$('copyAll').addEventListener('click',async()=>{const t=asText();try{await navigator.clipboard.writeText(t);$('copyNote').textContent='Copied. Paste it into your build session on Saturday.'}catch{$('copyNote').textContent='Select the text below and copy it.';let a=document.querySelector('textarea.copy');if(!a){a=document.createElement('textarea');a.className='copy';$('copyAll').after(a)}a.value=t;a.select()}});
+// gradient maker
+const cv=$('cv'),cx=cv.getContext('2d');
+const ST=['Linear','Radial','Swirl','Random','Wave','Pulse'];
+let st={style:'Swirl',stops:['#7b4bff','#ff6fa5','#ffc531','#5fe0b0'],speed:1};
+try{const s=JSON.parse(localStorage.getItem('toat-grad'));if(s&&Array.isArray(s.stops))st=s}catch{}
+const save=()=>{try{localStorage.setItem('toat-grad',JSON.stringify(st))}catch{}};
+const drawUI=()=>{$('styles').innerHTML=ST.map(s=>`<button data-s="${s}" aria-pressed="${s===st.style}">${s}</button>`).join('');
+$('stops').innerHTML=st.stops.map((c,i)=>`<input type="color" id="stop${i}" data-i="${i}" value="${E(c)}" aria-label="Color stop ${i+1}">`).join('');
+$('addStop').disabled=st.stops.length>=6;$('delStop').disabled=st.stops.length<=2;$('speed').value=st.speed};
+$('styles').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.style=b.dataset.s;save();drawUI()});
+$('stops').addEventListener('input',e=>{const i=+e.target.dataset.i;if(e.target.type==='color'){st.stops[i]=e.target.value;save()}});
+$('addStop').addEventListener('click',()=>{if(st.stops.length<6){st.stops.push('#ffffff');save();drawUI()}});
+$('delStop').addEventListener('click',()=>{if(st.stops.length>2){st.stops.pop();save();drawUI()}});
+$('speed').addEventListener('input',e=>{st.speed=+e.target.value;save()});
+const hex=h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16));
+const mix=(p)=>{const n=st.stops.length;p=((p%1)+1)%1;const f=p*n,i=Math.floor(f)%n,j=(i+1)%n,u=f-Math.floor(f);const a=hex(st.stops[i]),b=hex(st.stops[j]);return `rgb(${a.map((v,k)=>Math.round(v+(b[k]-v)*u)).join(',')})`};
+const cloak=new Path2D('M320 70c-34 0-58 26-58 60 0 22 10 40 26 50l-96 230h256l-96-230c16-10 26-28 26-50 0-34-24-60-58-60z');
+const parts=[];{let seed=7;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;for(let y=60;y<430;y+=22)for(let x=170;x<470;x+=22)parts.push([x,y,r()])}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let t0=performance.now();
+const frame=now=>{const t=reduce?0:(now-t0)/1000*st.speed*0.25;const W=cv.width,H=cv.height;cx.clearRect(0,0,W,H);
+const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#2b1238');g.addColorStop(1,'#140720');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+cx.fillStyle='#3a1d48';cx.beginPath();cx.ellipse(320,420,170,22,0,0,7);cx.fill();
+cx.save();cx.clip(cloak);
+for(const [x,y,r] of parts){let p;const dx=x-320,dy=y-240;
+if(st.style==='Linear')p=(x+y)/520-t;else if(st.style==='Radial')p=Math.hypot(dx,dy)/260-t;else if(st.style==='Swirl')p=(Math.atan2(dy,dx)/(2*Math.PI))+t+Math.hypot(dx,dy)/900;else if(st.style==='Random')p=r+t*0.6*(r>.5?1:-1);else if(st.style==='Wave')p=y/180+Math.sin(x/40)*0.08-t;else p=t;
+cx.fillStyle=mix(p);cx.fillRect(x-1,y-1,24,24)}
+cx.restore();
+cx.fillStyle='#ffe2c9';cx.beginPath();cx.arc(320,104,30,0,7);cx.fill();
+cx.fillStyle='#1b0a25';cx.beginPath();cx.arc(320,92,32,Math.PI,0);cx.fill();
+cx.strokeStyle='#1b0a25';cx.lineWidth=5;cx.stroke(cloak);
+if(!reduce)requestAnimationFrame(frame)};
+drawUI();requestAnimationFrame(frame);
+if(reduce){$('styles').addEventListener('click',()=>requestAnimationFrame(frame));$('stops').addEventListener('input',()=>requestAnimationFrame(frame))}
+}</script></body></html>

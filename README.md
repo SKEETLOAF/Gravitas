@@ -14,6 +14,7 @@ R&D is autonomous: agents are delegated design decisions; Codex owns integration
 Post-R&D integration is in progress. Owner directs a fresh production implementation; do not use or depend on the game created by Codex. Standalone design models and research remain useful. Reconciled system documents take precedence over conflicting historical material in the review baseline. See its integration status for remaining dependencies. [External research library](docs/research/external-review/README.md) contains evidence, models, presentation study and concept reserve.
 
 ## Start here
+- [Design suggestions](docs/suggestions/README.md) — shop, launch and live plans, playtest fixes, Hollow Floors and research pages. Suggestions only; the canonical docs below take precedence.
 - [Current direction](docs/design/DIRECTION.md) — concise project overview and decisions.
 - [Master design tree](docs/design/MASTER-TREE.md) — all 24 branches.
 - [Launch scope and player journey](docs/design/LAUNCH-SCOPE.md) — proposed release scope and approved playability-first principle.
