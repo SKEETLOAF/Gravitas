@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TOAT Hollow Floors mode</title>
+<meta name="claude:search" content="A game mode concept for Tower of All Trades, a Roblox semi-idle RPG: an endless roguelite party run with a queue for up to four players, drafted temporary skills and charms, color-coded enemy tells, bosses every few floors, a permanent currency for passives and depth-scaled gear, and start tiers unlocked by Power Level. Includes research on a browser action roguelite, an interactive run map, a tier calculator and a copyable build spec.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--sky:#2b1238;--ink:#fff3e2;--soft:#e3cfe0;--stone:#4a2857;--stone2:#3a1d48;--edge:#7b4a86;--gold:#ffc531;--pink:#ff6fa5;--mint:#5fe0b0;--red:#ff5a4e;--dark:#1b0a25}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--sky);color:var(--ink);font:500 16px/1.55 Montserrat,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:900}
+h1{font-size:clamp(32px,7vw,50px)}
+h2{font-size:clamp(25px,5vw,34px)}
+h3{font-size:19px;line-height:1.2}
+p{margin:0}
+a{color:var(--gold)}
+.band{padding:clamp(26px,5vw,56px) max(5vw,16px)}
+.in{max-width:1120px;margin:auto}
+.top{background:linear-gradient(#ff8f6b,#d9527f 40%,#6d2a72 78%,#2b1238)}
+.top .in{display:grid;gap:22px}
+.say{display:grid;gap:14px;max-width:46em}
+.say p{color:#fff}
+.btn{min-height:44px;padding:0 18px;border:0;border-radius:12px;background:var(--dark);color:#fff;font:700 15px Montserrat,sans-serif;cursor:pointer;justify-self:start}
+.btn.gold{background:var(--gold);color:#2a1200}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.mapbox{background:var(--dark);border-radius:18px;padding:14px;display:grid;gap:10px}
+.scroll{overflow-x:auto}
+#map{display:block;width:100%;min-width:660px;height:auto}
+#map .node{cursor:pointer}
+#map .node:focus{outline:none}
+#map .node:focus circle,#map .node.on circle{stroke:#fff;stroke-width:4}
+#map text{font:700 13px Montserrat,sans-serif;fill:var(--ink)}
+#map .fl{font-size:15px;font-weight:900;fill:var(--soft)}
+#cap{background:var(--stone);border-radius:12px;padding:12px 14px;min-height:72px}
+#cap b{color:var(--gold)}
+.small{font-size:14px;color:var(--soft)}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);background:var(--dark);white-space:nowrap}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:99px;background:var(--stone);font-weight:700;font-size:15px}
+section{border-top:6px solid var(--dark)}
+section:nth-of-type(odd){background:var(--stone2)}
+section:nth-of-type(even){background:var(--stone)}
+.lead{margin:8px 0 20px;color:var(--soft);max-width:48em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.card{background:var(--dark);border-radius:16px;padding:18px clamp(14px,3vw,22px);display:grid;gap:8px;align-content:start}
+.card header{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:baseline}
+.card p{font-size:15.5px}
+.card .to{color:var(--soft);font-size:15px}
+.tag{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;color:#2a1200;white-space:nowrap}
+.ask{background:var(--mint)}.mine{background:var(--pink)}.mix{background:var(--gold)}
+ol.steps{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;counter-reset:n}
+ol.steps li{background:var(--dark);border-radius:14px;padding:12px 14px;counter-increment:n;display:grid;gap:2px}
+ol.steps li::before{content:counter(n);font:900 28px/1 Montserrat,sans-serif;color:var(--gold)}
+ol.steps span{color:var(--soft);font-size:15px}
+.tell{border-left:0}
+.dot{width:22px;height:22px;border-radius:50%;flex:none;display:inline-block;vertical-align:-4px}
+dl{margin:0;display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 16px}
+dt{font-weight:700;color:var(--gold);font-size:15px}
+dd{margin:0;font-size:15.5px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--edge);vertical-align:top}
+th{color:var(--gold);font-weight:700}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:170px minmax(0,1fr) 70px;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:18px;border-radius:9px;background:var(--gold)}
+.bar i.p{background:var(--pink)}
+pre{background:var(--dark);border-radius:14px;padding:16px;font:14px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0 0;max-height:520px;overflow:auto}
+ul.src{margin:0;padding-left:1.1em;display:grid;gap:8px}
+@media(max-width:760px){dl{grid-template-columns:minmax(0,1fr)}dt{margin-top:6px}.bar{grid-template-columns:120px minmax(0,1fr) 56px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--edge)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--gold);font-weight:700}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+
+<header class="band top"><div class="in">
+<div class="say">
+<h1>Hollow Floors: an endless party run under the Tower</h1>
+<p class="toat-note" style="margin:10px 0 14px;padding:10px 14px;border:1px solid currentColor;border-radius:8px;font-size:15px;line-height:1.5"><b>Suggestions only.</b> Everything here is a suggestion. Take what works and is healthy for the game while keeping TOAT successful, profitable and enjoyable, and follow your creative vision.</p>
+<p>Queue alone or with up to three others and dive as deep as your party can survive. Every floor pays Hollow Sigils, and you spend them in the Base on permanent passives, gear that scales with your deepest floor, and materials. Your main character's Power Level opens harsher start tiers, so late-game players begin deep and earn good rewards from the first floor. Companions stay home.</p>
+<p class="small">Green tags are your asks, pink tags are my suggestions, gold tags mix both. Every number is mine to start with.</p>
+<button class="btn gold" id="copyAll">Copy the build spec</button>
+<p class="small" id="copyNote" aria-live="polite"></p>
+</div>
+<div class="mapbox">
+<div class="scroll"><svg id="map" viewBox="0 0 960 300" role="img" aria-label="A sample run: floors of branching rooms with a guard, a Warden every 5 floors and a Sovereign every 10, going on until the party falls"></svg></div>
+<div id="cap" aria-live="polite"><b>Tap a room.</b> One sample stretch of a run. Floors keep coming until the whole party is down or you leave at a Rest.</div>
+</div>
+</div></header>
+
+<nav aria-label="Sections"><a href="#pokeborne">What Pokéborne does well</a><a href="#loop">The loop</a><a href="#party">Party queue</a><a href="#tiers">Start tiers</a><a href="#tells">Tells and inputs</a><a href="#build">Run build</a><a href="#spend">Spending Sigils</a><a href="#rewards">Rewards</a><a href="#ui">Unlock and UI</a><a href="#shop">F2P and shop</a><a href="#spec">Build spec</a></nav>
+
+<section class="band" id="pokeborne"><div class="in">
+<h2>Pokéborne turns short, hard runs into a habit</h2>
+<p class="lead">Pokéborne is a free browser fan game, a 3D hack-and-slash roguelite in beta with near-daily updates and about 23,000 plays on patch.gg. Its pitch is "pick one, fight bosses, die, run it back with up to 3 friends." Here is what it does well and how each part lands in TOAT. Only the mechanics carry over, none of its names, art or characters.</p>
+<div class="grid" id="pbCards"></div>
+<p class="small" style="margin-top:14px">A different project also uses the name: Pokeborne AAA, a Discord RPG with Souls-style bosses on a custom battle server. I went with the browser roguelite, because it's the one with a full game loop to learn from.</p>
+</div></section>
+
+<section class="band" id="loop"><div class="in">
+<h2>A run goes floor by floor until the party falls</h2>
+<p class="lead">Each floor is two room picks and a guard fight. Every 5th floor ends with a Warden, every 10th with a Sovereign, and a Rest follows each boss. Enemies get 8% tougher each floor, so how deep you get comes down to your character and your run build.</p>
+<ol class="steps" id="loopSteps"></ol>
+</div></section>
+
+<section class="band" id="party"><div class="in">
+<h2>The party queue fills runs of up to four</h2>
+<p class="lead">You can go solo, bring friends, or let the queue fill the empty spots. The queue only matches players who have the chosen start tier unlocked.</p>
+<div class="grid" id="partyCards"></div>
+</div></section>
+
+<section class="band" id="tiers"><div class="in">
+<h2>Your Power Level picks how deep you start</h2>
+<p class="lead">Each start tier begins at a deeper floor, adds a harsher modifier and pays a little more. A tier opens when your main character's Power Level reaches the recommended level for its start floor, so a late-game player skips the floors they'd clear in their sleep. The thresholds below are placeholders tied to your target of about 100k PL at first Prestige.</p>
+<div class="card">
+<label for="pl"><b>Your Power Level: <span id="plOut"></span></b></label>
+<input type="range" id="pl" min="0" max="100" step="1" value="45" style="width:100%;min-height:44px;accent-color:#ffc531">
+<p id="plSay" aria-live="polite"></p>
+</div>
+<div class="scroll" style="margin-top:14px"><table class="stack"><thead><tr><th>Tier</th><th>Starts at</th><th>Power Level</th><th>Harsher rule</th><th>Sigil bonus</th></tr></thead><tbody id="tierRows"></tbody></table></div>
+<p class="small" style="margin-top:12px">Starting deeper also gives one free draft for every 5 floors you skip, up to 10, so you don't enter Floor 50 with an empty run build.</p>
+</div></section>
+
+<section class="band" id="tells"><div class="in">
+<h2>Color tells become optional taps, and auto still clears</h2>
+<p class="lead">Pokéborne asks you to parry gold attacks, dodge red ones and execute broken guards. TOAT's docs allow brief clash prompts, zone moves and tappable weak points, but rule out precision-timing tests, and content has to clear on auto with enough power. So each tell gets a wide tap window and an automatic fallback that pays a little less.</p>
+<div class="grid" id="tellCards"></div>
+<div class="card" style="margin-top:14px">
+<h3>How much active play is worth</h3>
+<div class="bars" id="bars"></div>
+<p class="small">Clear speed against a full-auto run at the same power. In an endless mode this decides how many extra floors a careful player reaches.</p>
+</div>
+</div></section>
+
+<section class="band" id="build"><div class="in">
+<h2>The run build is drafted, and it resets when the run ends</h2>
+<p class="lead">These pieces live only inside one run. The permanent side is the Sigils, covered in the next section.</p>
+<div class="grid" id="buildCards"></div>
+</div></section>
+
+<section class="band" id="spend"><div class="in">
+<h2>Sigils buy permanent power for your real character</h2>
+<p class="lead">Sigils are the mode's own currency. You spend them at the Hollow Exchange in the Base, and everything bought there stays on your character everywhere in PvE.</p>
+<div class="grid" id="spendCards"></div>
+<div class="card" style="margin-top:14px">
+<h3>Sigils per floor rise the deeper you go</h3>
+<div class="bars" id="sigBars"></div>
+<p class="small">Base Sigils for one floor cleared, before the tier bonus: 5 plus 1.5 for each floor number, rounded.</p>
+</div>
+</div></section>
+
+<section class="band" id="rewards"><div class="in">
+<h2>Rewards bank every floor, so a wipe costs time, not loot</h2>
+<p class="lead">Your docs say no failure confiscation, so when the party falls you keep everything banked so far. Only the run build and unspent Marks are lost.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Source</th><th>What you get</th><th>When</th></tr></thead><tbody id="rewardRows"></tbody></table></div>
+</div></section>
+
+<section class="band" id="ui"><div class="in">
+<h2>It opens at Character Level 40, with multiclassing</h2>
+<p class="lead">I suggest Level 40 because the run leans on your class pair, and your unlock plan already puts dual-class tools there.</p>
+<ol class="steps" id="uiSteps"></ol>
+</div></section>
+
+<section class="band" id="shop"><div class="in">
+<h2>Free players get the whole mode, and buyers get speed and style</h2>
+<p class="lead">This follows your stance: paid power is fine, and free players must be able to reach everything with a grind that feels worth it.</p>
+<div class="grid" id="shopCards"></div>
+</div></section>
+
+<section class="band" id="spec"><div class="in">
+<h2>Build spec for your build session</h2>
+<p class="lead">Plain text, ready to paste. It's the same as the Copy button at the top.</p>
+<button class="btn gold" id="copyAll2">Copy the build spec</button>
+<pre id="specText">HOLLOW FLOORS — endless party run mode for TOAT (concept v2, numbers are starting values)
+
+OWNER DIRECTION (Roddy, Dec 29)
+- No companions in this mode.
+- Party queue.
+- Runs go as long as possible (endless).
+- Own currency (Hollow Sigils) upgrades the real character: passives, gear, more.
+- Gear bought scales with how far you get in the mode.
+- Main-character PL unlocks harsher start difficulties so late-game players don't grind the start.
+
+UNLOCK
+- Character Level 40. Entry: Hollow Gate in the Base + Tower Atlas button.
+
+PARTY
+- Size 1-4. Modes: Solo / Party (invite friends) / Queue (fill empty slots, matched by start tier).
+- Leader picks the start tier; every member must have it unlocked.
+- Enemy HP +60% per extra player; enemy damage unchanged.
+- Downed player: revives at the next Rest, or a teammate stands next to them for 3 s
+  (auto does this too). Run ends when everyone is down.
+- Anyone may leave at a Rest; the run continues for the others.
+- Personal drafts, Charms, Marks and rewards for each player. No loot sharing needed.
+- Companions do not enter. Companion passive stats are off in this mode (suggestion).
+
+RUN SHAPE (endless)
+- Floor = 2 room picks (choose 1 of 2-3 doors each) + Guard fight.
+- Every 5th floor: Warden boss instead of Guard. Every 10th floor: Sovereign boss.
+- A Rest room follows every Warden/Sovereign: heal, revive, shop, or Leave (cash out).
+- Room types: Fight, Elite, Shrine (draft), Merchant, Rest, Cache, Rift event.
+- Enemy scaling: HP and damage x1.08 per floor, compounding. New enemy affix every 10 floors.
+- Auto mode picks doors by a preference list (e.g. Shrine > Elite > Fight).
+- Graph generated server-side from a run seed.
+
+START TIERS (unlocked by main-character PL = recommended PL of the start floor; placeholders)
+Tier I   Normal     start F1    PL any      no extra rule                 Sigils x1.0
+Tier II  Hard       start F15   PL 100k     elites get +1 affix           Sigils x1.1
+Tier III Brutal     start F30   PL 300k     healing -25%                  Sigils x1.2
+Tier IV  Nightmare  start F50   PL 1M       bosses enrage at 60 s         Sigils x1.3
+Tier V   Abyss      start F75   PL 3M       red tells hit twice           Sigils x1.4
+Tier VI  Void       start F100  PL 10M      all of the above              Sigils x1.5
+- Head start: 1 free draft per 5 floors skipped, max 10, given at the Gate.
+- Personal best floor tracked per tier and overall.
+
+TELLS (reuse boss tell system; all auto-clearable)
+- GOLD tell = Clash. Prompt window 0.6 s. Tap: counter + large Armor damage.
+  Auto: stat-based block, no counter.
+- RED tell = Danger zone. Tap the lit safe zone to reposition.
+  Auto: moves after 0.4 s, may take a reduced hit.
+- BROKEN ARMOR = Execute. Slow-motion finisher chaining to up to 3 broken targets.
+  Tap within 1.5 s for 100% bonus; auto fires at 80%.
+- Target: active play ~+20% clear speed vs full auto at equal power; cap +25%.
+- Perfect timing must accept queued casts.
+
+RUN-ONLY BUILD (cleared on exit, never written to the saved loadout)
+- Echo Skills: drafted temporary actives, pick 1 of 3 at Shrines. Pool includes skills from
+  classes the player does not own. 1 slot, 2nd slot from the Merchant.
+- Charms: passive run items, 3 slots, swap between rooms.
+- Marks: in-run currency for the Merchant (Charms, Echo upgrade, heal, reroll). Lost at run end.
+- Surge: gauge from Breaks, Clashes, Executions. Once per 5 floors: 12 s with class swap
+  cooldown 0, Energy costs halved, Impulse on every hit. Auto-triggers on auto.
+
+HOLLOW SIGILS (permanent currency)
+- Per floor cleared: round(5 + 1.5 x floor) x tier bonus. Warden +3x floor, Sovereign +10x floor.
+- Banked at every floor clear; kept on wipe or disconnect. No weekly cap.
+- Spent at the Hollow Exchange (Base):
+  1 Hollow Tree: permanent passives, PvE. Nodes (each up to rank 10):
+    +1% HP, +1% ATK, +1% MATK, +1% DEF/MDEF, +0.5% Crit Damage, +1% Break Power,
+    +2% Gold found, +2% Skill XP, +2% offline/Base production.
+    Cost per rank = 50 x 1.35^(rank-1), per node. Later rows open at best floor 25 / 50 / 100.
+  2 Hollow Armory: 6 gear pieces, restocks daily (free restock).
+    Item level = main-game gear of Tower Floor floor(bestHollowFloor / 2),
+    capped at the player's Tower frontier + 10 floors. Rarity rolls like normal drops.
+    Price = 100 x item tier x rarity multiplier (Rare 1, Epic 2, Legendary 4).
+  3 Materials: Ore, Refinement Ore, Skill XP bundles at fixed Sigil prices, daily limit.
+  4 Hollow cosmetics: rarity ladder, also earnable with Sigils.
+
+OTHER REWARDS
+- Each floor: Gold, Ore, Skill XP scaled by floor.
+- Warden: chest with a gear roll. Sovereign: bigger chest + Sigil bonus.
+- First time reaching floor 10/25/50/75/100/150/200: Orbs 1-5, title, frame;
+  50, 100 and 200 also give a Hollow cosmetic piece.
+- Base passive production keeps running during a run.
+- Optional leaderboard: deepest floor per tier and party size.
+
+UI
+1 Hollow Gate: Solo/Party/Queue, start tier (locked tiers show the PL needed),
+  class pair, Starting Boon, head-start drafts. Last setup remembered.
+2 Queue: party slots, tier, cancel, estimated fill.
+3 Run HUD: floor number + personal best, party health bars, Charms, Echo slot, Surge, Marks,
+  Sigils banked.
+4 Door choice: 2-3 cards, room type + reward icon; auto-pick after 5 s. In a party, each
+  player votes; ties go to the leader.
+5 Draft: 3 cards, Reroll (Marks), Skip gives Marks.
+6 Rest: heal, revive, Merchant, Leave.
+7 Results: floor reached, Sigils, rewards, new bests, "Run it back".
+8 Hollow Exchange: Tree, Armory, Materials, Cosmetics tabs.
+
+MONETIZATION HOOKS (suggestions)
+- Hollow Satchel pass: +1 Charm slot (4 total). 199 R$ / 5 Orbs.
+- Draft Reroll pass: +1 free reroll per Shrine. 99 R$ / 3 Orbs.
+- Sigil Surge developer product: x2 Sigils for your next run. 49 R$ / 1 Orb.
+- Tower Patron: +10% Sigils.
+- Armory paid restock: 29 R$ / 1 Orb (one free restock daily stays).
+- No paid revives or paid floor skips.
+
+DATA / SERVER NOTES
+- RunState {seed, tier, startFloor, floor, column, graph, party[], perPlayer{classes[2], boon,
+  echoes[], charms[], marks, surge, banked{gold,ore,skillXp,sigils}}, startedAt}
+- Server-authoritative graph, drafts, Merchant stock, Armory stock and rewards.
+- Settle banked rewards per player on every floor clear; persist so disconnect keeps them once.
+- PL check for tiers uses the saved character, excluding run-only buffs and Hollow party buffs.
+- Hollow Tree bonuses feed the main stat pipeline as their own PvE-tagged layer.
+
+TESTS
+- Same seed -> same graph, drafts and stock.
+- Disconnect mid-floor keeps all banked rewards exactly once.
+- After a run, saved loadout equals pre-run; only Sigil purchases change stats.
+- Tier I floor 1-10 clears on full auto at the CL40 recommended PL.
+- Queue never places a player in a tier they haven't unlocked.
+- Armory item level never exceeds Tower frontier + 10.</pre>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Sources</h2>
+<ul class="src" style="margin-top:14px">
+<li><a href="https://pokeborne.fun/">Pokéborne official page</a>: color-coded tells (gold parry, red dodge, broken guard to execute), two-floor runs with new rooms, loot and bosses each time, Nuggets unlock heroes, 2 to 4 player online co-op with personal builds. Read December 29, 2026.</li>
+<li><a href="https://patch.gg/games/dfazage/pokeborne">Pokéborne on patch.gg</a>: about 23K plays, branching paths, mini-boss, semi-boss and a final legendary, learnable moves, items and orbs, an in-run shop, cosmetic skins, near-daily updates.</li>
+<li><a href="https://www.remakit.com/pokeborne/">Remakit review</a>: praises the addictive loop and responsive combat, criticizes thin content. It describes an older beta build.</li>
+<li><a href="https://discord.me/pokeborneaaa">Pokeborne AAA on discord.me</a>: the unrelated Discord RPG with the same name.</li>
+<li>Your design repo, docs/design: ACTIVITY-UNLOCKS.md (roguelite runs as a future candidate, unlock levels), COMBAT-FOUNDATIONS.md (allowed active inputs, auto-clear rule), WORLD-AND-IDLE.md (no failure confiscation, no paid clear).</li>
+</ul>
+<p class="small" style="margin-top:14px">I couldn't open the YouTube videos about the game, because the fetch service limited YouTube at the time.</p>
+</div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tag=t=>`<span class="tag ${t}">${t==='ask'?'Your ask':t==='mine'?'My suggestion':'Mixed'}</span>`;
+const cards=(id,a)=>{$(id).innerHTML=a.map(([h,p,k])=>`<div class="card"><header><h3>${h}</h3>${tag(k)}</header><p>${p}</p></div>`).join('')};
+
+$('pbCards').innerHTML=[
+['Runs with a clear goal','New rooms, loot and bosses every time. You always know what you\'re fighting toward.','Endless floors with a Warden every 5 and a Sovereign every 10, and a personal best to beat.','mix'],
+['Color tells teach the fight','Gold means parry, red means dodge, a broken guard means execute.','The same three colors drive TOAT\'s clash prompt, zone move and Execute, each with an auto fallback.','mine'],
+['Build-crafting inside the run','New moves, items, orbs and an in-run shop make each run feel different.','Echo Skills, Charms and a Merchant, cleared when the run ends.','mine'],
+['A reason to run it back','Nuggets from every run unlock new heroes.','Hollow Sigils from every floor buy permanent passives and gear for your real character.','ask'],
+['Friends join with a code','Two to four players, each with their own hero, build and rewards.','A party queue of up to four, with personal rewards.','ask']
+].map(([h,p,t,k])=>`<div class="card"><header><h3>${h}</h3>${tag(k)}</header><p>${p}</p><p class="to"><b>In TOAT:</b> ${t}</p></div>`).join('');
+
+$('loopSteps').innerHTML=[
+['Set up at the Hollow Gate','Solo, party or queue, start tier, class pair and a Starting Boon.'],
+['Pick two doors','Each door shows its room type and reward before you choose.'],
+['Beat the Guard','Clearing the floor banks Sigils and resources at once.'],
+['Draft or shop','Shrines offer 1 of 3 Echo Skills or Charms, Merchants sell them for Marks.'],
+['Wardens and Sovereigns','A Warden every 5 floors and a Sovereign every 10, each followed by a Rest.'],
+['Rest or leave','Heal, revive, shop, or leave with everything banked.'],
+['Spend and run it back','Spend Sigils at the Hollow Exchange, then queue again.']
+].map(([h,s])=>`<li><b>${h}</b><span>${s}</span></li>`).join('');
+
+cards('partyCards',[
+['Three ways in','Solo, Party with friends, or Queue to fill the empty spots. The leader picks the start tier, and everyone needs it unlocked.','ask'],
+['Scaling for size','Enemy health rises 60% per extra player, and damage stays the same. Ordinary content is balanced for two, so a duo is the sweet spot.','mine'],
+['Down, not out','A downed player revives at the next Rest, or when a teammate stands beside them for 3 seconds, which auto does too. The run ends when everyone is down.','mine'],
+['Personal everything','Each player drafts their own skills and Charms and banks their own Sigils. Anyone can leave at a Rest and the run goes on.','mine'],
+['No companions','Companions stay home. I suggest their passive stats switch off here too, so every player stands on their own build.','mix'],
+['Door votes','In a party each player votes on the next door, and ties go to the leader. On auto your preference list votes for you.','mine']
+]);
+
+const tiers=[['I','Normal',1,0,'No extra rule',1],['II','Hard',15,1e5,'Elites get one more affix',1.1],['III','Brutal',30,3e5,'Healing is 25% weaker',1.2],['IV','Nightmare',50,1e6,'Bosses enrage after 60 seconds',1.3],['V','Abyss',75,3e6,'Red tells hit twice',1.4],['VI','Void',100,1e7,'All of the rules above',1.5]];
+const fmt=n=>n>=1e6?(n/1e6).toFixed(n>=1e7?0:1).replace(/\.0$/,'')+'M':n>=1e3?Math.round(n/1e3)+'k':String(Math.round(n));
+$('tierRows').innerHTML=tiers.map(([n,name,f,p,r,m])=>`<tr><td><b>${n} ${name}</b></td><td>Floor ${f}</td><td>${p?fmt(p):'Any'}</td><td>${r}</td><td>×${m.toFixed(1)}</td></tr>`).join('');
+const plv=v=>v<=0?0:Math.round(10**(3+v*0.045));
+const showPL=()=>{const p=plv(+$('pl').value);$('plOut').textContent=fmt(p);let best=tiers[0];for(const t of tiers)if(p>=t[3])best=t;const skip=best[2]-1;$('plSay').textContent=`You could start in Tier ${best[0]} ${best[1]} at Floor ${best[2]}, with ${Math.min(10,Math.floor(skip/5))} free drafts and ×${best[5].toFixed(1)} Sigils.`};
+$('pl').addEventListener('input',showPL);showPL();
+
+$('tellCards').innerHTML=[
+['var(--gold)','Gold tell: Clash','A brief clash prompt with a wide 0.6 second window. A tap counters and deals heavy Armor damage.','On auto, your stats block the hit and you skip the counter.'],
+['var(--red)','Red tell: Danger zone','The ground marks the hit and lights a safe zone. A tap on the safe zone moves you there.','On auto, you move after a short delay and may take a reduced hit.'],
+['var(--mint)','Broken Armor: Execute','When Armor breaks, a slow-motion finisher chains to up to three broken targets. A tap within 1.5 seconds gives the full bonus.','On auto, it fires on its own at 80% of the bonus.']
+].map(([c,h,p,a])=>`<div class="card"><header><h3><span class="dot" style="background:${c}"></span> ${h}</h3>${tag('mix')}</header><p>${p}</p><p class="to">${a}</p></div>`).join('');
+$('bars').innerHTML=[['Full auto',100,'100%',''],['Some taps',110,'110%',''],['Every tell hit',120,'120%',''],['Hard cap',125,'125%','p']].map(([l,v,t,c])=>`<div class="bar"><span>${l}</span><i class="${c}" style="width:${v/125*100}%"></i><span>${t}</span></div>`).join('');
+
+cards('buildCards',[
+['Echo Skills','Temporary active skills you draft at Shrines, 1 of 3. The pool includes skills from classes you don\'t own yet, so a run doubles as a class trial. One slot, and the Merchant sells a second.','mine'],
+['Charms','Passive run items in three slots that you can swap between rooms, like more Break Power, faster class swaps or heals on Execution.','mine'],
+['Marks','Run currency for the Merchant, spent on Charms, Echo upgrades, heals and rerolls. Unspent Marks are gone when the run ends.','mine'],
+['Starting Boon','One small perk you pick at the Gate. Boons unlock from Hollow Tree rows.','mine'],
+['Surge','A gauge that fills from Breaks, Clashes and Executions. Once every 5 floors it gives 12 seconds with no class swap cooldown, half-cost skills and Impulse on every hit.','mine']
+]);
+
+cards('spendCards',[
+['Hollow Tree','Permanent PvE passives like +1% HP, ATK, MATK, Break Power, Gold found or Base production per rank, up to rank 10 each. A rank costs 50 Sigils and gets 35% pricier each time. New rows open at best floor 25, 50 and 100.','ask'],
+['Hollow Armory','Six gear pieces that restock daily for free. Their item level follows your deepest floor: Hollow Floor 60 sells gear from Tower Floor 30, capped at your Tower frontier plus 10 so the main climb still matters.','ask'],
+['Materials','Ore, Refinement Ore and Skill XP bundles at set Sigil prices, with a daily limit.','mix'],
+['Hollow cosmetics','A run-themed set on your rarity ladder, buyable with Sigils or Orbs, with the usual PvE owned and equipped bonuses.','mix']
+]);
+const sig=f=>Math.round(5+1.5*f);
+$('sigBars').innerHTML=[1,10,25,50,100,150].map(f=>`<div class="bar"><span>Floor ${f}</span><i style="width:${sig(f)/sig(150)*100}%"></i><span>${sig(f)}</span></div>`).join('');
+
+$('rewardRows').innerHTML=[
+['Each floor cleared','Sigils, Gold, Ore and Skill XP, all scaled by floor','Banked at once'],
+['Warden, every 5 floors','Chest with a gear roll and 3 times the floor\'s Sigils','Every 5 floors'],
+['Sovereign, every 10 floors','Bigger chest and 10 times the floor\'s Sigils','Every 10 floors'],
+['Floor milestones','1 to 5 Orbs, a title and a frame at floors 10, 25, 50, 75, 100, 150 and 200, plus a Hollow cosmetic at 50, 100 and 200','First time only'],
+['Base production','Keeps filling while you\'re in a run','Always'],
+['Leaderboard','Deepest floor per tier and party size, optional','Ongoing']
+].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+
+$('uiSteps').innerHTML=[
+['Hollow Gate','Solo, Party or Queue, start tier with the PL needed shown on locked tiers, class pair and Boon.'],
+['Queue','Party slots, tier and a Cancel button while it fills.'],
+['Run HUD','Floor and personal best, party health bars, Charms, Echo slot, Surge, Marks and Sigils banked.'],
+['Door choice','Two or three small cards with votes in a party. Auto picks after 5 seconds.'],
+['Draft and Rest','Three draft cards with Reroll and Skip. Rests offer heal, revive, Merchant and Leave.'],
+['Results','Floor reached, Sigils, rewards, new bests and Run it back.'],
+['Hollow Exchange','A Base stall with Tree, Armory, Materials and Cosmetics tabs.']
+].map(([h,s])=>`<li><b>${h}</b><span>${s}</span></li>`).join('');
+
+cards('shopCards',[
+['Free path','Unlimited runs, no weekly Sigil cap, a free daily Armory restock, and every Tree node and Hollow cosmetic buyable with Sigils.','mix'],
+['Hollow Satchel pass','A fourth Charm slot, at 199 Robux or 5 Orbs.','mine'],
+['Draft Reroll pass','One free reroll at every Shrine, at 99 Robux or 3 Orbs.','mine'],
+['Sigil Surge','Double Sigils for your next run, at 49 Robux or 1 Orb.','mine'],
+['Tower Patron perk','10% more Sigils, added to the plan you already have. An extra Armory restock costs 29 Robux or 1 Orb.','mine'],
+['No paid revives','Your world doc rules out paid clears, so I left out revives and floor skips. Start tiers already skip the easy floors for free.','mix']
+]);
+
+// map
+const T={S:['Start','#8f6aa0','Gate'],F:['Fight','#d9527f','Fight'],E:['Elite','#ff5a4e','Elite'],H:['Shrine','#5fe0b0','Shrine'],M:['Merchant','#ffc531','Shop'],R:['Rest','#8fd3ff','Rest'],C:['Cache','#ffb38a','Cache'],V:['Rift event','#c49bff','Rift'],G:['Guard','#b05a86','Guard'],W:['Warden','#ff8f6b','Warden'],B:['Sovereign','#ffc531','Sovereign'],N:['Keeps going','#4a2857','...']};
+const D={S:'The Hollow Gate: choose solo, party or queue, a start tier, your class pair and a Starting Boon.',F:'A normal fight. Drops Marks.',E:'Armor-heavy enemies. More Marks and a Charm choice.',H:'Draft 1 of 3: an Echo Skill or a Charm. Reroll costs Marks.',M:'Spend Marks on Charms, an Echo upgrade, a heal or a second Echo slot.',R:'After every boss: heal, revive the fallen, shop, or leave with everything banked.',C:'A free chest of resources and Marks, no fight.',V:'A short twist, like a timed weak-point hunt or a curse that pays double Marks.',G:'Ends a floor. Clearing it banks the floor\'s Sigils and resources.',W:'Every 5th floor. Gold and red tells, a gear chest and 3 times the floor\'s Sigils.',B:'Every 10th floor. The biggest chest and 10 times the floor\'s Sigils.',N:'Floors keep coming, 8% tougher each time, until the whole party is down or you leave at a Rest.'};
+const segs=[['Floor 1',[['S'],['F','H'],['E','C'],['G']]],['Floor 5',[['F','M'],['H','V'],['W'],['R']]],['Floor 10',[['E','F'],['M','H'],['B'],['R']]],['',[['N']]]];
+let cols=[],bands=[];segs.forEach(([n,c])=>{bands.push([n,cols.length,c.length]);cols.push(...c)});
+const X=i=>45+i*72,Y=(i,n)=>n===1?160:[110,215][i];
+let s=bands.map(([n,a,l],k)=>`<rect x="${X(a)-34}" y="20" width="${l*72-4}" height="270" rx="12" fill="${k%2?'#3a1d48':'#2b1238'}"/><text class="fl" x="${X(a)-24}" y="44">${n}</text>`).join('');
+for(let a=0;a<cols.length-1;a++)cols[a].forEach((_,i)=>cols[a+1].forEach((_,j)=>{if(cols[a].length===2&&cols[a+1].length===2&&i!==j&&(a%2))return;s+=`<line x1="${X(a)}" y1="${Y(i,cols[a].length)}" x2="${X(a+1)}" y2="${Y(j,cols[a+1].length)}" stroke="#7b4a86" stroke-width="4" stroke-linecap="round"/>`}));
+s+=cols.map((c,a)=>c.map((k,i)=>{const big='WB'.includes(k),r=big?27:20,x=X(a),y=Y(i,c.length);return `<g class="node" tabindex="0" role="button" data-k="${k}" aria-label="${T[k][0]}"><circle cx="${x}" cy="${y}" r="${r}" fill="${T[k][1]}"/><circle cx="${x-r*.3}" cy="${y-r*.3}" r="${r*.35}" fill="#fff" opacity=".25"/><text x="${x}" y="${y+r+18}" text-anchor="middle">${T[k][2]}</text></g>`}).join('')).join('');
+$('map').innerHTML=s;
+const pick=g=>{document.querySelectorAll('#map .node').forEach(n=>n.classList.toggle('on',n===g));const k=g.dataset.k;$('cap').innerHTML=`<b>${esc(T[k][0])}.</b> ${esc(D[k])}`};
+document.querySelectorAll('#map .node').forEach(g=>{g.addEventListener('click',()=>pick(g));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(g)}})});
+
+const copy=async()=>{const t=$('specText').textContent;try{await navigator.clipboard.writeText(t);$('copyNote').textContent='Copied. Paste it into your build session.'}catch{$('copyNote').textContent='Copy didn\'t work here, so select the spec at the bottom and copy it.';location.hash='spec'}};
+$('copyAll').addEventListener('click',copy);$('copyAll2').addEventListener('click',copy);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>

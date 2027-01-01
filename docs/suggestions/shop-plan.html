@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tower of All Trades shop plan</title>
+<meta name="claude:search" content="A shop and monetization plan for Tower of All Trades, a Roblox semi-idle RPG. It reviews the game's existing pass and pack candidates, sets a cosmetic price ladder by rarity, sketches a shop screen, suggests Robux prices, a full launch line-up with what must be built first, Roblox 2026 platform rules and quality of life features. Laid out as an illustrated tower with one floor per shop screen, a filterable product list and price comparison bars, like a game design review or monetization brief.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1620);--ink:light-dark(#14202b,#e9f0f5);--soft:light-dark(#4a5a68,#a9b8c4);
+--sky:light-dark(#8fd3ff,#123247);--sky2:light-dark(#d9f1ff,#0c1620);--stone:light-dark(#2b3a4a,#d7e2ea);
+--acc:#ff5a36;--acc2:light-dark(#c2361a,#ff8a6c);--line:light-dark(#dbe4ea,#24384a);--panel:light-dark(#f2f8fc,#13222f);--good:light-dark(#127a4a,#5fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:19px;font-family:"Nunito Sans",sans-serif;font-weight:700;margin-bottom:.3em}
+p{margin:0 0 .9em;max-width:70ch}
+a{color:var(--acc2)}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:linear-gradient(var(--sky),var(--sky2));padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,4vw,48px);align-items:end}
+.lede{font-size:19px}
+.found{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:28px}
+.found b{color:var(--acc2)}
+svg.tower{width:100%;height:auto;display:block}
+.tower text{font:700 15px "Nunito Sans",sans-serif;fill:var(--ink)}
+.tower .sm{font-size:12.5px;font-weight:600;fill:var(--soft)}
+nav.scroll{display:flex;gap:8px;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);white-space:nowrap}
+nav a{flex:none;text-decoration:none;color:var(--ink);padding:10px 14px;border-radius:99px;background:var(--panel);font-weight:600;font-size:15px}
+.scroll{overflow-x:auto}
+.top{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;counter-reset:n}
+.top div{background:var(--panel);border-radius:14px;padding:20px}
+.top div h3::before{counter-increment:n;content:counter(n);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;margin-right:10px;font-size:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px 28px}
+.screens{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.screens div{border-top:4px solid var(--acc);background:var(--panel);border-radius:0 0 12px 12px;padding:16px 18px}
+.screens ul,.plain{margin:.3em 0 0;padding-left:1.1em}
+.screens li,.plain li{margin-bottom:.35em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chips button{font:600 15px "Nunito Sans",sans-serif;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--soft)}
+td.p{font-weight:700;white-space:nowrap}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.t-launch{background:#ffd9cf;color:#7a1d08}.t-after{background:#cdebff;color:#0b4166}.t-later{background:#e4e7ff;color:#2b2f7a}.t-hold{background:#e8e8e8;color:#333}
+.t-new{background:#ffd9cf;color:#7a1d08}.t-have{background:#d3f2e2;color:#0d5332}
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:12px;align-items:center}
+.track{position:relative;height:30px;background:var(--panel);border-radius:6px}
+.rng{position:absolute;top:0;bottom:0;border-radius:6px;background:var(--stone);opacity:.35}
+.rng.us{background:var(--acc);opacity:1}.rng.cur{background:var(--acc2);opacity:.45}
+.rng span{position:absolute;left:6px;top:4px;font-size:13px;font-weight:700;white-space:nowrap;color:var(--ink)}
+.rng.us span{color:#fff}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-left:182px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0}
+.steps div{padding:18px 18px 18px 0;border-top:6px solid var(--line)}
+.steps div:nth-child(2){border-color:var(--acc)}
+.steps h3{margin-top:10px}
+.qol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}
+.qol div{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.qol p{margin:.3em 0 0;font-size:15.5px}
+.avoid{background:var(--stone);color:var(--bg)}
+.avoid a{color:light-dark(#ffb3a0,#c2361a)}
+.avoid li{margin-bottom:.5em}
+.src li{margin-bottom:.4em;font-size:15px}
+.ladder{display:grid;gap:10px}
+.rung{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) minmax(0,1.4fr);gap:14px;align-items:center;background:var(--bg);border-radius:12px;padding:12px 14px;border-left:8px solid var(--c)}
+.rung .pr{height:28px;border-radius:6px;background:var(--c);color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;padding:0 10px;white-space:nowrap}
+.rung p{margin:0;font-size:15.5px}
+.mock{background:#16233a;color:#f3f6fb;border-radius:18px;padding:14px;max-width:980px}
+.mtabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.mtabs span{padding:6px 12px;border-radius:99px;background:#24365a;font-size:14px;font-weight:700}
+.mtabs .on{background:#ff5a36}.mtabs .orb{margin-left:auto;background:#f2c14e;color:#16233a}
+.mbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px}
+.stage{background:radial-gradient(circle at 50% 40%,#3d5d8f,#16233a 75%);border-radius:14px;padding:12px;display:flex;flex-direction:column;justify-content:space-between}
+.stage svg{width:70%;margin:0 auto;display:block}
+.try{background:#0e1828cc;border-radius:10px;padding:8px 10px;font-size:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.mock button{font:700 14px "Nunito Sans",sans-serif;min-height:36px;padding:0 14px;border-radius:99px;border:0;background:#ff5a36;color:#fff}
+.slotrail{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px}
+.slotrail span{flex:none;padding:6px 10px;border-radius:8px;background:#24365a;font-size:13px;font-weight:700}
+.slotrail .on{background:#f3f6fb;color:#16233a}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.card{border-radius:12px;padding:8px;background:linear-gradient(160deg,var(--c),#16233a 90%);min-height:132px;display:flex;flex-direction:column;justify-content:space-between}
+.card b{font-size:14px;line-height:1.2}
+.card small{font-size:13px;opacity:.85}
+.card .row{display:flex;justify-content:space-between;align-items:center;gap:4px}
+.card i{font-style:normal;font-size:13px;font-weight:700;background:#0e1828aa;padding:3px 8px;border-radius:99px}
+.rot{margin-top:12px;padding:10px 12px;border-radius:10px;background:#24365a;font-size:14px;font-weight:600}
+@media(max-width:700px){.mbody{grid-template-columns:1fr}.rung{grid-template-columns:1fr}}
+.note{font-size:14px;color:var(--soft)}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.axis{margin-left:0}.bar{grid-template-columns:1fr;gap:4px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft);font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+<div class="wrap">
+<div style="padding-bottom:clamp(24px,4vw,56px)">
+<h1>Tower of All Trades shop plan</h1>
+<p class="toat-note" style="margin:10px 0 14px;padding:10px 14px;border:1px solid currentColor;border-radius:8px;font-size:15px;line-height:1.5"><b>Suggestions only.</b> Everything here is a suggestion. Take what works and is healthy for the game while keeping TOAT successful, profitable and enjoyable, and follow your creative vision.</p>
+<p class="lede">Your shop design is already strong at its core. The biggest wins now are a grind that pays off in Orbs players can feel, PvE cosmetic bonuses at one Orb price per rarity, a storefront built around a big character preview, lower pass prices, one Roblox subscription plus a one-time VIP+ pass in place of the VIP stack, and building for the Roblox changes that landed in 2026.</p>
+<div class="found">
+<p style="margin:0"><b>What I reviewed:</b> your design repo (Gravitas, now TOAT), mainly the economy, summoning, itemization and review-baseline docs and the shop flow research. Your draft already rules out paid random draws at launch, bans fake discounts and pressure prompts, and lists about ten pass candidates. These suggestions build on that rather than replace it. Updated January 1, 2027 with your calls from the <a href="https://claude.ai/artifact/1SAevTaqth4z9CS9omYkuH">TOAT launch and live plan</a>: VIP+ as a one-time pass, Premium at 100 Orbs and when the Starter Pack is offered.</p>
+</div>
+</div>
+<svg class="tower" viewBox="0 0 520 560" role="img" aria-label="The shop drawn as a tower, one floor per screen: Featured, Wardrobe, Upgrades, Tower Patron, Season and funds, Orbs, with free play as the foundation">
+<defs><linearGradient id="st" x1="0" x2="1"><stop offset="0" stop-color="var(--panel)"/><stop offset="1" stop-color="var(--line)"/></linearGradient></defs>
+<ellipse cx="260" cy="548" rx="230" ry="12" fill="var(--stone)" opacity=".18"/>
+<path d="M190 40 L260 0 L330 40 Z" fill="var(--acc)"/>
+<rect x="255" y="-10" width="4" height="22" fill="var(--stone)"/>
+<g id="floors"></g>
+<rect x="130" y="490" width="260" height="58" rx="4" fill="var(--stone)"/>
+<path d="M240 548 v-30 a20 20 0 0 1 40 0 v30z" fill="var(--acc)"/>
+<text x="150" y="514" style="fill:var(--bg)">Free play</text>
+<text x="150" y="534" class="sm" style="fill:var(--bg);opacity:.85">power always earnable</text>
+</svg>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#top5">Top 5</a><a href="#spec">Launch spec</a><a href="#cosmetics">Cosmetic prices</a><a href="#grind">Free Orbs</a><a href="#layout">Shop layout</a><a href="#screens">Shop screens</a><a href="#products">Products and prices</a><a href="#prices">Price check</a><a href="#rollout">Rollout</a><a href="#roblox">Roblox 2026 rules</a><a href="#avoid">Patterns to avoid</a><a href="#qol">Quality of life</a><a href="#sources">Sources</a>
+</nav>
+
+<section class="band" id="top5"><div class="wrap">
+<h2>Five changes that matter most</h2>
+<div class="top">
+<div><h3>Make the grind pay out in Orbs</h3><p>Paid power is fine as long as grinding reaches the same place. Give free players a steady, visible Orb income from play, so a Rare is under a day of play and a Secret is a few days, and spenders simply get there sooner.</p></div>
+<div><h3>One subscription, plus VIP+ as a one-time pass</h3><p>Roblox subscriptions can't be tiered, so VIP and Industrious fold into one "Tower Patron" plan at about US$4.99 a month, which pays you 70% in the first month and 100% after that when priced in local currency. VIP+ is its own one-time pass at about 1,999 Robux, your call on January 1, and it opens the season pass's VIP+ Elite row every season.</p></div>
+<div><h3>Bring pass prices into the Roblox idle range</h3><p>Comparable Roblox idle and anime RPGs sell most passes between 39 and 450 Robux. Your list runs to 999. I suggest 49 to 249 for most passes and nothing above 499 at launch, with Class Freedom earnable as well.</p></div>
+<div><h3>Build for Roblox Plus, the native Shop and pass trials</h3><p>Fetch every price live (Roblox Plus discounts and regional pricing change it), give each product an icon for the built-in Shop, switch on the Try button for passes you feel in one session, and offer paid private servers for duo play.</p></div>
+<div><h3>Open with the whole shop</h3><p>Everything on the product list is in the initial drop, including the season pass, Tower Fund, poses, Class Freedom and gifting. Several of these need a system built first, listed in the <a href="#needs">launch spec</a>. Random draws stay earned-only, as your docs already require.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="spec"><div class="wrap">
+<h2>Launch build spec: shops, menus and what's for sale</h2>
+<p>Everything your build session needs for launch day, in one place. The copy button gives the same spec as plain text to paste in. To tap through it, open the <a href="https://claude.ai/artifact/FwCRyen8e1FmjJhgdyAYr7">clickable shop mockup</a>. The mockup is older than this spec: it has no Season tab, and its colors and materials can't be bought yet. Follow the spec where they differ.</p>
+<div class="chips"><button type="button" id="copyspec">Copy spec for build session</button><span id="copynote" class="note" style="align-self:center"></span></div>
+<h3>Shops</h3>
+<div class="screens" id="shops"></div>
+<h3 style="margin-top:28px">Menus, from the shop button to the receipt</h3>
+<div class="scroll"><table class="stack" id="menus"><thead><tr><th>Menu</th><th>Opens from</th><th>Size</th><th>What it holds</th></tr></thead><tbody></tbody></table></div>
+<h3 style="margin-top:28px">Orb packs</h3>
+<div class="scroll"><table id="packs"><thead><tr><th>Robux</th><th>Orbs</th><th>Bonus over 49 Robux an Orb</th></tr></thead><tbody></tbody></table></div>
+<p class="note">Your own example ladder, minus the 49 and 9,999 packs. The first pack a player ever buys gives double Orbs, once per account.</p>
+<h3 id="needs" style="margin-top:28px">What has to be built before these can sell</h3>
+<p>Checked against the notes and code on your PC on December 26, 2026.</p>
+<div class="scroll"><table class="stack" id="needtab"><thead><tr><th>Launch item</th><th>What it still needs</th></tr></thead><tbody></tbody></table></div>
+<details style="margin-top:16px"><summary>Show the spec as text</summary><pre id="spectext" style="white-space:pre-wrap;font-size:14px"></pre></details>
+</div></section>
+
+<section class="band" id="cosmetics" style="background:var(--panel)"><div class="wrap">
+<h2>One Orb price per rarity, every cosmetic buyable</h2>
+<p>Each rarity has one fixed Orb price. At your 49 Robux per Orb reference, that works out to the Robux shown, and Orb packs with bulk bonuses make it a little cheaper. Players who earn Orbs can buy any of it.</p>
+<div class="ladder" id="lad"></div>
+<div class="grid2" style="margin-top:28px">
+<div><h3>Slots on the cosmetic menu</h3><ul class="plain" id="slots"></ul></div>
+<div><h3>Where Secret cosmetics come from</h3><ul class="plain" id="secret"></ul>
+<h3 style="margin-top:18px">Titles come from meeting the requirements</h3>
+<ul class="plain" id="titles"></ul></div>
+</div>
+<h3 style="margin-top:28px">How cosmetic bonuses stack</h3>
+<div class="ladder" id="stack"></div>
+<p class="note" style="margin-top:10px">Starting numbers for tuning, not tested balance. Owned bonuses follow the Orb price, 0.05% per Orb, so a bigger collection always means a stronger character. Tune the sizes against how hard the floors get rather than against spending.</p>
+<p class="note">Full outfits sell as sets priced at the pieces still missing, minus a real saving. Basic pet and mount colors stay free.</p>
+<h3 style="margin-top:28px">Buying Colors and Materials</h3>
+<ul class="plain" id="colmat"></ul>
+</div></section>
+
+<section class="band" id="grind"><div class="wrap">
+<h2>Make every hour of grinding feel worth it</h2>
+<p>A free player should always be a few sessions from the next cosmetic, and every source of Orbs should be visible in one place. These targets are for an active mid-game player playing about an hour a day.</p>
+<div class="grid2">
+<div><h3>Where free Orbs come from</h3><div class="scroll"><table id="orbs"><thead><tr><th>Source</th><th>Suggested Orbs</th></tr></thead><tbody></tbody></table></div>
+<p class="note">Comes to roughly 6 Orbs a day before the season track. Your docs keep Orbs out of Base production, so these all come from active play.</p></div>
+<div><h3>How long a free player waits</h3><div class="bars" id="wait"></div>
+<p class="note">At about 6 free Orbs a day. A spender buys the same item at once.</p>
+<h3 style="margin-top:18px">Rewards that make the grind feel good</h3><ul class="plain" id="gfeel"></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="layout"><div class="wrap">
+<h2>A shop screen that catches the eye</h2>
+<p>The character is the star: a large live preview that changes the moment a card is tapped. Cards carry the item art on its rarity color, and every panel is only as big as what it holds.</p>
+<div class="mock" aria-label="Sketch of the Wardrobe screen">
+<div class="mtabs"><span class="on">Wardrobe</span><span>Featured</span><span>Upgrades</span><span>Patron</span><span>Season</span><span>Orbs</span><span class="orb">120 Orbs</span></div>
+<div class="mbody">
+<div class="stage"><svg viewBox="0 0 200 260" aria-hidden="true"><ellipse cx="100" cy="246" rx="62" ry="9" fill="#000" opacity=".25"/><path d="M60 250 l8-78 h64 l8 78z" fill="#3a4a8a"/><rect x="58" y="96" width="84" height="84" rx="12" fill="#f2c14e"/><path d="M58 120 h84 v14 h-84z" fill="#c2361a"/><circle cx="100" cy="66" r="30" fill="#f1d2b6"/><path d="M68 60 q32-46 64 0 q-8-22-32-24 q-24 2-32 24z" fill="#14202b"/><path d="M142 110 l40-70" stroke="#d7e2ea" stroke-width="7" stroke-linecap="round"/><circle cx="182" cy="38" r="9" fill="#ffd34d" opacity=".9"/><path d="M40 210 q-20 20 -6 40" stroke="#ff5a36" stroke-width="5" fill="none" opacity=".7"/></svg>
+<div class="try">Trying on: Sunforged Mantle <span style="background:#ff5a36;border-radius:99px;padding:6px 14px;font-weight:700">Keep look</span></div></div>
+<div class="side">
+<div class="slotrail" id="mslots"></div>
+<div class="cards" id="mcards"></div>
+</div>
+</div>
+<div class="rot">New this week: Ember class variants for Warrior and Cleric</div>
+</div>
+<p class="note">Layout sketch, not final art or real items.</p>
+<div class="grid2" style="margin-top:20px"><ul class="plain" id="lrules"></ul></div>
+</div></section>
+
+<section class="band" id="screens" style="background:var(--panel)"><div class="wrap">
+<h2>Six shop screens, one floor each</h2>
+<p>The shop lives in the menu, never as a banner over combat, matching your interface research. Each screen below is one floor of the tower above.</p>
+<div class="screens" id="scr"></div>
+</div></section>
+
+<section class="band" id="products"><div class="wrap">
+<h2>Products and suggested Robux prices</h2>
+<p>Your current candidate price sits beside each suggestion where your docs have one. All prices are starting points for Roblox's own price tests once the game has enough sales.</p>
+<div class="chips" role="group" aria-label="Filter by phase" id="chips"></div>
+<div class="scroll"><table class="stack" id="ptab"><thead><tr><th>Product</th><th>Kind</th><th>Robux</th><th>Orbs</th><th>Your draft</th><th>When</th><th>Why</th></tr></thead><tbody></tbody></table></div>
+<p class="note">Orb prices for passes run about a quarter above their Robux value, as your docs suggest, so Robux stays the faster route. Robux prices before Roblox's 30% fee. Under the Roblox Plus discount, Roblox covers the difference, so you still receive 70 Robux on a 100 Robux item.</p>
+</div></section>
+
+<section class="band" id="prices" style="background:var(--panel)"><div class="wrap">
+<h2>Your passes sit above the genre</h2>
+<p>Price range of permanent passes in comparable Roblox games, against your current draft and the suggested set (0 to 1,000 Robux scale).</p>
+<div class="bars" id="bars"></div>
+<div class="axis" aria-hidden="true"><span>0</span><span>250</span><span>500</span><span>750</span><span>1,000</span></div>
+<p class="note" style="margin-top:12px">Game prices come from fan guides read in December 2026 and may have changed since. Blox Fruits is a far larger game whose passes run to 2,700.</p>
+</div></section>
+
+<section class="band" id="rollout"><div class="wrap">
+<h2>Roll it out in three steps</h2>
+<div class="steps" id="steps"></div>
+</div></section>
+
+<section class="band" id="roblox" style="background:var(--panel)"><div class="wrap">
+<h2>Roblox rules that changed in 2026</h2>
+<div class="grid2" id="rules"></div>
+</div></section>
+
+<section class="band avoid" id="avoid"><div class="wrap">
+<h2>Patterns to keep out</h2>
+<p>A University of Washington study found deceptive design in 59 of 82 popular Roblox worlds, and a University of Sydney report in May 2026 found misleading purchase features in 14 of 15. Your docs already ban most of these. Keep them banned.</p>
+<ul class="plain" id="avl"></ul>
+</div></section>
+
+<section class="band" id="qol"><div class="wrap">
+<h2>Quality of life picks</h2>
+<p>Fourteen features, ordered by how much they help an idle player. Green ones are already in your docs, so the suggestion is to build them early. Coral ones are new.</p>
+<div class="qol" id="ql"></div>
+</div></section>
+
+<section class="band" id="sources" style="background:var(--panel)"><div class="wrap">
+<h2>Sources</h2>
+<ul class="plain src" id="src"></ul>
+</div></section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const floors=[
+["Orbs","top-ups and welcome bonus"],
+["Season and funds","pass tracks, Tower Fund"],
+["Tower Patron","the one subscription"],
+["Upgrades","permanent passes"],
+["Wardrobe","skins, colors, poses"],
+["Featured","one item, try-on first"]];
+const fg=document.getElementById('floors');
+fg.innerHTML=floors.map((f,i)=>{const y=40+i*75,w=200+i*12,x=260-w/2;return `<rect x="${x}" y="${y}" width="${w}" height="70" rx="4" fill="url(#st)" stroke="var(--stone)" stroke-width="2"/><rect x="${x+w-46}" y="${y+16}" width="26" height="36" rx="13" fill="var(--sky)" stroke="var(--stone)" stroke-width="2"/><text x="${x+16}" y="${y+32}">${esc(f[0])}</text><text x="${x+16}" y="${y+52}" class="sm">${esc(f[1])}</text>`}).join('');
+
+const screens=[
+["Featured","Opens the shop on one hand-picked item, shown on the player's own character.",["Try-on that never buys and restores the old look on exit","Real end date only, no countdown banner","Owned items hidden from the feature slot"]],
+["Wardrobe","Every cosmetic, earned ones included, sorted by slot, at one price per rarity. Colors and Materials are sold here too.",["Big live preview that changes on tap","Colors and Materials each have their own tab, with Try and Buy","Filters by slot, rarity, class and owned","Rotation discounts only when the base price is real"]],
+["Upgrades","Permanent passes, each with one plain sentence on what it does.",["Owned state shown, never sold twice","Try button on passes that work in one session","Bundle offered only when cheaper than what is missing"]],
+["Tower Patron","The subscription, its daily claim and what has banked while away.",["Missed daily claims bank for a few days","Cancel steps linked, no guilt copy","Shows the price in Robux or local currency, whichever applies"]],
+["Season and funds","Current season track, one archived track, Tower Fund milestones.",["Progress from Event Currency earned, not spent","Claimable rewards marked clearly","No deadline loss, matching your Legacy plan"]],
+["Orbs","Orb packs with the Robux price and the Orb count side by side.",["Robux per Orb visible on every pack","One welcome bonus on the first pack","Purchase history and receipts one tap away"]]];
+document.getElementById('scr').innerHTML=screens.map(s=>`<div><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p><ul>${s[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+
+const P={launch:["Launch","t-launch"],hold:["Hold or drop","t-hold"]};
+const rows=[
+["Starter Pack","Developer product, once per account","29","9","launch","Your original pack: a Legendary weapon around level 40 strength, a bundle of resources and three days of extra rewards. A tiny first purchase gets players over the first-buy hurdle, and the three days bring them back."],
+["Bigger Bag","Pass","49","29","launch","Cheap, felt at once and easy to trial. Comparable games charge 59 to 199."],
+["Extra save slot","Pass","49","49","launch","Keep. Two free saves stay generous."],
+["Extra loadouts","Pass","99","99","launch","Keep. Useful to build-minded players without touching power."],
+["Expression Studio","Pass, Try button on","249","399","launch","The editor sells itself in one session, which suits the one-session trial. A lower price widens your best expressive product."],
+["Extended Rest","Pass","199","299","launch","Longer Base storage for players who log in once a day. A generous free cap keeps once-a-day players happy too."],
+["Tower Patron","Subscription","US$4.99 or 499 a month","VIP 399, VIP+ 799, Industrious 599","launch","One monthly plan with a daily Orb claim that banks missed days, an extra Quick Earnings charge a day and a monthly cosmetic. Replaces VIP and Industrious. VIP+ stays separate as a one-time pass, your call on January 1."],
+["VIP+","Pass, one-time","about 1,999","799","launch","Your calls on January 1: paid once, it opens the season pass's VIP+ Elite row in every season for life, with the Secret set at tier 25, the Secret mount at tier 50, and the pet and mount maxed by tier 100, plus the VIP+ color wheel and gradient maker. VIP+ owners still buy Premium each season."],
+["Orb packs","Developer products","79 to 4,499 in six packs","49 to 9,999 in eight","launch","Keep your 49 Robux per Orb reference and bulk bonus. Six packs are easier to read, and a young audience doesn't need a 9,999 pack at launch."],
+["Quick Earnings charge","Developer product","29","no price yet","launch","Deterministic, previewed yield, with free daily charges too. Spenders can stack as many as they like."],
+["Paid private server","Roblox setting","100 a month","not in draft","launch","Duo play suits it. Roblox Plus members get it free, and you earn up to 100 Robux per member who plays 60 minutes or more in it each month."],
+["Season pass premium track","Orb purchase per season","Orbs only, suggested","not priced","launch","Your price on December 31: 100 Orbs a season, and a Premium owner earns 200 Orbs back across the Free and Premium rows. I suggest selling it for Orbs only, since at the 399 Robux suggested here before, it would be by far the cheapest way to get Orbs. The VIP+ Elite row sits on top and comes with VIP+. No tier skips."],
+["Tower Fund","Developer product","299","not priced","launch","Retroactive floor milestones paying Orbs, as your docs describe. Clear value and no deadline."],
+["Cosmetic pieces","Orbs, or developer products","1 / 5 / 10 / 15 / 20 Orbs","not priced","launch","Rare, Epic, Legendary, Mythic, Secret if sold: about 49, 249, 499, 749 and 999 Robux. Every slot uses the same ladder, weapon, pet and mount skins included. Each gives PvE bonuses, owned and worn."],
+["Color sets","Orbs, or passes","49 each","not priced","launch","Every set can be bought, the ones a title or guardian unlocks included. Once owned, a set works on outfits, weapons, pets and mounts."],
+["Materials","Orbs, or passes","149 to 299","not priced","launch","Every material can be bought, the ones a title unlocks included. Still finishes sit at the low end and animated ones like Hologram or Magma at the high end. Each takes the player's own colors."],
+["Poses and idle animations","Developer products","99 to 199","not in draft","launch","Your own Blender animations as victory poses and idles. Expressive, and each one doubles as YouTube material."],
+["Class Freedom","Pass, with an earned route","499","999","launch","Called Change Class in the build. Changing primary lineage is identity, not power. Keep the earned route and price the shortcut like other big conveniences."],
+["Gifting","Feature","same as item","concept","launch","Gift unredeemed cosmetics only, after the ownership and regional price checks your delivery research lists."],
+["Gender change","Pass","free","49 to 99","hold","Make body changes free, as your delivery research already suggests. Charging for it reads badly for a small gain."],
+["Guild Founder","Pass","drop","199","hold","Let anyone found a guild for Coins and sell guild banner cosmetics instead."],
+["Industrious","Pass","fold into Patron","599","hold","Overlapping recurring perks belong in the one subscription. VIP+ is now its own one-time pass, listed above."],
+["Cosmetic summons","Paid random item","not yet","concept","hold","Allowed only with full odds shown, PolicyService checks and no trading for restricted players. A paid shop refresh counts as a random item too."]];
+const OP={"Season pass premium track":"100","Bigger Bag":"2","Extra save slot":"2","Extra loadouts":"3","Expression Studio":"7","Extended Rest":"5","Quick Earnings charge":"1","Class Freedom":"13","Cosmetic pieces":"1 to 20","Color sets":"1","Materials":"4 to 8"};
+const chips=document.getElementById('chips'),tb=document.querySelector('#ptab tbody');
+let cur='all';
+const draw=()=>{tb.innerHTML=rows.filter(r=>cur==='all'||r[4]===cur).map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td class="p">${esc(r[2])}</td><td>${esc(OP[r[0]]||'')}</td><td>${esc(r[3])}</td><td><span class="tag ${P[r[4]][1]}">${esc(P[r[4]][0])}</span></td><td>${esc(r[5])}</td></tr>`).join('');
+chips.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===cur))};
+chips.innerHTML=[['all','All '+rows.length],...Object.entries(P).map(([k,v])=>[k,v[0]])].map(([k,l])=>`<button type="button" data-k="${k}">${esc(l)}</button>`).join('');
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;try{localStorage.setItem('toatPhase',cur)}catch(_){};draw()});
+try{const s=localStorage.getItem('toatPhase');if(s&&(s==='all'||P[s]))cur=s}catch(_){}
+draw();
+
+const bars=[["Anime Pixel Legends",39,79,""],["Anime Champions Sim",49,599,""],["Blox Fruits",350,1000,"to 2,700"],["Your draft",29,999,"cur"],["Suggested",49,499,"us"]];
+document.getElementById('bars').innerHTML=bars.map(b=>{const l=b[1]/10,w=Math.max((b[2]-b[1])/10,6),lab=b[3]==='to 2,700'?`${b[1]} to 2,700`:`${b[1]} to ${b[2]}`;return `<div class="bar"><b>${esc(b[0])}</b><div class="track"><div class="rng ${b[3]==='us'?'us':b[3]==='cur'?'cur':''}" style="left:${l}%;width:${w}%"><span>${esc(lab)}</span></div></div></div>`}).join('');
+
+const lad=[
+["Rare","#2f7fd8","1 Orb · about 49 Robux","A class variant with simple changes: new colors, trims and small details on that class's attire."],
+["Epic","#8a4fd6","5 Orbs · about 249 Robux","A class variant with clear differences: new silhouette pieces, layers or a reworked weapon look."],
+["Legendary","#d99a12","10 Orbs · about 499 Robux","A unique design not tied to one class, with its own VFX, animated parts or an extravagant shape."],
+["Mythic","#d6402a","15 Orbs · about 749 Robux","Everything Legendary has, plus a signature touch such as an equip animation, aura or custom idle."],
+["Secret","#4a1f6e","20 Orbs if sold · about 999 Robux","Mostly from top pass ranks, Tower Patron picks, the top-up track and rare feats. Sold only as a fixed item, never a random draw."]];
+document.getElementById('lad').innerHTML=lad.map(r=>`<div class="rung" style="--c:${r[1]}"><b>${esc(r[0])}</b><span class="pr">${esc(r[2])}</span><p>${esc(r[3])}</p></div>`).join('');
+const stk=[
+["Owned bonus","#127a4a","every piece you own","Rare +0.05%, Epic +0.25%, Legendary +0.5%, Mythic +0.75%, Secret +1% to PvE damage and health, worn or not."],
+["Style rank","#2f7fd8","ranks 0 to 10","Your existing +0.5% per rank to six main stats, +5% at rank 10, counted in PvE only. Rank rewards can add frames and titles on top."],
+["Equipped bonus","#d99a12","each piece worn","One PvE perk set by slot, such as damage for weapon skins or move speed for trails: Rare +0.25% up to Secret +1.25%."],
+["PvP","#4a5a68","all three off","Bonuses switch off in PvP, as you set. They count everywhere in PvE, World Boss included."]];
+document.getElementById('stack').innerHTML=stk.map(r=>`<div class="rung" style="--c:${r[1]}"><b>${esc(r[0])}</b><span class="pr">${esc(r[2])}</span><p>${esc(r[3])}</p></div>`).join('');
+const slots=["Clothing: upper body, lower body, shoes, or a suit that covers several","Head","Face","Hair","Accessories, two slots","Miscellaneous","Trail","Weapon skins, per weapon family","Pet (companion) skins and colors","Mount skins and colors","Poses and idle animations","Colors and Materials, set per part on any piece above that can be recolored"];
+document.getElementById('slots').innerHTML=slots.map(s=>`<li>${esc(s)}</li>`).join('');
+const secret=["Final ranks of battle and event passes","A pick from the Secret set with Tower Patron","Milestones on the top-up track your docs describe","Rare feats such as first clears or hidden challenges","Past seasons through the Legacy Shop, so nothing is lost for good"];
+const titles=["Meeting a cosmetic's unlock requirements gives its title. Owning the cosmetic doesn't.","Buying a cosmetic gives the look and its PvE bonus, never the title.","A buyer who meets the requirements later gets the title then.","Bought and earned copies are identical, with no Earned mark on either.","Titles are never sold."];
+document.getElementById('titles').innerHTML=titles.map(s=>`<li>${esc(s)}</li>`).join('');
+const colmat=["Every color set and every material can be bought, with Orbs or Robux.","Color sets: 1 Orb or 49 Robux each. Materials: 4 to 8 Orbs, or 149 to 299 Robux.","The ones unlocked by a title or a guardian can still be earned free. Buying one skips the wait but doesn't give the title.","They are sold in their own tabs in the Wardrobe, and from the color and material picker in the cosmetic menu.","Players can try any of them on their own outfit before buying.","One purchase covers every outfit, weapon, pet and mount that can be recolored."];
+document.getElementById('colmat').innerHTML=colmat.map(s=>`<li>${esc(s)}</li>`).join('');
+document.getElementById('secret').innerHTML=secret.map(s=>`<li>${esc(s)}</li>`).join('');
+const ms=["Clothing","Head","Face","Misc","Trail","Weapon","Pet","Mount","Poses","Colors","Materials"];
+document.getElementById('mslots').innerHTML=ms.map((s,i)=>`<span class="${i===0?'on':''}">${esc(s)}</span>`).join('');
+const mc=[["Sunforged Mantle","Legendary","#d99a12","10 Orbs"],["Ember Plate","Epic","#8a4fd6","5 Orbs"],["Ember Tabard","Rare","#2f7fd8","Owned"],["Starfall Robe","Mythic","#d6402a","15 Orbs"],["Wayfarer Coat","Rare","#2f7fd8","1 Orb"],["Night Veil","Secret","#4a1f6e","20 Orbs"]];
+document.getElementById('mcards').innerHTML=mc.map(c=>`<div class="card" style="--c:${c[2]}"><div><b>${esc(c[0])}</b><br><small>${esc(c[1])}</small></div><div class="row"><i>${esc(c[3])}</i></div></div>`).join('');
+const lr=["The preview fills about half the screen; tapping a card tries it on at once, and leaving restores the old look","Cards show art on a rarity color, with the price in a small chip, not a wide button","Tapping a card opens a small sheet beside it with Buy, Try and the set; tapping outside closes it","Buttons are only as wide as their label, and menus only as big as what they hold","One new-this-week strip at a time, never a wall of banners or countdowns","Owned items say Owned, and a set view offers only the missing pieces"];
+document.getElementById('lrules').innerHTML=lr.map(s=>`<li>${esc(s)}</li>`).join('');
+
+const orbs=[["Daily tasks, all done","2 a day"],["Weekly tasks, all done","10 a week"],["First clear of each stage","1 each"],["First clear of each floor boss","5 each"],["World Boss, any participation","1 a fight"],["Style rank up","5 a rank"],["Achievements and hidden challenges","1 to 10 each"],["Free season track","about 60 a season"]];
+document.querySelector('#orbs tbody').innerHTML=orbs.map(o=>`<tr><td>${esc(o[0])}</td><td><b>${esc(o[1])}</b></td></tr>`).join('');
+const wt=[["Rare, 1 Orb","under a day",6],["Epic, 5 Orbs","about a day",17],["Legendary, 10 Orbs","about 2 days",33],["Mythic, 15 Orbs","about 3 days",50],["Secret, 20 Orbs","about 4 days",67]];
+document.getElementById('wait').innerHTML=wt.map(w=>`<div class="bar"><b>${esc(w[0])}</b><div class="track"><div class="rng us" style="left:0;width:${w[2]}%"><span>${esc(w[1])}</span></div></div></div>`).join('');
+const gf=["A progress bar to the next Orb reward always on screen, so every run moves something","First-clear bonuses on every stage, so pushing forward always pays","Bad-luck protection on gear drops, like the pity your summons already have","Missed daily tasks bank for a few days instead of vanishing, as your docs already want","Mastery milestones that unlock class cosmetics for free, so loyal players show it off","A weekly recap of Orbs and items earned, so the grind adds up in front of them"];
+document.getElementById('gfeel').innerHTML=gf.map(s=>`<li>${esc(s)}</li>`).join('');
+
+const shops=[
+["Shop, launch","The Robux and Orb store, opened from the top bar.",["Tabs: Featured, Wardrobe, Upgrades, Patron, Season, Orbs","Sells the Starter Pack, passes, cosmetics, Colors, Materials, Patron, the season pass, Tower Fund and Orb packs","Gift option on cosmetics"]],
+["Wardrobe, launch","The same cosmetics, also opened from the character menu.",["Buy with Orbs or Robux at the rarity price","Equip by slot, save whole looks","Buy Colors and Materials in their own tabs, for outfits, weapons, pets and mounts"]],
+["Coin Merchant, launch","A stall in the Base, Coins only.",["Ore, Refinement Ore, Skill XP and building materials","Fixed stock with daily limits, no paid refresh","Quantity stepper and one Buy button"]],
+["Season Exchange, launch","Event Currency from the current season.",["Season cosmetics and materials","Leftover currency converts to Legacy at season end"]],
+["Guild Shop, launch","Personal Guild Currency, for guild members.",["Guild banners, materials and guild cosmetics"]],
+["Legacy Shop, launch","Legacy Currency for past seasons.",["Ready at launch, and shown once the first season ends and it has something to sell","Archived season cosmetics, so nothing is gone for good"]]];
+document.getElementById('shops').innerHTML=shops.map(s=>`<div><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p><ul>${s[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+const menus=[
+["Shop button","Top bar, always visible","Icon only","A dot only when a free daily claim waits, never for sales"],
+["Shop sheet","Shop button","About 80% of the screen on PC, full screen on phone","Tab pills on top, Orb balance top right, close button; tapping outside closes it"],
+["Featured tab","Shop sheet, opens first","Fills the sheet","Large live preview, one hero item, a row of three new-this-week cards, the Starter Pack card until bought"],
+["Wardrobe tab","Shop sheet or character menu","Fills the sheet","Preview on the left, slot rail with Colors and Materials as their own tabs, card grid; filters for rarity, class and owned"],
+["Item sheet","Tapping any card","Small, beside the card","Name, rarity, slot, owned and equipped PvE bonus, Orb and Robux price; Try, Buy, Gift, Equip and View set, each sized to its label. If the piece has unlock requirements, show them with the title they give"],
+["Color or material sheet","Tapping a color set or material","Small, beside the card","Name, live preview on the player's outfit, Orb and Robux price, how to earn it if it can be earned; Try and Buy, or Apply once owned"],
+["Buy confirmation","Buy on any item","Small, centered","Item, price, balance after; Buy and Cancel the same size"],
+["Receipt","After a purchase settles","Toast at the top","What was added and an Equip now button; fades on its own"],
+["Upgrades tab","Shop sheet","Fills the sheet","One compact row per pass: icon, one-sentence effect, price chip, Try chip; owned passes drop to the bottom marked Owned"],
+["Patron tab","Shop sheet","One panel","Price, perks, today's claim, banked claims, and how to cancel"],
+["Season tab","Shop sheet","Fills the sheet","Free and premium season track, claimable rewards, Tower Fund milestones, and links to the Season Exchange and Legacy Shop"],
+["Orbs tab","Shop sheet","Fills the sheet","Six pack cards with Orbs, bonus and Robux; welcome double shown on the first purchase only; link to purchase history"],
+["Cosmetic menu","Character menu, Appearance","Side panel","Every slot with what's equipped, owned items per slot, saved looks, a Colors and Materials picker with Buy on anything not owned, total PvE bonus from cosmetics and Style rank"],
+["Coin Merchant","Walking up to the stall in the Base","Small panel","Item list, quantity stepper, Coin balance, Buy"],
+["Starter Pack offer","Once, after the first dungeon clear or the first failed floor boss, whichever comes first. After a failed boss it waits until the player is back at the Base","Small card","Contents and the 29 Robux price, with Not now; afterwards it waits in Featured until bought"]];
+document.querySelector('#menus tbody').innerHTML=menus.map(m=>`<tr><td><b>${esc(m[0])}</b></td><td>${esc(m[1])}</td><td>${esc(m[2])}</td><td>${esc(m[3])}</td></tr>`).join('');
+const packs=[[79,2],[149,4],[399,11],[799,23],[1699,50],[4499,135]];
+const pct=(r,o)=>Math.round((o*49/r-1)*100);
+document.querySelector('#packs tbody').innerHTML=packs.map(([r,o])=>`<tr><td><b>${r.toLocaleString('en-US')}</b></td><td>${o}</td><td>${pct(r,o)<=0?'none':'+'+pct(r,o)+'%'}</td></tr>`).join('');
+const launchRows=rows.filter(r=>r[4]==='launch');
+const needs=[
+["Every Robux item","Roddy creates each product on Roblox and sets its price. Anything that can't be bought yet stays hidden, never marked Coming soon."],
+["Orb packs","Roblox's policy check, run for each player. The current code turns off every random use of Orbs once packs are on sale, buying missing summon tickets included, so build the check first and then replace that switch."],
+["Season pass, Season Exchange and Legacy Shop","A season system with its track, Event Currency and Legacy Currency. None of it is built."],
+["Guild Shop","Guilds switched on, with screens. The server side is written but turned off."],
+["Class Freedom","Change Class. It is approved, but the shop data still marks it as not built."],
+["Tower Patron","The subscription, its daily claim and banked days. No code yet."],
+["VIP+","The one-time pass, the season pass's Elite row that it opens, and the VIP+ color tools in fix 11 on the playtest fixes page."],
+["Tower Fund","Floor milestones and their claims. No code yet."],
+["Gifting","Sending, receiving and ownership checks. No code yet."],
+["Mount skins and colors","Mounts themselves. Only a ticket for them exists."],
+["Cosmetic pieces, trails and poses","Cosmetics that equip by slot, and the first pieces to sell. Planned as step E9 in the build plan."]];
+document.querySelector('#needtab tbody').innerHTML=needs.map(n=>`<tr><td><b>${esc(n[0])}</b></td><td>${esc(n[1])}</td></tr>`).join('');
+const spec=['# Tower of All Trades launch shop spec','','## Shops',...shops.map(s=>`- ${s[0]}: ${s[1]} ${s[2].join('; ')}.`),'','## Menus',...menus.map(m=>`- ${m[0]} (opens from: ${m[1]}; size: ${m[2]}): ${m[3]}.`),'','## Launch purchases',...launchRows.map(r=>`- ${r[0]} [${r[1]}]: ${r[2]} Robux${OP[r[0]]?', '+OP[r[0]]+' Orbs':''}. ${r[5]}`),'','## Cosmetic rarity prices',...lad.map(l=>`- ${l[0]}: ${l[2]}. ${l[3]}`),'','## Colors and Materials',...colmat.map(x=>`- ${x}`),'','## Titles',...titles.map(x=>`- ${x}`),'','## Cosmetic bonuses (PvE only, off in PvP)',...stk.map(s=>`- ${s[0]}: ${s[3]}`),'','## Orb packs',...packs.map(([r,o])=>`- ${r} Robux: ${o} Orbs`),'- First purchase ever: double Orbs, once per account','','## Layout rules',...lr.map(x=>`- ${x}`),'','## Build first',...needs.map(n=>`- ${n[0]}: ${n[1]}`)].join('\n');
+document.getElementById('spectext').textContent=spec;
+const cn=document.getElementById('copynote');
+document.getElementById('copyspec').addEventListener('click',()=>{try{navigator.clipboard.writeText(spec).then(()=>{cn.textContent='Copied.'},()=>{cn.textContent='Copy was blocked here; open the text below instead.'})}catch(_){cn.textContent='Copy was blocked here; open the text below instead.'}});
+
+const steps=[
+["Closed alpha","Mock checkout only, as your docs require. Test every launch item, starting with Expression preview, the Starter Pack and the Tower Fund against a free group, and time how long free players take to earn each rarity."],
+["Launch",`Everything: all ${launchRows.length} product lines and all six shops. Shop icons, live prices and pass trials switched on.`],
+["After launch","New seasons, wardrobe rotations and more cosmetics. Ask for notification opt-in once players have a reason. Roblox price tests start at about 60,000 sales a month, and cosmetic summons come only if every paid random check passes."]];
+document.getElementById('steps').innerHTML=steps.map(s=>`<div><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join('');
+
+const rules=[
+["Roblox Plus replaced Premium sales","From April 30, 2026, Roblox Plus costs US$4.99 a month and gives members 10% off in-game items, rising to 20% from the third month. Roblox pays the discount. You earn 250 Robux a month for three months for each member who signs up through your prompt."],
+["Prices must be read live","Regional pricing is on by default for passes and can lower a price by up to 70%. Hard-coded prices show the wrong number. Read them with GetProductInfoAsync, which your dynamic quote plan already does."],
+["Passes get a free Try button","Since December 2, 2026 players can trial an opted-in pass for one session, once per pass. Use GetPassOwnershipAsync so a trial never grants anything permanent."],
+["The built-in Shop shows every pass","Passes always list in Roblox's Shop, and listed developer products can appear outside your game. Each needs an icon, a short description and correct receipt handling."],
+["Subscriptions can't be tiered","Bronze, silver and gold style plans aren't supported, benefits must last the full term and match on every device. Local-currency plans need ID or phone verification."],
+["Paid random items need full odds","Anything random bought with Robux, or with currency bought with Robux, must show every outcome and its odds first. Check ArePaidRandomItemsRestricted and block trading of those items where Roblox says to."],
+["Rewarded ads have strict rules","The reward must be a developer product, never random and never Robux. The player must choose to watch. Your game needs about 2,000 monthly visitors to qualify."],
+["Notifications are opt-in and 13+","One a day at most, about something the player did. No false urgency. Players under 13 get only general update notices."],
+["Cross-game sales ended","Since May 30, 2026 passes and products can't be sold from another game, so everything sells inside TOAT itself."]];
+document.getElementById('rules').innerHTML=rules.map(r=>`<div><h3>${esc(r[0])}</h3><p>${esc(r[1])}</p></div>`).join('');
+
+const av=["Worth prices or discounts that were never real","Countdown timers and limited stock on items that will come back","Purchase prompts after a failed fight, or near-miss reveals","A shop popup on every login, or a storefront as the first screen","Many currencies that hide the real Robux cost, so always show Robux beside Orbs","A cancel button smaller or quieter than buy, the pattern the FTC fined Epic over","Selling auto-loot or basic automation, the top complaint about IdleOn's shop"];
+document.getElementById('avl').innerHTML=av.map(a=>`<li>${esc(a)}</li>`).join('');
+
+const ql=[
+["have","Return summary with Claim all","When a player comes back, one screen shows what the Base made and the next affordable upgrade."],
+["have","Free auto-dismantle filters","Rarity and roll filters with lock protection. Keep them free."],
+["new","Free summon skip","Skip one reveal or all of them. Some Roblox RPGs sell this for 39 Robux, and players resent it."],
+["have","Storage-full forecast","Show when Base storage fills, so no idle time is wasted."],
+["new","Opt-in storage-full notification","One Roblox notification when the Base is nearly full, for players 13 and up who opted in."],
+["have","Activity presets","One tap swaps build, skills and companion between farming, bosses and dungeons."],
+["new","Look follows preset","A saved outfit switches with each class preset, so the character always looks the part."],
+["have","In-game Codex","Drop sources, odds, pity and where to farm, linked from every item."],
+["new","Upgrade to next breakpoint","One button spends toward the next level that gives a real stat jump, with a preview."],
+["new","Photo mode","Poses, backdrops and hidden UI for screenshots and your YouTube clips."],
+["new","Optional ad for a Quick Earnings charge","Once a day, chosen by the player, never a gate. Only if TOAT qualifies for rewarded ads."],
+["have","Death recap with a fix","After a loss, show what killed the player and the one upgrade most likely to help."],
+["new","Leave-game goal card","On exit, show what will finish while away and when to come back."],
+["have","Accessibility settings","UI scale, reduced flashing, colorblind symbols and controller navigation from launch."]];
+document.getElementById('ql').innerHTML=ql.map(q=>`<div><span class="tag ${q[0]==='new'?'t-new':'t-have'}">${q[0]==='new'?'New':'In your docs'}</span><h3 style="margin-top:8px">${esc(q[1])}</h3><p>${esc(q[2])}</p></div>`).join('');
+
+const src=[
+["Roblox: Roblox Plus for creators","https://create.roblox.com/docs/en-us/production/monetization/roblox-plus.md"],
+["Roblox DevForum: Introducing Roblox Plus","https://devforum.roblox.com/t/introducing-roblox-plus/4567894"],
+["Roblox: Subscriptions","https://create.roblox.com/docs/production/monetization/subscriptions"],
+["Roblox: Passes","https://create.roblox.com/docs/en-us/production/monetization/passes.md"],
+["Roblox: Developer products","https://create.roblox.com/docs/production/monetization/developer-products"],
+["Roblox: Shop","https://create.roblox.com/docs/production/monetization/shop.md"],
+["Roblox: Regional pricing","https://create.roblox.com/docs/production/monetization/regional-pricing"],
+["Roblox: Price optimization","https://create.roblox.com/docs/production/monetization/price-optimization.md"],
+["Roblox: Paid random items","https://create.roblox.com/docs/production/monetization/paid-random-items.md"],
+["Roblox: Rewarded video ads","https://create.roblox.com/docs/production/promotion/rewarded-video-ads"],
+["Roblox: Experience notifications","https://create.roblox.com/docs/production/promotion/experience-notifications.md"],
+["Player.One: pass Try button, December 2","https://www.player.one/roblox-shop-adds-try-button-december-2-one-free-full-session-trial-per-paid-game-pass-164587"],
+["Anime Pixel Legends pass prices","https://allthings.how/anime-pixel-legends-gamepasses-guide-prices-and-what-each-one-does/"],
+["Anime Champions Simulator pass prices","https://www.sportskeeda.com/roblox-news/7-best-gamepasses-roblox-anime-champions-simulator"],
+["Blox Fruits pass prices","https://www.sportskeeda.com/roblox-news/everything-know-gamepasses-roblox-blox-fruits"],
+["Anime Vanguards battle pass price","https://www.sportskeeda.com/roblox-news/anime-vanguards-neon-chrome-battle-pass-all-rewards-premium-price"],
+["Deconstructor of Fun: Legend of Mushroom","https://deconstructoroffun.com/blog/2024/4/15/the-magic-of-legend-of-mushroom"],
+["Naavik: Lessons from AFK Journey","https://naavik.co/digest/lessons-learned-from-afk-journey/"],
+["BlueStacks: AFK Journey spending guide","https://www.bluestacks.com/blog/game-guides/afk-2-journey/afkj-spending-guide-en.html"],
+["Vaporlens: IdleOn player review summary","https://vaporlens.app/app/1476970/idle_on.md"],
+["Eiger and Roesner: Why Johnny Spent Money on Roblox","https://ieee-security.org/TC/SPW2025/ConPro/papers/eiger-conpro25.pdf"],
+["University of Sydney: pay-to-play Roblox report","https://www.sydney.edu.au/news-opinion/news/2026/05/17/inside-the-pay-to-play-world-of-roblox-targeting-children-.html"],
+["Orrick: takeaways from the FTC Epic settlements","https://www.orrick.com/en/Insights/2023/02/6-Top-Takeaways-from-FTCs-Landmark-Epic-Games-Settlements"]];
+document.getElementById('src').innerHTML=src.map(s=>`<li><a href="${esc(s[1])}">${esc(s[0])}</a></li>`).join('');
+}
+</script>
+</body>
+</html>
