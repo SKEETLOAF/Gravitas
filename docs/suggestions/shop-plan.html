@@ -110,7 +110,7 @@ td.p{font-weight:700;white-space:nowrap}
 <p class="toat-note" style="margin:10px 0 14px;padding:10px 14px;border:1px solid currentColor;border-radius:8px;font-size:15px;line-height:1.5"><b>Suggestions only.</b> Everything here is a suggestion. Take what works and is healthy for the game while keeping TOAT successful, profitable and enjoyable, and follow your creative vision.</p>
 <p class="lede">Your shop design is already strong at its core. The biggest wins now are a grind that pays off in Orbs players can feel, PvE cosmetic bonuses at one Orb price per rarity, a storefront built around a big character preview, lower pass prices, one Roblox subscription plus a one-time VIP+ pass in place of the VIP stack, and building for the Roblox changes that landed in 2026.</p>
 <div class="found">
-<p style="margin:0"><b>What I reviewed:</b> your design repo (Gravitas, now TOAT), mainly the economy, summoning, itemization and review-baseline docs and the shop flow research. Your draft already rules out paid random draws at launch, bans fake discounts and pressure prompts, and lists about ten pass candidates. These suggestions build on that rather than replace it. Updated January 1, 2027 with your calls from the <a href="https://claude.ai/artifact/1SAevTaqth4z9CS9omYkuH">TOAT launch and live plan</a>: VIP+ as a one-time pass, Premium at 100 Orbs and when the Starter Pack is offered.</p>
+<p style="margin:0"><b>What I reviewed:</b> your design repo (Gravitas, now TOAT), mainly the economy, summoning, itemization and review-baseline docs and the shop flow research. Your draft already rules out paid random draws at launch, bans fake discounts and pressure prompts, and lists about ten pass candidates. These suggestions build on that rather than replace it. Updated January 1, 2027 with your calls from the <a href="https://claude.ai/artifact/1SAevTaqth4z9CS9omYkuH">TOAT launch and live plan</a>: VIP+ as a one-time pass, Premium (100 Orbs then; 300 suggested after the January 2 Orb rework) and when the Starter Pack is offered. Updated again January 1 with your cosmetic and economy rework for 5-minute players: see <a href="#rework">the rework</a>.</p>
 </div>
 </div>
 <svg class="tower" viewBox="0 0 520 560" role="img" aria-label="The shop drawn as a tower, one floor per screen: Featured, Wardrobe, Upgrades, Tower Patron, Season and funds, Orbs, with free play as the foundation">
@@ -128,18 +128,132 @@ td.p{font-weight:700;white-space:nowrap}
 </header>
 
 <nav class="scroll" aria-label="Sections">
-<a href="#top5">Top 5</a><a href="#spec">Launch spec</a><a href="#cosmetics">Cosmetic prices</a><a href="#grind">Free Orbs</a><a href="#layout">Shop layout</a><a href="#screens">Shop screens</a><a href="#products">Products and prices</a><a href="#prices">Price check</a><a href="#rollout">Rollout</a><a href="#roblox">Roblox 2026 rules</a><a href="#avoid">Patterns to avoid</a><a href="#qol">Quality of life</a><a href="#sources">Sources</a>
+<a href="#top5">Top 5</a><a href="#rework">Jan 1 rework</a><a href="#guide">Design guide</a><a href="#spec">Launch spec</a><a href="#cosmetics">Cosmetic prices</a><a href="#grind">Free Orbs</a><a href="#layout">Shop layout</a><a href="#screens">Shop screens</a><a href="#products">Products and prices</a><a href="#prices">Price check</a><a href="#rollout">Rollout</a><a href="#roblox">Roblox 2026 rules</a><a href="#avoid">Patterns to avoid</a><a href="#qol">Quality of life</a><a href="#sources">Sources</a>
 </nav>
 
 <section class="band" id="top5"><div class="wrap">
 <h2>Five changes that matter most</h2>
 <div class="top">
-<div><h3>Make the grind pay out in Orbs</h3><p>Paid power is fine as long as grinding reaches the same place. Give free players a steady, visible Orb income from play, so a Rare is under a day of play and a Secret is a few days, and spenders simply get there sooner.</p></div>
-<div><h3>One subscription, plus VIP+ as a one-time pass</h3><p>Roblox subscriptions can't be tiered, so VIP and Industrious fold into one "Tower Patron" plan at about US$4.99 a month, which pays you 70% in the first month and 100% after that when priced in local currency. VIP+ is its own one-time pass at about 1,999 Robux, your call on January 1, and it opens the season pass's VIP+ Elite row every season.</p></div>
-<div><h3>Bring pass prices into the Roblox idle range</h3><p>Comparable Roblox idle and anime RPGs sell most passes between 39 and 450 Robux. Your list runs to 999. I suggest 49 to 249 for most passes and nothing above 499 at launch, with Class Freedom earnable as well.</p></div>
+<div><h3>Make the grind pay out in Orbs</h3><p>Paid power is fine as long as grinding reaches the same place. Give free players a steady, visible Orb income from play, so an hour of play feels comfortable and a full Legendary attire is a few days away, and spenders simply get there sooner.</p></div>
+<div><h3>One subscription, plus VIP+ as a one-time pass</h3><p>Roblox subscriptions can't be tiered, so VIP and Industrious fold into one "Tower Patron" plan at about US$4.99 a month, which pays you 70% in the first month and 100% after that when priced in local currency. VIP+ is its own one-time pass at about 1,999 Robux, your call on January 1, and it opens the season pass's Plus row every season.</p></div>
+<div><h3>Bring pass prices into the Roblox idle range</h3><p>Comparable Roblox idle and anime RPGs sell most passes between 39 and 450 Robux. Your list runs to 999. I suggest 49 to 249 for most passes. Class Freedom stays at your 999 as the big one, with its earned route kept (your January 2 call that it shouldn't be cheap), and VIP+ sits apart at about 1,999.</p></div>
 <div><h3>Build for Roblox Plus, the native Shop and pass trials</h3><p>Fetch every price live (Roblox Plus discounts and regional pricing change it), give each product an icon for the built-in Shop, switch on the Try button for passes you feel in one session, and offer paid private servers for duo play.</p></div>
 <div><h3>Open with the whole shop</h3><p>Everything on the product list is in the initial drop, including the season pass, Tower Fund, poses, Class Freedom and gifting. Several of these need a system built first, listed in the <a href="#needs">launch spec</a>. Random draws stay earned-only, as your docs already require.</p></div>
 </div>
+</div></section>
+
+<section class="band" id="rework" style="background:var(--panel)"><div class="wrap">
+<h2>January 1 rework: cosmetics and economy for 5-minute players</h2>
+<p>Your ask: cosmetics priced where people will confidently pay (a healthy range of 400 to 600 Robux, with 800 for mega sets, your January 2 call; Mythic carries the top price and Secret isn't sold), a full attire bonus of 5% for Legendary, 10% for Mythic and 15% for Secret (your January 2 numbers), everything worth at least what it costs, and a game built for someone who plays about 5 minutes, with challenge that isn't dull or crushing and guides so nobody gets lost. These are suggestions only, like the rest of this page. The numbers below already replace the old ones everywhere on this page.</p>
+<h3>Cosmetic prices, before and after</h3>
+<p>Your January 2 call: Orb prices are raised on purpose, not tied to what Orbs cost in Robux, because players earn Orbs at a great rate and an hour of play should feel comfortable. Legendary and Mythic pieces sell for Orbs in a 3-set showcase, with a full Legendary attire at 75 Orbs and a Mythic one at 150, under your caps of 100 and 200, and Mythic mainly comes from summon banners at 1 Orb a summon, and Secret has no price at all. Orb packs cost about 40 Robux an Orb on the smallest pack, with better value on bigger packs (your January 2 call), so earning Orbs is the main route and buying direct with Robux stays cheaper. $4.99 buys 500 Robux on Roblox's website (ProGameGuides price guide, updated May 20, 2026), and the mobile apps can give fewer for the same price.</p>
+<div class="scroll"><table id="rwprice"><thead><tr><th>Rarity</th><th>Orbs a piece</th><th>Robux a piece, before</th><th>Robux a piece, after</th><th>Full attire set (3 pieces)</th><th>Collection (7 pieces)</th></tr></thead><tbody>
+<tr><td><b>Rare</b></td><td>5</td><td>49</td><td><b>9</b></td><td>25 Robux</td><td>not sold</td></tr>
+<tr><td><b>Epic</b></td><td>12</td><td>249</td><td><b>29</b></td><td>79 Robux</td><td>not sold</td></tr>
+<tr><td><b>Legendary</b></td><td>25 in the showcase (full attire 75), or banners</td><td>499</td><td><b>49</b></td><td>129 Robux</td><td>299 Robux</td></tr>
+<tr><td><b>Mythic</b></td><td>50 when the showcase has one (full attire 150); mainly summon banners</td><td>749</td><td><b>69</b></td><td>179 Robux</td><td>449 Robux</td></tr>
+<tr><td><b>Secret</b></td><td>not sold</td><td>999</td><td><b>not sold</b></td><td>earned only</td><td>earned only</td></tr>
+</tbody></table></div>
+<p class="note">A full attire set is head, upper body and lower body, with shoes now part of lower body (your January 2 call), about 10 to 15% under the pieces. A collection adds the set's own hairstyle (male and female cuts, your January 2 idea), its two weapon skins and its profile frame, so 7 pieces, about 7 to 17% under the pieces. Your January 2 rule holds everywhere: the pieces bought one by one never add up to more than 25% over the set or collection price. Bundles only charge for pieces still missing. The Mythic collection sits in your healthy 400 to 600 Robux range, with Legendary below it. Secret cosmetics have no price in Robux or Orbs; they're earned only. No single piece passes about 70 Robux.</p>
+<p class="note"><b>Mega sets</b> (your definition, January 2): one set filling every cosmetic slot, or all but one, so 12 or 13 pieces now that shoes are part of lower body. Mythic carries the top price (your January 2 call): a Mythic mega set is 799 Robux, and its pieces add up to 828 to 897 Robux, within your 25% rule. A Legendary mega set is 549 Robux (pieces 588 to 637). Sets, collections and mega sets are Robux only, as you said for bundles; with Orbs, players buy the pieces one by one. Secret mega sets are earned only. Before, one Legendary attire cost about 2,000 Robux and a full Secret look about 7,000.</p>
+<h3 style="margin-top:28px">Full attire bonus: 5% Legendary, 10% Mythic, 15% Secret</h3>
+<p>Today a full Legendary outfit gives about 6.75% in all (nine outfit slots at 0.75% each), split across different stats by slot, so no single stat comes close to 10%. The new attire bonus goes to PvE damage and health together, which a 5-minute player can read at a glance.</p>
+<div class="scroll"><table id="rwbonus"><thead><tr><th>Rarity worn</th><th>Each attire piece</th><th>Full attire bonus</th><th>All 3 slots filled</th></tr></thead><tbody>
+<tr><td><b>Rare</b></td><td>+0.25%</td><td>+0.75%</td><td><b>1.5%</b></td></tr>
+<tr><td><b>Epic</b></td><td>+0.5%</td><td>+1%</td><td><b>2.5%</b></td></tr>
+<tr><td><b>Legendary</b></td><td>+1%</td><td>+2%</td><td><b>5%</b>, your call</td></tr>
+<tr><td><b>Mythic</b></td><td>+2%</td><td>+4%</td><td><b>10%</b>, your call</td></tr>
+<tr><td><b>Secret</b></td><td>+3%</td><td>+6%</td><td><b>15%</b>, your call</td></tr>
+</tbody></table></div>
+<p class="note">Your January 2 number scale: Power and stats reach 10k, 100k and millions in normal play, with no billions for a long while. Attire bonuses stay percents, so they grow with the bigger numbers and need no change. The full attire bonus uses the lowest rarity worn, and pieces don't have to match, so players can mix sets and still earn it. A suit fills upper and lower body. Hidden slots and vanity looks (fix 4) still count, so players can wear any owned look over the pieces that give the bonus. Face, hair, accessories, misc, trail and the weapon, pet and mount skins keep their smaller per-slot perks. The owned bonus and Style rank don't change. All of it stays off in PvP.</p>
+<h3 style="margin-top:28px">The economy, checked against a 5-minute player</h3>
+<ul class="plain" id="rwecon">
+<li><b>Vanity look:</b> every slot can show any cosmetic the player owns, or the starter look, while the equipped piece keeps giving its bonus. So players wear what they want and keep their attire bonus (fix 4 in the playtest fixes, your January 2 ask).</li>
+<li><b>Premium costs 200 Orbs a season</b> (your January 2 call, up from 100). That's about 5 days at an hour of play a day. At pack prices it would cost thousands of Robux, so Premium is mainly earned, as you intend.</li>
+<li><b>Premium pays off inside a light season.</b> A light player ends a season around tier 40. Put 80 of the Premium row's Orbs in tiers 1 to 40, so buyers feel it early. A Premium owner earns 400 Orbs back across the Free and Premium rows, double the price, as before (my suggestion).</li>
+<li><b>A 5-minute day earns about 9 Orbs</b>: a daily claim of 3 on first login plus three dailies sized for about 5 minutes (6 Orbs). Weekly tasks pay 30 at 5 of 8 done. With the free season track, that's about 120 Orbs a week before codes: a Rare and an Epic piece on day one, a Legendary piece in about 2 days, and a full Legendary attire in under a week.</li>
+<li><b>An hour of play is comfortable</b> (your January 2 goal): the daily claim and tasks, a playtime chest of 5 Orbs every 15 minutes (up to 4 a day), first clears at 2 Orbs a stage and 15 a dungeon or floor boss, and World Boss fights come to about 40 Orbs for an hour-a-day player, about 300 a week. That buys a full Legendary attire in about 3 days, Class Freedom in about 2 weeks and VIP+ in about a month. Numbers mine, to tune in playtests.</li>
+<li><b>Codes:</b> your call is 25 to 100 Orbs a code. At a few codes a month, that adds about 20 to 50 Orbs a week on top of the 120 from play, so pacing holds. If codes come weekly, I'd trim the playtime chest to keep a Legendary attire about 4 days away.</li>
+<li><b>Paid convenience stays</b> (your January 2 call): Bigger Bag, the extra save slot, extra loadouts, Extended Rest and Quick Earnings charges help players speed things up or handle them more easily. What stays free is changing how your character looks: face, eyes, brows, mouth, hair and markings, any time. A gender change is a paid pass.</li>
+<li><b>Pass Orb prices</b> run about half the Robux price, with 10 Orbs as the lowest a pass may cost (your January 2 rule), so Orbs stay the slower route:<ul><li><b>Bigger Bag, extra save slot:</b> 49 Robux or 25 Orbs each.</li><li><b>My Avatar Look:</b> 49 Robux or 25 Orbs, under an hour of play.</li><li><b>Extra loadouts, Gender change:</b> 99 Robux or 50 Orbs each.</li><li><b>Extended Rest:</b> 199 Robux or 100 Orbs.</li><li><b>Expression Studio:</b> 249 Robux or 125 Orbs, about 3 days at an hour a day.</li><li><b>Class Freedom:</b> 999 Robux or 500 Orbs, about 2 weeks at an hour a day. The earned route stays.</li><li><b>VIP+:</b> about 1,999 Robux or 1,000 Orbs, about a month at an hour a day.</li></ul>Other Orb prices: the event pass premium 45 and side-road refreshes 10 and 25 (fix 7).</li>
+<li><b>Dropped:</b> the Idle, Limitless, Convenience and complete-collection passes your docs list with no contents, since nobody knows what they did. Color tools stay in VIP and VIP+. Guild Founder, VIP and Industrious fold into Tower Patron or drop, and Gender Change is a paid pass (99 Robux or 50 Orbs). Special class passes stay only a possible source, as your docs say.</li>
+<li><b>3-set showcase</b> (your January 2 calls): Legendary and Mythic cosmetics sell for Orbs in a showcase of 3 sets, bought outright, never drawn. At most one Mythic set shows at a time, and rarely: my suggestion is about 1 showcase in 5. Each set stands on a mannequin in a 3D preview; hovering shows its effects, and clicking opens the full set contents. A Legendary piece is 25 Orbs and its 3-piece attire 75, under your 100 cap; a Mythic piece is 50 and its attire 150, under your 200 cap. My suggestions for the rest: a new showcase every 12 hours, an index to browse every set with owned ones marked and when the next showcase comes, and a ping when a wishlist set (fix 42) shows up. No paid refresh. Robux buys any item at any time.</li>
+<li><b>Summon banners</b> (your January 2 calls; where I filled in numbers, they're mine): Mythic sets mainly come from banners. Every summon costs one ticket for that banner. Summoning with Orbs buys the tickets automatically, 1 Orb a ticket, and Robux buys tickets at 20 Robux each, your price, with packs that cost less per summon: 10 for 179, 50 for 799 and 100 for 1,499 (my suggestion). No cap on summons. Pools hold the set's pieces plus shards, resources and currencies. Each missing piece has a 1% chance on a Legendary banner and 0.5% on a Mythic one, inside your 0.1% to 2% range; with 13 pieces, that's a 13% or 6.5% chance of some piece on any summon. Shards, resources, Coins and currencies fill the rest, and owned pieces drop out with their share moving to shards. Guarantees: a piece every 5 summons for the first 20 on a banner (at 5, 10, 15 and 20), as the early buffer you asked for, then every 10. Players can mark a target piece, and every guarantee lands on it until they own it, so the piece they want shows as guaranteed by summon X. Milestone rewards (resources, shards and currencies, about every 5 summons) open only after the first 20 summons on a banner, your call. Check against the new piece counts (shoes now part of lower body): an attire is 3 pieces, a collection 7, a mega set 12 or 13. With no luck, a collection is done by 50 summons and a 13-piece mega set by 110. So a Legendary banner's 100 milestone hands over its last piece, and a Mythic banner is done by 110, leaving 120 to 200 for extras like the frame, a title, shards and currencies. You chose every 10 for Mythic banners too (January 2). Cost: a full Legendary banner is at most 100 Orbs, about 2 to 3 days at an hour of play a day, or about 1,500 Robux in tickets, while buying the same mega set direct is 549 Robux. So banners suit Orb earners and the extras, and Robux spenders get the best price buying direct.</li>
+<li><b>Roblox rules for summons:</b> Orbs and tickets can be bought with Robux, so every summon is a paid random item under Roblox's policy, including the target and buffer rules, which count as a pity system. Show every outcome and its exact odds as percentages before the player spends Orbs, with a labeled details view when the list is long; update odds when a player can only win a piece once; and show how many summons trigger each guarantee. Check <code>PolicyService:GetPolicyInfoForPlayerAsync</code> for each player: where <code>ArePaidRandomItemsRestricted</code> is true, those players get the milestone track in its fixed order and the showcase and Robux prices instead of random draws. Block trading of summon results where <code>IsPaidItemTradingAllowed</code> is false. Paid shop refreshes also count as paid random items, so the showcase has none. Your docs kept random draws earned-only at launch, and your code turns off random Orb uses once packs are on sale, so banners need this check built first.</li>
+<li><b>What Orbs can buy</b> (your January 2 calls): Rare and Epic cosmetic pieces any time, Legendary and Mythic pieces and sets while they're in the showcase, summons at 1 Orb each, colors, materials, poses and idles, passes, the season and event pass premium rows, and side-road refreshes. <b>Robux only:</b> the Starter Pack, Orb packs, resource packs, set, collection and mega set bundles, Tower Fund, the stamp card and Tower Patron. Secret is earned only. Putting refreshes on the Orb list, and VIP+ with the other passes, is my reading.</li>
+<li><b>Tower Patron gives double its price back.</b> About 500 Robux a month for 10 Orbs a day (300 a month, banking up to 30 missed days, so 5-minute players never lose them), the extra Quick Earnings charge, extra bag space, longer Base storage and a monthly Legendary cosmetic: about 1,000 Robux of value.</li>
+<li><b>Tower Fund pays back in the first days.</b> 299 Robux pays 300 Orbs across floor milestones, with the first 100 by Floor 5.</li>
+<li><b>Top-up claims give whole sets:</b> the Rare and Mythic claims grant the whole set, or what's missing, with a searchable picker (fix 41). Each claim stays worth at most half of the Robux spent to reach it, so the Mythic claim (a Mythic attire and hairstyle, worth about 248 Robux) sits at about 500 Robux of Orbs or more.</li>
+<li><b>Wishlists on profiles:</b> a heart on any item adds it to the player's wishlist, shown on their profile with a Gift button for friends (fix 42).</li>
+<li><b>Orb packs</b> stay poor value on purpose (your January 2 call): earning Orbs is the main way, and players mostly buy Orbs inside deals that bundle them with other things, like the Starter Pack, Tower Fund, the stamp card and Tower Patron. Standalone packs start at about 40 Robux an Orb and get better with size (your call): 40 for 1, 99 for 3, 249 for 9, 499 for 20, 999 for 45 and 2,499 for 125 (about 20 Robux an Orb at the top), with the first pack doubled. The pack sizes are mine.</li>
+<li><b>Kept as you set them:</b> the Starter Pack at 29 Robux, VIP+ once at about 1,999 Robux with the Plus row every season, and Premium bought separately each season (200 Orbs, your call). VIP+ is the one cosmetic-related item above 800 Robux, and it pays for itself by its second season: each Plus row now holds a Secret attire that can't be bought any other way, a Secret mount and the maxed pet, plus the color tools.</li>
+</ul>
+<h3 style="margin-top:28px">First-session gifts (January 2)</h3>
+<ul class="plain" id="rwfirst">
+<li><b>A free Epic at 10 minutes of play:</b> the player picks one of three Epic upper-body pieces, with a Big moment (fix 39). It shows the attire bonus and the Wardrobe early, and costs nothing to give.</li>
+<li><b>The Nightline Agent fast track after the Starter Pack:</b> an original Legendary secret-agent suit set, with shades and a feminine cut for the female version. Six short goals unlock it piece by piece, sized for about 30 to 60 minutes of play, though the game never says so (fix 39). Together with the Starter Pack's weapon and resources, the 29 Robux pack becomes the best-value buy in the shop.</li>
+</ul>
+<h3 style="margin-top:28px">Challenge and guides for short sessions</h3>
+<ul class="plain" id="rwchal">
+<li>Fix 12d's 20 to 30 minute boss wall is 4 to 6 sessions for a 5-minute player. Count idle gains between visits, and tune so most players pass a boss within about 3 short sessions.</li>
+<li>One next step always sits on screen, with its reward, picked from what's blocking the player. After two losses it's fix 12d's three cheapest upgrades.</li>
+<li>Leaving the game shows a small card: what idle will earn by the next visit, and the one thing to do then.</li>
+<li>Keep the chase. Secret stays earned, Mythic is the stretch goal, and rewards don't rise everywhere, since easy gets dull, as you said.</li>
+<li>Test each paid item with one question: would a 5-minute player feel it in their next session?</li>
+<li><b>A daily chain</b> (your January 2 idea): five linked goals that take about 10 minutes and end in one big Daily Cache, with 10 Orbs, a tier-up stone, a skill tome and materials. It replaces the three loose dailies (fix 48).</li>
+<li><b>Teach itself</b> (your January 2 ask): every system should show how it works on screen, so players learn by playing, not from a guide. Fix 47 in the playtest fixes lists the rules: previews before every choice, tooltips on every number, locked things that say how to unlock, and one-line first-time hints.</li>
+</ul>
+<h3 style="margin-top:28px">Open calls</h3>
+<ol id="rwopen">
+<li><b>Colors and materials</b> (settled January 2): sold for Orbs or Robux, with some Rare and Epic ones also for Coins. Legendary ones take Orbs or Robux, and Mythic ones are Robux only. Color sets are 5 Orbs or about 9 Robux; materials 15 to 25 Orbs, or 39 to 79 Robux.</li>
+<li><b>The Orb rate</b> (settled January 2): Orb prices are raised on purpose and Orbs are earned generously. Premium is 200 Orbs (your call). Orb packs start at about 40 Robux an Orb, better on bigger packs (your call).</li>
+</ol>
+</div></section>
+
+<section class="band" id="guide"><div class="wrap">
+<h2>Cosmetics design guide, and your January 2 concept sheets</h2>
+<p>Built from your note on January 2 and your 12 concept sheets (Tiger Rush outfit and hair, Last Waltz, Gilded Gaze, Kilnheart, Rain Courier, Foxfire Festival, Briar Vow and four 3D hair turnarounds). You called them starting ideas, not final designs, so the pass below pushes each one further. Suggestions only, like the rest of this page.</p>
+<h3>Polish to build today, most important first</h3>
+<ol id="gpolish">
+<li><b>Split every set into the three attire pieces.</b> Head, upper body and lower body, with shoes part of lower body (your January 2 call), so the attire bonus and the Look layer (fix 4) work on day one. A gown or a long coat is a suit that fills upper and lower. Tiger Rush has no head piece yet: a tiger-fang hair cuff or headband would fill it.</li>
+<li><b>Model tint channels into each piece.</b> Primary, secondary, trim, accent and glow, as your customization doc asks, with motifs like the tiger stripes on their own channel. Then VIP swaps and the VIP+ wheel and gradients work on these sets without rework.</li>
+<li><b>Fix four female versions before modeling them</b> (table below). Tiger Rush and Last Waltz are the bar to match.</li>
+<li><b>Pull painted face marks into facial markings</b> (fix 38), free options in character creation like eyes and mouths: the Tiger Rush claw mark, Flintlock's shaved stripes, Foxfire's cheek marks and Kilnheart's soot.</li>
+<li><b>Sell each sheet as a collection with its own hairstyle:</b> the three attire pieces, a set hairstyle in male and female cuts (your January 2 idea, like the Tiger Rush hairs), both weapon skins and the profile frame.</li>
+<li><b>Give every Legendary its moving part,</b> as the rarity ladder says: Foxfire's lantern flame, Kilnheart's glowing vents, Rain Courier's drips and Last Waltz's clock shards are drawn. Tiger Rush and Briar Vow need one, like stripes that flare on a dash or petals that fall on a crit.</li>
+<li><b>Keep the four 3D hairs unisex.</b> They read well on both heads. Put the braid bead and topknot cord on the accent channel. The red wolf cut sheet carries an AI watermark, so model it fresh and keep that image out of public posts.</li>
+</ol>
+<h3 style="margin-top:28px">What makes a TOAT cosmetic</h3>
+<ul class="plain" id="gpillars">
+<li>Stylish and attractive first. One strong idea per set: a theme, a silhouette and one motif used about three times, like Tiger Rush's stripes on the vest, the shorts and the dagger.</li>
+<li>A palette of 3 to 5 colors, as your sheets show, and a silhouette that still reads as a black shape at phone size.</li>
+<li>Alluring is welcome. Legs, a bit of cleavage, bare shoulders, midriff, hips and visible muscles are all in scope, along with fitted cuts, open collars, slits, backless gowns, thigh-high boots and jewelry. Tiger Rush and Last Waltz show how well this works.</li>
+<li><b>Commit to the look.</b> Style every fit fully and make the eye candy bold, not timid, whether a set is elegant, fierce or seductive. Use every tool: a strong silhouette, a fit that follows the body, drape that moves, layers that add depth, accents like trims, belts and jewelry, color that pops, and cuts that frame the shoulders, waist, hips or legs on purpose. A set that plays it safe reads as filler in the shop.</li>
+<li><b>The line, in plain words:</b> TOAT's players include kids, so every design stays stylish and inside Roblox's Community Standards for avatar items, never sexualized. That means no underwear or lingerie-style pieces, no see-through fabric over the body, no poses or emotes that read as sexual, and no piece whose point is the body rather than the design. Roblox also checks whole outfits, and the Look layer lets players mix pieces, so test how pieces combine, not only each one alone.</li>
+</ul>
+<h3 style="margin-top:28px">Female versions are their own designs</h3>
+<p>Same theme, motif, palette and stats as the male version, with its own feminine silhouette: a tapered waist, skirts, coat-skirts or high-low hems, asymmetric cuts and slits, drape like sashes, trains and bows, layers like capelets and off-shoulder sleeves, accessories like earrings, chokers and hair ornaments, and a hairstyle paired with the outfit. Let any player wear either version.</p>
+<div class="scroll"><table id="gsheets"><thead><tr><th>Sheet</th><th>Female version now</th><th>Change</th></tr></thead><tbody>
+<tr><td><b>Tiger Rush</b> (Legendary)</td><td>Strong. Halter wrap, shorts, laced boots and the bubble ponytail give it its own shape.</td><td>Keep. Add the head piece from point 1.</td></tr>
+<tr><td><b>Last Waltz</b> (Mythic)</td><td>Strong. Corset gown, high-low drape, opera gloves and choker.</td><td>Keep as drawn. The gown is a suit covering upper and lower.</td></tr>
+<tr><td><b>Foxfire Festival</b> (Legendary)</td><td>Close. Kimono and obi read feminine, but the balloon pants are the male's.</td><td>Swap the pants for a short pleated hakama skirt or a long furisode skirt over tabi, tie a big obi bow at the back, and use the layered crossed collar.</td></tr>
+<tr><td><b>Kilnheart</b> (Legendary)</td><td>The male outfit reshaped: the same cargo pants and boots, with a cropped jacket in place of the apron.</td><td>A fitted leather work bodice with brass buckles over the ribbed sweater, the apron split into a side-draped tool skirt, and rolled cargo pants tucked into heeled work boots.</td></tr>
+<tr><td><b>Rain Courier</b> (Legendary)</td><td>The male outfit with the hood up: cape, pants and boots are nearly identical.</td><td>A shorter capelet with a long back tail and a ribbon-tied hood, puffed shorts or a flared coat skirt over tights, and tall lace-up boots with a small heel.</td></tr>
+<tr><td><b>Briar Vow</b> (Legendary)</td><td>The male armor with a molded chest.</td><td>A smooth, tapered breastplate without the molded chest, petal-shaped layered tassets over a split tabard, one smaller pauldron with the rose moved to the hip or hair, slimmer greaves with a heel, and a crown braid under the thorn circlet.</td></tr>
+<tr><td><b>Gilded Gaze</b> (Mythic)</td><td>The male coat and trousers with a window cut at the chest.</td><td>You said it still needs work as a concept, so treat it as in design. Female: a high jeweled collar instead of the window, a fitted long coat that splits into a train over slim leggings, a corset belt, the fur stole off one shoulder, and heeled boots. Add its own mane hairstyle (below) and a Mythic signature, like the eye sigil.</td></tr>
+</tbody></table></div>
+<h3 style="margin-top:28px">Push each sheet further</h3>
+<ul class="plain" id="gpush">
+<li><b>Tiger Rush:</b> a long tiger-tail sash trailing behind, gold fang beads on the sash and hair, and a fur-trimmed collar to break up the plain male vest. Signature: the stripes flare orange on a dash and a roaring tiger head flashes on crits.</li>
+<li><b>Last Waltz:</b> a split-tail cape for the male and a bigger bustle bow for the female, with clock-hand details on boot cuffs and gloves. Signature: time stalls for a beat on crits as shards circle, and a slow waltz turn as the idle.</li>
+<li><b>Gilded Gaze:</b> taller horns and a long coat tail split at the center, with an eye motif on the belt gem and cape to earn the name. Signature: a gold eye sigil opens behind the hero on equip and crits, and the gems pulse. Its hairstyle is the mane: a huge lion-like mass swept back from the face and around the horns, silver with a blue streak, with a male cut that stays wide and wild and a female cut that falls longer down the back in softer, layered locks with a jeweled clasp.</li>
+<li><b>Kilnheart:</b> a bigger back furnace with a short chimney that puffs, and heat-stained metal fading from dark to orange. Signature: the vents glow brighter as a combo builds, and heavy hits throw sparks.</li>
+<li><b>Rain Courier:</b> a longer capelet tail that sways and wax-seal badges on the satchel and cuffs. Signature: a small rain cloud follows the idle hero, and paper birds scatter from dashes.</li>
+<li><b>Foxfire Festival:</b> longer sleeves and an oversized tassel knot or fox-tail sash at the back, with little bells on the cords. Signature: foxfire wisps orbit the hero, and the mask slides down over the face when a fight starts.</li>
+<li><b>Briar Vow:</b> a trailing cape of leaves and thorn vines, with thorns running up the gauntlets. Signature: vines curl around the weapon on equip, and rose petals fall on crits.</li>
+<li><b>Nightline Agent (new, from your January 2 idea):</b> an original secret-agent look from the genre, with no film's names, logos or exact outfits. Male: a slim black suit, narrow tie, crisp white shirt, silver cufflinks, a coiled earpiece and tinted shades, with a slicked-back undercut. Female: a fitted cropped tux jacket with sharp peak lapels over a silk shell, high-waisted cigarette trousers or a tux jumpsuit with a wide belt, pointed heeled boots and the same shades, with a sleek low bun. Signature: the shades glint on crits and the jacket flicks back on a dash.</li>
+<li><b>The hairs:</b> every set gets its own hairstyle in male and female cuts, like the Tiger Rush hairs already do, sold with the set's collection and on its own. Let braid tips, ponytails and loose strands sway.</li>
+</ul>
 </div></section>
 
 <section class="band" id="spec"><div class="wrap">
@@ -151,8 +265,8 @@ td.p{font-weight:700;white-space:nowrap}
 <h3 style="margin-top:28px">Menus, from the shop button to the receipt</h3>
 <div class="scroll"><table class="stack" id="menus"><thead><tr><th>Menu</th><th>Opens from</th><th>Size</th><th>What it holds</th></tr></thead><tbody></tbody></table></div>
 <h3 style="margin-top:28px">Orb packs</h3>
-<div class="scroll"><table id="packs"><thead><tr><th>Robux</th><th>Orbs</th><th>Bonus over 49 Robux an Orb</th></tr></thead><tbody></tbody></table></div>
-<p class="note">Your own example ladder, minus the 49 and 9,999 packs. The first pack a player ever buys gives double Orbs, once per account.</p>
+<div class="scroll"><table id="packs"><thead><tr><th>Robux</th><th>Orbs</th><th>Bonus over 40 Robux an Orb</th></tr></thead><tbody></tbody></table></div>
+<p class="note">Re-rated on January 2 to about 40 Robux an Orb on the smallest pack, with more value on each bigger pack (your call). The first pack a player ever buys gives double Orbs, once per account.</p>
 <h3 id="needs" style="margin-top:28px">What has to be built before these can sell</h3>
 <p>Checked against the notes and code on your PC on December 26, 2026.</p>
 <div class="scroll"><table class="stack" id="needtab"><thead><tr><th>Launch item</th><th>What it still needs</th></tr></thead><tbody></tbody></table></div>
@@ -161,7 +275,7 @@ td.p{font-weight:700;white-space:nowrap}
 
 <section class="band" id="cosmetics" style="background:var(--panel)"><div class="wrap">
 <h2>One Orb price per rarity, every cosmetic buyable</h2>
-<p>Each rarity has one fixed Orb price. At your 49 Robux per Orb reference, that works out to the Robux shown, and Orb packs with bulk bonuses make it a little cheaper. Players who earn Orbs can buy any of it.</p>
+<p>Each rarity has one fixed Orb price, raised on purpose against Robux (your January 2 call). Legendary and Mythic come to the Orb showcase, Mythic mainly through summons, and Secret is earned only. Buying direct with Robux is the best deal for spenders, and Robux works on any item at any time. Full attire sets and collections cost less than their pieces. Players who earn Orbs can buy any of it.</p>
 <div class="ladder" id="lad"></div>
 <div class="grid2" style="margin-top:28px">
 <div><h3>Slots on the cosmetic menu</h3><ul class="plain" id="slots"></ul></div>
@@ -171,7 +285,7 @@ td.p{font-weight:700;white-space:nowrap}
 </div>
 <h3 style="margin-top:28px">How cosmetic bonuses stack</h3>
 <div class="ladder" id="stack"></div>
-<p class="note" style="margin-top:10px">Starting numbers for tuning, not tested balance. Owned bonuses follow the Orb price, 0.05% per Orb, so a bigger collection always means a stronger character. Tune the sizes against how hard the floors get rather than against spending.</p>
+<p class="note" style="margin-top:10px">Starting numbers for tuning, not tested balance. Owned bonuses rise with rarity, so a bigger collection always means a stronger character. Tune the sizes against how hard the floors get rather than against spending.</p>
 <p class="note">Full outfits sell as sets priced at the pieces still missing, minus a real saving. Basic pet and mount colors stay free.</p>
 <h3 style="margin-top:28px">Buying Colors and Materials</h3>
 <ul class="plain" id="colmat"></ul>
@@ -179,12 +293,12 @@ td.p{font-weight:700;white-space:nowrap}
 
 <section class="band" id="grind"><div class="wrap">
 <h2>Make every hour of grinding feel worth it</h2>
-<p>A free player should always be a few sessions from the next cosmetic, and every source of Orbs should be visible in one place. These targets are for an active mid-game player playing about an hour a day.</p>
+<p>A free player should always be a few sessions from the next cosmetic, and every source of Orbs should be visible in one place. These targets are for the average player, who plays about 5 minutes a day. An hour a day earns about three times as much, and should feel comfortable.</p>
 <div class="grid2">
 <div><h3>Where free Orbs come from</h3><div class="scroll"><table id="orbs"><thead><tr><th>Source</th><th>Suggested Orbs</th></tr></thead><tbody></tbody></table></div>
-<p class="note">Comes to roughly 6 Orbs a day before the season track. Your docs keep Orbs out of Base production, so these all come from active play.</p></div>
+<p class="note">Comes to about 120 Orbs a week for a 5-minute player and about 40 a day for an hour a day, season track and codes included. Your docs keep Orbs out of Base production, so these all come from active play.</p></div>
 <div><h3>How long a free player waits</h3><div class="bars" id="wait"></div>
-<p class="note">At about 6 free Orbs a day. A spender buys the same item at once.</p>
+<p class="note">At about 120 free Orbs a week from 5-minute days, spending them only on that item. A spender buys the same item at once.</p>
 <h3 style="margin-top:18px">Rewards that make the grind feel good</h3><ul class="plain" id="gfeel"></ul></div>
 </div>
 </div></section>
@@ -219,7 +333,7 @@ td.p{font-weight:700;white-space:nowrap}
 <p>Your current candidate price sits beside each suggestion where your docs have one. All prices are starting points for Roblox's own price tests once the game has enough sales.</p>
 <div class="chips" role="group" aria-label="Filter by phase" id="chips"></div>
 <div class="scroll"><table class="stack" id="ptab"><thead><tr><th>Product</th><th>Kind</th><th>Robux</th><th>Orbs</th><th>Your draft</th><th>When</th><th>Why</th></tr></thead><tbody></tbody></table></div>
-<p class="note">Orb prices for passes run about a quarter above their Robux value, as your docs suggest, so Robux stays the faster route. Robux prices before Roblox's 30% fee. Under the Roblox Plus discount, Roblox covers the difference, so you still receive 70 Robux on a 100 Robux item.</p>
+<p class="note">Orb prices are raised on purpose (your January 2 call): passes cost about half their Robux price in Orbs, never under 10, and Orbs bought in packs cost more than buying direct, so Robux stays the faster route. Robux prices before Roblox's 30% fee. Under the Roblox Plus discount, Roblox covers the difference, so you still receive 70 Robux on a 100 Robux item.</p>
 </div></section>
 
 <section class="band" id="prices" style="background:var(--panel)"><div class="wrap">
@@ -281,30 +395,32 @@ document.getElementById('scr').innerHTML=screens.map(s=>`<div><h3>${esc(s[0])}</
 
 const P={launch:["Launch","t-launch"],hold:["Hold or drop","t-hold"]};
 const rows=[
-["Starter Pack","Developer product, once per account","29","9","launch","Your original pack: a Legendary weapon around level 40 strength, a bundle of resources and three days of extra rewards. A tiny first purchase gets players over the first-buy hurdle, and the three days bring them back."],
-["Bigger Bag","Pass","49","29","launch","Cheap, felt at once and easy to trial. Comparable games charge 59 to 199."],
-["Extra save slot","Pass","49","49","launch","Keep. Two free saves stay generous."],
-["Extra loadouts","Pass","99","99","launch","Keep. Useful to build-minded players without touching power."],
+["Starter Pack","Developer product, once per account","29","9","launch","Your original pack: a Legendary weapon around level 40 strength, a bundle of resources and three days of extra rewards. Buying it also opens the Nightline Agent fast track to a Legendary suit set (fix 39, your January 2 idea). A tiny first purchase gets players over the first-buy hurdle, and the three days bring them back."],
+["Bigger Bag","Pass","49","29","launch","Paid convenience stays, your January 2 call. Cheap, felt at once and easy to trial. Comparable games charge 59 to 199."],
+["Extra save slot","Pass","49","49","launch","Paid convenience, kept. Two free saves stay generous."],
+["Extra loadouts","Pass","99","99","launch","Paid convenience, kept. Useful to build-minded players without touching power."],
+["My Avatar Look","Pass","49","new (January 2)","launch","Your January 2 idea: three Look choices in one pass. Skin tone puts your Roblox skin tone on the TOAT body. Avatar head shows your Roblox head and accessories over your TOAT look. Full avatar shows your whole avatar on TOAT's R6 rig, reshaped to the male or female template so cosmetics fit, with TOAT pieces hidden unless you switch them on. Looks only, so your equipped set bonuses still count underneath. Cheap on purpose, the lowest-priced pass. Blocky R15 avatars look almost the same; mesh R15 bodies and layered clothing don't carry over. See the to-do card on the playtest fixes page."],
+["Custom fitting","Feature","free","new (January 2)","launch","Your call: free for everyone. Nudge, turn and resize head, hair, face and back pieces, TOAT's own and your avatar's, within set limits, saved per look. The slot list is my pick."],
 ["Expression Studio","Pass, Try button on","249","399","launch","The editor sells itself in one session, which suits the one-session trial. A lower price widens your best expressive product."],
-["Extended Rest","Pass","199","299","launch","Longer Base storage for players who log in once a day. A generous free cap keeps once-a-day players happy too."],
-["Tower Patron","Subscription","US$4.99 or 499 a month","VIP 399, VIP+ 799, Industrious 599","launch","One monthly plan with a daily Orb claim that banks missed days, an extra Quick Earnings charge a day and a monthly cosmetic. Replaces VIP and Industrious. VIP+ stays separate as a one-time pass, your call on January 1."],
-["VIP+","Pass, one-time","about 1,999","799","launch","Your calls on January 1: paid once, it opens the season pass's VIP+ Elite row in every season for life, with the Secret set at tier 25, the Secret mount at tier 50, and the pet and mount maxed by tier 100, plus the VIP+ color wheel and gradient maker. VIP+ owners still buy Premium each season."],
-["Orb packs","Developer products","79 to 4,499 in six packs","49 to 9,999 in eight","launch","Keep your 49 Robux per Orb reference and bulk bonus. Six packs are easier to read, and a young audience doesn't need a 9,999 pack at launch."],
-["Quick Earnings charge","Developer product","29","no price yet","launch","Deterministic, previewed yield, with free daily charges too. Spenders can stack as many as they like."],
+["Extended Rest","Pass","199","299","launch","Paid convenience, kept. Longer Base storage for players who log in once a day. A generous free cap keeps once-a-day players happy too."],
+["Tower Patron","Subscription","US$4.99 or 499 a month","VIP 399, VIP+ 799, Industrious 599","launch","One monthly plan with a daily claim of 10 Orbs that banks up to 30 missed days, an extra Quick Earnings charge a day and a monthly Legendary cosmetic, about 1,000 Robux of value a month. Replaces VIP and Industrious. VIP+ stays separate as a one-time pass, your call on January 1."],
+["VIP+","Pass, one-time","about 1,999","799","launch","Your calls on January 1: paid once, it opens the season pass's Plus row in every season for life, with the Secret set at tier 25, the Secret mount at tier 50, and the pet and mount maxed by tier 100, plus the VIP+ color wheel and gradient maker. VIP+ owners still buy Premium each season."],
+["Orb packs","Developer products","40 to 2,499 in six packs","49 to 9,999 in eight","launch","Re-rated on January 2 to about 40 Robux an Orb on the smallest pack, with a bigger bonus on bigger packs (your call). Six packs are easier to read, and a young audience doesn't need a 9,999 pack at launch."],
+["Quick Earnings charge","Developer product","29","no price yet","launch","Paid convenience, kept. Deterministic, previewed yield, with free daily charges too. Spenders can stack as many as they like."],
 ["Paid private server","Roblox setting","100 a month","not in draft","launch","Duo play suits it. Roblox Plus members get it free, and you earn up to 100 Robux per member who plays 60 minutes or more in it each month."],
-["Season pass premium track","Orb purchase per season","Orbs only, suggested","not priced","launch","Your price on December 31: 100 Orbs a season, and a Premium owner earns 200 Orbs back across the Free and Premium rows. I suggest selling it for Orbs only, since at the 399 Robux suggested here before, it would be by far the cheapest way to get Orbs. The VIP+ Elite row sits on top and comes with VIP+. No tier skips."],
-["Tower Fund","Developer product","299","not priced","launch","Retroactive floor milestones paying Orbs, as your docs describe. Clear value and no deadline."],
-["Cosmetic pieces","Orbs, or developer products","1 / 5 / 10 / 15 / 20 Orbs","not priced","launch","Rare, Epic, Legendary, Mythic, Secret if sold: about 49, 249, 499, 749 and 999 Robux. Every slot uses the same ladder, weapon, pet and mount skins included. Each gives PvE bonuses, owned and worn."],
-["Color sets","Orbs, or passes","49 each","not priced","launch","Every set can be bought, the ones a title or guardian unlocks included. Once owned, a set works on outfits, weapons, pets and mounts."],
-["Materials","Orbs, or passes","149 to 299","not priced","launch","Every material can be bought, the ones a title unlocks included. Still finishes sit at the low end and animated ones like Hologram or Magma at the high end. Each takes the player's own colors."],
-["Poses and idle animations","Developer products","99 to 199","not in draft","launch","Your own Blender animations as victory poses and idles. Expressive, and each one doubles as YouTube material."],
-["Class Freedom","Pass, with an earned route","499","999","launch","Called Change Class in the build. Changing primary lineage is identity, not power. Keep the earned route and price the shortcut like other big conveniences."],
+["Season pass premium track","Orb purchase per season","Orbs only, suggested","not priced","launch","Your price on December 31 was 100 Orbs a season. With Orb prices raised on January 2, Your January 2 call: 200 Orbs, with 400 earned back across the Free and Premium rows (my suggestion). I suggest selling it for Orbs only. At pack prices 200 Orbs cost thousands of Robux, so Premium is mainly earned. Put 80 of the Premium row's Orbs in tiers 1 to 40, where a light player ends the season. The Plus row (you renamed it from Elite on January 2) sits on top and comes with VIP+. No tier skips."],
+["Tower Fund","Developer product","299","not priced","launch","Retroactive floor milestones paying 300 Orbs in all, the first 100 by Floor 5, so it pays back in the first days. Clear value and no deadline."],
+["Cosmetic pieces","Orbs, or developer products","5 / 12 / 25 / 50 Orbs; Legendary and Mythic in the showcase; summons 1 Orb","not priced","launch","Rare, Epic, Legendary, Mythic: about 9, 29, 49 and 69 Robux (January 2 rework). A full Legendary attire is 75 Orbs and a Mythic one 150, both through the showcase, and Mythic mainly from summon banners; Secret is earned only. Full attire sets (3 pieces) 25 to 179 Robux, collections with the set's hairstyle 299 and 449, mega sets (every slot, or all but one) 549 for Legendary and 799 for Mythic. Pieces never add up to more than 25% over a set. Every slot uses the same ladder, weapon, pet and mount skins included. Each gives PvE bonuses, owned and worn."],
+["Color sets","Orbs or Robux, some Rare and Epic ones for Coins","about 9 each","not priced","launch","Every set can be bought, the ones a title or guardian unlocks included. Once owned, a set works on outfits, weapons, pets and mounts."],
+["Materials","Orbs or Robux, some Rare and Epic ones for Coins","39 to 79","not priced","launch","Every material can be bought, the ones a title unlocks included. Still finishes sit at the low end and animated ones like Hologram or Magma at the high end. Each takes the player's own colors."],
+["Poses and idle animations","Developer products","9 to 69, on the cosmetic ladder","not in draft","launch","Your own Blender animations as victory poses and idles. Expressive, and each one doubles as YouTube material."],
+["Class Freedom","Pass, with an earned route","999","999","launch","Called Change Class in the build. Your January 2 call: it shouldn't be cheap, so it keeps your 999 Robux and costs 500 Orbs, the most of any regular pass. The earned route stays."],
 ["Gifting","Feature","same as item","concept","launch","Gift unredeemed cosmetics only, after the ownership and regional price checks your delivery research lists."],
-["Gender change","Pass","free","49 to 99","hold","Make body changes free, as your delivery research already suggests. Charging for it reads badly for a small gain."],
+["Gender change","Pass","99","49 to 99","launch","Your January 2 call: a gender change is paid, while face, eyes, brows, mouth, hair and markings stay free to change any time."],
 ["Guild Founder","Pass","drop","199","hold","Let anyone found a guild for Coins and sell guild banner cosmetics instead."],
 ["Industrious","Pass","fold into Patron","599","hold","Overlapping recurring perks belong in the one subscription. VIP+ is now its own one-time pass, listed above."],
 ["Cosmetic summons","Paid random item","not yet","concept","hold","Allowed only with full odds shown, PolicyService checks and no trading for restricted players. A paid shop refresh counts as a random item too."]];
-const OP={"Season pass premium track":"100","Bigger Bag":"2","Extra save slot":"2","Extra loadouts":"3","Expression Studio":"7","Extended Rest":"5","Quick Earnings charge":"1","Class Freedom":"13","Cosmetic pieces":"1 to 20","Color sets":"1","Materials":"4 to 8"};
+const OP={"Season pass premium track":"200","Bigger Bag":"25","Extra save slot":"25","Extra loadouts":"50","Extended Rest":"100","Quick Earnings charge":"Robux only","Gender change":"50","My Avatar Look":"25","Expression Studio":"125","Class Freedom":"500","Starter Pack":"Robux only","VIP+":"1,000","Tower Patron":"Robux only","Poses and idle animations":"5 to 50","Tower Fund":"Robux only","Orb packs":"Robux only","Cosmetic pieces":"5 to 50","Color sets":"5","Materials":"15 to 25"};
 const chips=document.getElementById('chips'),tb=document.querySelector('#ptab tbody');
 let cur='all';
 const draw=()=>{tb.innerHTML=rows.filter(r=>cur==='all'||r[4]===cur).map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td class="p">${esc(r[2])}</td><td>${esc(OP[r[0]]||'')}</td><td>${esc(r[3])}</td><td><span class="tag ${P[r[4]][1]}">${esc(P[r[4]][0])}</span></td><td>${esc(r[5])}</td></tr>`).join('');
@@ -314,40 +430,41 @@ chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retu
 try{const s=localStorage.getItem('toatPhase');if(s&&(s==='all'||P[s]))cur=s}catch(_){}
 draw();
 
-const bars=[["Anime Pixel Legends",39,79,""],["Anime Champions Sim",49,599,""],["Blox Fruits",350,1000,"to 2,700"],["Your draft",29,999,"cur"],["Suggested",49,499,"us"]];
+const bars=[["Anime Pixel Legends",39,79,""],["Anime Champions Sim",49,599,""],["Blox Fruits",350,1000,"to 2,700"],["Your draft",29,999,"cur"],["Suggested",49,999,"us"]];
 document.getElementById('bars').innerHTML=bars.map(b=>{const l=b[1]/10,w=Math.max((b[2]-b[1])/10,6),lab=b[3]==='to 2,700'?`${b[1]} to 2,700`:`${b[1]} to ${b[2]}`;return `<div class="bar"><b>${esc(b[0])}</b><div class="track"><div class="rng ${b[3]==='us'?'us':b[3]==='cur'?'cur':''}" style="left:${l}%;width:${w}%"><span>${esc(lab)}</span></div></div></div>`}).join('');
 
 const lad=[
-["Rare","#2f7fd8","1 Orb · about 49 Robux","A class variant with simple changes: new colors, trims and small details on that class's attire."],
-["Epic","#8a4fd6","5 Orbs · about 249 Robux","A class variant with clear differences: new silhouette pieces, layers or a reworked weapon look."],
-["Legendary","#d99a12","10 Orbs · about 499 Robux","A unique design not tied to one class, with its own VFX, animated parts or an extravagant shape."],
-["Mythic","#d6402a","15 Orbs · about 749 Robux","Everything Legendary has, plus a signature touch such as an equip animation, aura or custom idle."],
-["Secret","#4a1f6e","20 Orbs if sold · about 999 Robux","Mostly from top pass ranks, Tower Patron picks, the top-up track and rare feats. Sold only as a fixed item, never a random draw."]];
+["Rare","#2f7fd8","5 Orbs · about 9 Robux","A class variant with simple changes: new colors, trims and small details on that class's attire."],
+["Epic","#8a4fd6","12 Orbs · about 29 Robux","A class variant with clear differences: new silhouette pieces, layers or a reworked weapon look."],
+["Legendary","#d99a12","25 Orbs · about 49 Robux","A unique design not tied to one class, with its own VFX, animated parts or an extravagant shape."],
+["Mythic","#d6402a","Mostly summons · about 69 Robux","Everything Legendary has, plus a signature touch such as an equip animation, aura or custom idle."],
+["Secret","#4a1f6e","Earned only","From top pass ranks, raids, Tower Patron picks, the top-up track and rare feats. Never sold for Robux or Orbs (your January 2 call)."]];
 document.getElementById('lad').innerHTML=lad.map(r=>`<div class="rung" style="--c:${r[1]}"><b>${esc(r[0])}</b><span class="pr">${esc(r[2])}</span><p>${esc(r[3])}</p></div>`).join('');
 const stk=[
-["Owned bonus","#127a4a","every piece you own","Rare +0.05%, Epic +0.25%, Legendary +0.5%, Mythic +0.75%, Secret +1% to PvE damage and health, worn or not."],
+["Owned bonus","#127a4a","every piece you own","Rare +0.05%, Epic +0.25%, Legendary +0.5%, Mythic +0.75%, Secret +1% to PvE damage and health, worn or not, capped at +10% in all so a big collection can't buy a skip (January 2 balance guard)."],
 ["Style rank","#2f7fd8","ranks 0 to 10","Your existing +0.5% per rank to six main stats, +5% at rank 10, counted in PvE only. Rank rewards can add frames and titles on top."],
-["Equipped bonus","#d99a12","each piece worn","One PvE perk set by slot, such as damage for weapon skins or move speed for trails: Rare +0.25% up to Secret +1.25%."],
+["Attire bonus","#d99a12","head, upper, lower","Each worn piece adds PvE damage and health: Rare +0.25%, Epic +0.5%, Legendary +1%, Mythic +2%, Secret +3%. Fill all three for a full attire bonus at the lowest rarity worn: +0.75%, +1%, +2%, +4%, +6%. A full attire gives 1.5%, 2.5%, 5%, 10% and 15% (your January 2 numbers). A vanity look can show any owned piece over them."],
+["Other slots","#8a4fd6","each other piece worn","Face, hair, accessories, misc, trail and weapon, pet and mount skins keep one PvE perk set by slot, such as damage for weapon skins or move speed for trails: Rare +0.25% up to Secret +1.25%."],
 ["PvP","#4a5a68","all three off","Bonuses switch off in PvP, as you set. They count everywhere in PvE, World Boss included."]];
 document.getElementById('stack').innerHTML=stk.map(r=>`<div class="rung" style="--c:${r[1]}"><b>${esc(r[0])}</b><span class="pr">${esc(r[2])}</span><p>${esc(r[3])}</p></div>`).join('');
-const slots=["Clothing: upper body, lower body, shoes, or a suit that covers several","Head","Face","Hair","Accessories, two slots","Miscellaneous","Trail","Weapon skins, per weapon family","Pet (companion) skins and colors","Mount skins and colors","Poses and idle animations","Colors and Materials, set per part on any piece above that can be recolored"];
+const slots=["Clothing: upper body, lower body with shoes, or a suit that covers both","Head","Face","Hair","Accessories, two slots","Miscellaneous","Trail","Weapon skins, per weapon family","Pet (companion) skins and colors","Mount skins and colors","Poses and idle animations","Colors and Materials, set per part on any piece above that can be recolored"];
 document.getElementById('slots').innerHTML=slots.map(s=>`<li>${esc(s)}</li>`).join('');
 const secret=["Final ranks of battle and event passes","A pick from the Secret set with Tower Patron","Milestones on the top-up track your docs describe","Rare feats such as first clears or hidden challenges","Past seasons through the Legacy Shop, so nothing is lost for good"];
 const titles=["Meeting a cosmetic's unlock requirements gives its title. Owning the cosmetic doesn't.","Buying a cosmetic gives the look and its PvE bonus, never the title.","A buyer who meets the requirements later gets the title then.","Bought and earned copies are identical, with no Earned mark on either.","Titles are never sold."];
 document.getElementById('titles').innerHTML=titles.map(s=>`<li>${esc(s)}</li>`).join('');
-const colmat=["Every color set and every material can be bought, with Orbs or Robux.","Color sets: 1 Orb or 49 Robux each. Materials: 4 to 8 Orbs, or 149 to 299 Robux.","The ones unlocked by a title or a guardian can still be earned free. Buying one skips the wait but doesn't give the title.","They are sold in their own tabs in the Wardrobe, and from the color and material picker in the cosmetic menu.","Players can try any of them on their own outfit before buying.","One purchase covers every outfit, weapon, pet and mount that can be recolored."];
+const colmat=["Every color set and every material can be bought with Orbs or Robux. Your January 2 call: some Rare and Epic ones can also be bought with Coins, but never Legendary or Mythic ones.","Color sets: 5 Orbs or about 9 Robux each. Materials: 15 to 25 Orbs, or 39 to 79 Robux. Mythic ones are Robux only.","The ones unlocked by a title or a guardian can still be earned free. Buying one skips the wait but doesn't give the title.","They are sold in their own tabs in the Wardrobe, and from the color and material picker in the cosmetic menu.","Players can try any of them on their own outfit before buying.","One purchase covers every outfit, weapon, pet and mount that can be recolored."];
 document.getElementById('colmat').innerHTML=colmat.map(s=>`<li>${esc(s)}</li>`).join('');
 document.getElementById('secret').innerHTML=secret.map(s=>`<li>${esc(s)}</li>`).join('');
 const ms=["Clothing","Head","Face","Misc","Trail","Weapon","Pet","Mount","Poses","Colors","Materials"];
 document.getElementById('mslots').innerHTML=ms.map((s,i)=>`<span class="${i===0?'on':''}">${esc(s)}</span>`).join('');
-const mc=[["Sunforged Mantle","Legendary","#d99a12","10 Orbs"],["Ember Plate","Epic","#8a4fd6","5 Orbs"],["Ember Tabard","Rare","#2f7fd8","Owned"],["Starfall Robe","Mythic","#d6402a","15 Orbs"],["Wayfarer Coat","Rare","#2f7fd8","1 Orb"],["Night Veil","Secret","#4a1f6e","20 Orbs"]];
+const mc=[["Sunforged Mantle","Legendary","#d99a12","25 Orbs"],["Ember Plate","Epic","#8a4fd6","12 Orbs"],["Ember Tabard","Rare","#2f7fd8","Owned"],["Starfall Robe","Mythic","#d6402a","50 Orbs"],["Wayfarer Coat","Rare","#2f7fd8","5 Orbs"],["Night Veil","Secret","#4a1f6e","Earned"]];
 document.getElementById('mcards').innerHTML=mc.map(c=>`<div class="card" style="--c:${c[2]}"><div><b>${esc(c[0])}</b><br><small>${esc(c[1])}</small></div><div class="row"><i>${esc(c[3])}</i></div></div>`).join('');
 const lr=["The preview fills about half the screen; tapping a card tries it on at once, and leaving restores the old look","Cards show art on a rarity color, with the price in a small chip, not a wide button","Tapping a card opens a small sheet beside it with Buy, Try and the set; tapping outside closes it","Buttons are only as wide as their label, and menus only as big as what they hold","One new-this-week strip at a time, never a wall of banners or countdowns","Owned items say Owned, and a set view offers only the missing pieces"];
 document.getElementById('lrules').innerHTML=lr.map(s=>`<li>${esc(s)}</li>`).join('');
 
-const orbs=[["Daily tasks, all done","2 a day"],["Weekly tasks, all done","10 a week"],["First clear of each stage","1 each"],["First clear of each floor boss","5 each"],["World Boss, any participation","1 a fight"],["Style rank up","5 a rank"],["Achievements and hidden challenges","1 to 10 each"],["Free season track","about 60 a season"]];
+const orbs=[["Daily claim, first login","3 a day"],["Three quick daily tasks","6 a day"],["Playtime chest, every 15 minutes played","5 each, up to 4 a day"],["Weekly tasks, 5 of 8 done","30 a week"],["First clear of each stage","2 each"],["First clear of each dungeon or floor boss","15 each"],["World Boss, any participation","3 a fight"],["Style rank up","15 a rank"],["Achievements and hidden challenges","5 to 30 each"],["Free season track","about 200 a season"],["Codes","25 to 100 each, your call"]];
 document.querySelector('#orbs tbody').innerHTML=orbs.map(o=>`<tr><td>${esc(o[0])}</td><td><b>${esc(o[1])}</b></td></tr>`).join('');
-const wt=[["Rare, 1 Orb","under a day",6],["Epic, 5 Orbs","about a day",17],["Legendary, 10 Orbs","about 2 days",33],["Mythic, 15 Orbs","about 3 days",50],["Secret, 20 Orbs","about 4 days",67]];
+const wt=[["Rare, 5 Orbs","day one",6],["Epic, 12 Orbs","day one",12],["Legendary, 25 Orbs","about 2 days",24],["Legendary attire, 75 Orbs","about 5 days",60],["Mythic attire, 150 Orbs","about 9 days",85]];
 document.getElementById('wait').innerHTML=wt.map(w=>`<div class="bar"><b>${esc(w[0])}</b><div class="track"><div class="rng us" style="left:0;width:${w[2]}%"><span>${esc(w[1])}</span></div></div></div>`).join('');
 const gf=["A progress bar to the next Orb reward always on screen, so every run moves something","First-clear bonuses on every stage, so pushing forward always pays","Bad-luck protection on gear drops, like the pity your summons already have","Missed daily tasks bank for a few days instead of vanishing, as your docs already want","Mastery milestones that unlock class cosmetics for free, so loyal players show it off","A weekly recap of Orbs and items earned, so the grind adds up in front of them"];
 document.getElementById('gfeel').innerHTML=gf.map(s=>`<li>${esc(s)}</li>`).join('');
@@ -375,20 +492,21 @@ const menus=[
 ["Orbs tab","Shop sheet","Fills the sheet","Six pack cards with Orbs, bonus and Robux; welcome double shown on the first purchase only; link to purchase history"],
 ["Cosmetic menu","Character menu, Appearance","Side panel","Every slot with what's equipped, owned items per slot, saved looks, a Colors and Materials picker with Buy on anything not owned, total PvE bonus from cosmetics and Style rank"],
 ["Coin Merchant","Walking up to the stall in the Base","Small panel","Item list, quantity stepper, Coin balance, Buy"],
-["Starter Pack offer","Once, after the first dungeon clear or the first failed floor boss, whichever comes first. After a failed boss it waits until the player is back at the Base","Small card","Contents and the 29 Robux price, with Not now; afterwards it waits in Featured until bought"]];
+["Starter Pack offer","Once, at the first failure after the tutorial, or at 10 minutes of play once the first tutorial stage is done, whichever comes first (your January 2 call). After a failure it waits until the player is back at the Base","Small card","Contents and the 29 Robux price, with Not now; afterwards it waits in Featured until bought"]];
 document.querySelector('#menus tbody').innerHTML=menus.map(m=>`<tr><td><b>${esc(m[0])}</b></td><td>${esc(m[1])}</td><td>${esc(m[2])}</td><td>${esc(m[3])}</td></tr>`).join('');
-const packs=[[79,2],[149,4],[399,11],[799,23],[1699,50],[4499,135]];
-const pct=(r,o)=>Math.round((o*49/r-1)*100);
+const packs=[[40,1],[99,3],[249,9],[499,20],[999,45],[2499,125]];
+const pct=(r,o)=>Math.round((o*40/r-1)*100);
 document.querySelector('#packs tbody').innerHTML=packs.map(([r,o])=>`<tr><td><b>${r.toLocaleString('en-US')}</b></td><td>${o}</td><td>${pct(r,o)<=0?'none':'+'+pct(r,o)+'%'}</td></tr>`).join('');
 const launchRows=rows.filter(r=>r[4]==='launch');
 const needs=[
+["My Avatar Look and Custom fitting","The Look layer from fix 4, plus loading each buyer's Roblox head and accessories and a fitting screen. Neither is built."],
 ["Every Robux item","Roddy creates each product on Roblox and sets its price. Anything that can't be bought yet stays hidden, never marked Coming soon."],
 ["Orb packs","Roblox's policy check, run for each player. The current code turns off every random use of Orbs once packs are on sale, buying missing summon tickets included, so build the check first and then replace that switch."],
 ["Season pass, Season Exchange and Legacy Shop","A season system with its track, Event Currency and Legacy Currency. None of it is built."],
 ["Guild Shop","Guilds switched on, with screens. The server side is written but turned off."],
 ["Class Freedom","Change Class. It is approved, but the shop data still marks it as not built."],
 ["Tower Patron","The subscription, its daily claim and banked days. No code yet."],
-["VIP+","The one-time pass, the season pass's Elite row that it opens, and the VIP+ color tools in fix 11 on the playtest fixes page."],
+["VIP+","The one-time pass, the season pass's Plus row that it opens, and the VIP+ color tools in fix 11 on the playtest fixes page."],
 ["Tower Fund","Floor milestones and their claims. No code yet."],
 ["Gifting","Sending, receiving and ownership checks. No code yet."],
 ["Mount skins and colors","Mounts themselves. Only a ticket for them exists."],
@@ -438,6 +556,10 @@ const ql=[
 document.getElementById('ql').innerHTML=ql.map(q=>`<div><span class="tag ${q[0]==='new'?'t-new':'t-have'}">${q[0]==='new'?'New':'In your docs'}</span><h3 style="margin-top:8px">${esc(q[1])}</h3><p>${esc(q[2])}</p></div>`).join('');
 
 const src=[
+["Roblox Community Standards","https://about.roblox.com/en-au/community-standards"],
+["Roblox Creator Hub: Paid random items policy","https://create.roblox.com/docs/production/monetization/paid-random-items"],
+["Roblox: Safety snapshot on avatar moderation (January 2026)","https://about.roblox.com/newsroom/2026/01/safety-snapshot-avatar-moderation"],
+["ProGameGuides: How much do Robux cost? 2026 price guide (updated May 20, 2026)","https://progameguides.com/roblox/roblox-price-guide-how-much-do-robux-cost"],
 ["Roblox: Roblox Plus for creators","https://create.roblox.com/docs/en-us/production/monetization/roblox-plus.md"],
 ["Roblox DevForum: Introducing Roblox Plus","https://devforum.roblox.com/t/introducing-roblox-plus/4567894"],
 ["Roblox: Subscriptions","https://create.roblox.com/docs/production/monetization/subscriptions"],
